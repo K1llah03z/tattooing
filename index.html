@@ -135,6 +135,10 @@ nav a.on{background:var(--paper);color:#141414}
 .pad .tpl{position:absolute;inset:0;pointer-events:none;opacity:.35;display:flex}
 .pad .tpl svg,.pad .tpl img{width:100%;height:100%;object-fit:contain}
 .pad canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.pad,.pad *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.palm{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:var(--ink);min-height:44px}
+.palm input{width:22px;height:22px;accent-color:var(--red)}
+.palm small{display:block;color:var(--mute);font-weight:400}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:14px;align-self:start}
 .panel h2{font-size:24px}
 .panel label{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--mute);font-weight:600}
@@ -153,6 +157,7 @@ nav a.on{background:var(--paper);color:#141414}
 <label>Template visibility <input type="range" id="pop" min="0" max="100" value="35"></label>
 <label>Brush size <input type="range" id="pw" min="1" max="30" value="5"></label>
 <div class="seg" id="pcol"><button data-c="#141414" class="on">Black</button><button data-c="#c8312b">Red</button><button data-c="erase">Eraser</button></div>
+<label class="palm"><input type="checkbox" id="ppen"><span>Pencil only (palm rejection)<small id="ppenmsg">Turns on by itself the first time you draw with Apple Pencil.</small></span></label>
 <div class="seg"><button id="pundo">Undo</button><button id="pclr">Clear</button><button id="phide">Hide template</button></div>
 <div class="seg"><button id="ppick">Pick design</button><button id="prnd">Random</button></div>
 <div><div style="color:var(--mute);font-size:14px;font-weight:600">Session time</div><div class="timer" id="ptime">0:00</div></div>
@@ -677,10 +682,20 @@ function seg(s,i){const a=s.pts[i-1],b=s.pts[i];cx.globalCompositeOperation=s.c=
 function redraw(){cx.clearRect(0,0,1000,1000);for(const s of pState.strokes){if(s.pts.length===1)s.pts.push([s.pts[0][0]+.1,s.pts[0][1],s.pts[0][2]]);for(let i=1;i<s.pts.length;i++)seg(s,i)}}
 let drawing=null;
 const pos=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width*1000,(e.clientY-r.top)/r.height*1000,e.pressure||.5]};
-cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);drawing={c:pState.col,w:+$('pw').value*2,pen:e.pointerType==='pen',pts:[pos(e)]};pState.strokes.push(drawing);if(!pState.start)pState.start=Date.now()});
-cv.addEventListener('pointermove',e=>{if(!drawing)return;drawing.pts.push(pos(e));seg(drawing,drawing.pts.length-1)});
-const endS=()=>{if(drawing&&drawing.pts.length===1)redraw();drawing=null};
+let penOnly=ld('pen',false);$('ppen').checked=penOnly;
+const setPen=(on,msg)=>{penOnly=on;$('ppen').checked=on;sv('pen',on);if(msg)$('ppenmsg').textContent=msg};
+$('ppen').addEventListener('change',e=>setPen(e.target.checked,e.target.checked?'Only Apple Pencil draws. Your palm and fingers are ignored.':'Fingers and Pencil both draw.'));
+cv.addEventListener('pointerdown',e=>{
+if(e.pointerType==='pen'&&!penOnly)setPen(true,'Apple Pencil detected. Your palm and fingers are now ignored.');
+if(penOnly&&e.pointerType==='touch')return;   /* palm or finger: ignore */
+if(drawing)return;                              /* one stroke at a time */
+e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(_){}
+drawing={pid:e.pointerId,c:pState.col,w:+$('pw').value*2,pen:e.pointerType==='pen',pts:[pos(e)]};pState.strokes.push(drawing);if(!pState.start)pState.start=Date.now()});
+cv.addEventListener('pointermove',e=>{if(!drawing||e.pointerId!==drawing.pid)return;
+const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];for(const ev of (evs.length?evs:[e])){drawing.pts.push(pos(ev));seg(drawing,drawing.pts.length-1)}});
+const endS=e=>{if(!drawing||e.pointerId!==drawing.pid)return;if(drawing.pts.length===1)redraw();drawing=null};
 cv.addEventListener('pointerup',endS);cv.addEventListener('pointercancel',endS);
+cv.addEventListener('touchstart',e=>{if(penOnly)e.preventDefault()},{passive:false});
 $('pundo').addEventListener('click',()=>{pState.strokes.pop();redraw()});
 $('pclr').addEventListener('click',()=>{pState.strokes=[];redraw()});
 $('phide').addEventListener('click',e=>{pState.hidden=!pState.hidden;$('tpl').style.visibility=pState.hidden?'hidden':'';e.target.textContent=pState.hidden?'Show template':'Hide template'});
