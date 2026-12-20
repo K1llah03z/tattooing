@@ -9,6 +9,10 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#121010">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Ink Practice">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Black+Han+Sans&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -156,7 +160,7 @@ nav a.on{background:var(--paper);color:#141414}
 </style>
 <section class="view" id="v-practice"><div class="wrap pr">
 <div class="pad" id="pad"><div class="stage" id="stage"><div class="tpl" id="tpl"></div><canvas id="cv" width="1000" height="1000" aria-label="Drawing canvas"></canvas></div>
-<div class="padbar"><button id="prl" aria-label="Rotate left">↺</button><button id="prr" aria-label="Rotate right">↻</button><button id="pvreset">Reset view</button><span id="pzoom">100%</span></div></div>
+<div class="padbar"><button id="prl" aria-label="Rotate left">↺</button><button id="prr" aria-label="Rotate right">↻</button><button id="pvreset">Reset view</button><button id="pfs" aria-label="Full screen">⛶ Full screen</button><span id="pzoom">100%</span></div></div>
 <div class="panel">
 <div><h2 id="pname">Practice</h2><div style="color:var(--mute);font-size:14px" id="psub"></div></div>
 <label>Show template up to step<select class="field" id="pstep"></select></label>
@@ -196,6 +200,7 @@ nav a.on{background:var(--paper);color:#141414}
 <div class="seg" id="dlvl"><button data-l="easy">Easy</button><button data-l="normal" class="on">Normal</button><button data-l="hard">Hard</button></div>
 <div class="seg"><button id="dnew">New target</button><button id="dclr">Try again</button></div>
 <div class="seg"><button id="drnd">Random drill</button><button id="dwu">Warm-up (5)</button></div>
+<div class="seg"><button id="dfs">⛶ Full screen</button></div>
 <label class="palm"><input type="checkbox" id="dpen"><span>Pencil only (palm rejection)</span></label>
 <div class="score" id="dscore"><div class="big">–</div><span>Accuracy</span><div class="meter"><i id="dm1" style="width:0"></i></div><span>Coverage</span><div class="meter"><i id="dm2" style="width:0"></i></div><span id="dm3l">Smoothness</span><div class="meter"><i id="dm3" style="width:0"></i></div></div>
 <p class="note" id="dtip" style="margin:0" aria-live="polite"></p>
@@ -261,14 +266,32 @@ nav a.on{background:var(--paper);color:#141414}
 <div class="pstage" id="pstage"></div>
 <div class="panel">
 <div><h2>Try it on</h2><div class="note" id="plname"></div></div>
-<label>Body placement<select class="field" id="plpart"><option value="forearm">Inner forearm</option><option value="upper">Upper arm</option><option value="calf">Calf</option><option value="hand">Back of hand</option><option value="ribs">Ribs (side)</option><option value="back">Upper back</option></select></label>
+<label>Body placement<select class="field" id="plpart"><optgroup label="Arms & hands"><option value="forearm">Inner forearm</option><option value="outer">Outer forearm</option><option value="wrist">Wrist</option><option value="upper">Upper arm</option><option value="shoulder">Shoulder</option><option value="hand">Back of hand</option><option value="finger">Finger</option></optgroup><optgroup label="Legs & feet"><option value="thigh">Thigh</option><option value="calf">Calf</option><option value="ankle">Ankle</option><option value="foot">Top of foot</option></optgroup><optgroup label="Torso"><option value="chest">Chest</option><option value="sternum">Sternum</option><option value="collar">Collarbone</option><option value="ribs">Ribs (side)</option><option value="hip">Hip</option><option value="back">Upper back</option><option value="spine">Spine</option><option value="lower">Lower back</option></optgroup><optgroup label="Head & neck"><option value="neck">Back of neck</option><option value="ear">Behind the ear</option></optgroup></select></label>
 <div><div style="color:var(--mute);font-size:14px;font-weight:600;margin-bottom:6px">Skin tone</div><div class="tones" id="pltone"></div></div>
-<label>Size (width) <input type="range" id="plsize" min="1" max="12" step=".25" value="3"></label>
+<label>Size (width) <input type="range" id="plsize" min=".5" max="14" step=".25" value="3"></label>
 <div class="psize" id="plsz">3 in</div>
+<p class="note" id="plinfo" style="margin:0"></p>
 <label>Rotate <input type="range" id="plrot" min="-180" max="180" value="0"></label>
 <p class="note" style="margin:0">Drag the design to move it. Sizes are to scale for an average adult; measure the real spot before you commit.</p>
 <div class="seg"><button id="plpick">Pick design</button><button id="plcenter">Re-center</button></div>
 </div></div></section>
+
+<style>
+/* full screen drawing */
+.fsbar{display:none}
+body.fs{background:#f4eee3;overflow:hidden}
+body.fs header,body.fs .view.on .panel,body.fs #errbar,body.fs #pfs{display:none}
+body.fs .view.on .wrap{max-width:none;padding:0;display:block}
+body.fs .pad,body.fs .dpad{position:fixed;inset:0;margin:auto;width:min(100vw,100vh);height:min(100vw,100vh);border-radius:0;z-index:40;box-shadow:0 0 0 100vmax #f4eee3}
+body.fs .fsbar{display:flex;position:fixed;z-index:60;top:8px;left:50%;transform:translateX(-50%);gap:6px;background:rgba(20,17,16,.92);padding:6px;border-radius:14px;flex-wrap:wrap;justify-content:center;max-width:96vw}
+body.fs .fsbar.min button:not(#fsx):not(#fsmin):not(#fsgrip),body.fs .fsbar.min .sep{display:none}
+.fsbar #fsgrip{cursor:grab;touch-action:none;font-size:20px;letter-spacing:-2px;background:#2a2523}
+.fsbar.drag #fsgrip{cursor:grabbing}
+.fsbar button{min-height:44px;min-width:44px;padding:0 12px;border-radius:10px;border:1px solid #3a332f;background:#1d1a19;color:#f3ede4;font:600 15px "Work Sans",system-ui,sans-serif}
+.fsbar button.on{background:#f3ede4;color:#141414}
+.fsbar .sep{width:1px;background:#3a332f;margin:4px 2px}
+</style>
+<div class="fsbar" id="fsbar" role="toolbar" aria-label="Full screen tools"></div>
 <style>
 .st{display:grid;grid-template-columns:300px minmax(0,1fr);gap:20px;padding:24px 0 48px}
 .stout{background:#fff;border-radius:14px;min-height:320px;display:flex;align-items:center;justify-content:center;padding:16px;color:#555;text-align:center}
@@ -1056,19 +1079,35 @@ fav=new Set(ld('fav',[]));done=new Set(ld('done',[]));LOG=ld('log',[]);dBest=ld(
 $('bmsg').textContent=`Restored ${(b.work||[]).length} saved pieces and your log, favorites and scores.`}catch(err){$('bmsg').textContent='That file is not an Ink Practice backup.'}};r.readAsText(f);e.target.value=''});
 
 /* ---------- placement preview ---------- */
+const TORSO='M40,40C120,20 280,20 360,40L380,600L20,600Z',TBACK='M70,70C130,48 270,48 330,70L350,190C338,310 308,430 306,575L94,575C92,430 62,310 50,190Z';
 const PARTS={
-forearm:{ppi:46,d:'M120,40C150,28 250,28 280,40L262,520C250,548 150,548 138,520Z',x:'M138,520C128,566 272,566 262,520',c:[200,260]},
-upper:{ppi:40,d:'M100,40C160,16 250,16 305,40L292,550C240,566 160,566 112,550Z',x:'M100,40C120,10 285,10 305,40',c:[200,280]},
-calf:{ppi:34,d:'M128,30C200,8 292,30 292,120C302,260 272,420 242,575L168,575C148,420 108,260 113,120C113,70 118,45 128,30Z',x:'M168,575C170,590 240,590 242,575',c:[205,210]},
-hand:{ppi:62,d:'M128,300C118,250 124,225 142,220L268,220C284,225 290,245 284,300L272,560L142,560Z',x:'M140,222L138,90C138,70 168,70 168,90L170,222ZM174,222L174,60C174,40 204,40 204,60L204,222ZM208,222L210,72C210,52 240,52 240,72L238,222ZM242,226L248,110C248,92 276,92 276,110L270,236ZM132,330C100,300 80,262 74,236C70,222 86,214 96,224C110,244 124,262 140,280Z',c:[206,360]},
-ribs:{ppi:30,d:'M140,40C200,28 262,60 272,120L284,575L128,575C108,420 98,250 108,130C110,80 120,55 140,40Z',x:'M140,40C120,20 180,10 210,30',c:[195,300]},
-back:{ppi:22,d:'M70,70C130,48 270,48 330,70L350,190C338,310 308,430 306,575L94,575C92,430 62,310 50,190Z',x:'M150,62C160,30 240,30 250,62',c:[200,220]}};
+forearm:{ppi:46,d:'M120,40C150,28 250,28 280,40L262,520C250,548 150,548 138,520Z',x:'M138,520C128,566 272,566 262,520',c:[200,260],sz:4,pain:'Low to medium',fit:'2 to 7 in'},
+outer:{ppi:46,d:'M120,40C150,28 250,28 280,40L262,520C250,548 150,548 138,520Z',x:'M226,520C232,540 250,548 262,520M150,60C190,52 230,52 268,62',c:[200,260],sz:4,pain:'Low',fit:'2 to 7 in'},
+wrist:{ppi:64,d:'M110,0L290,0L282,330C300,360 320,420 322,600L78,600C80,420 100,360 118,330Z',x:'M118,330C160,342 240,342 282,330M112,360C160,372 240,372 288,360',c:[200,240],sz:2,pain:'Medium',fit:'1 to 3 in'},
+upper:{ppi:40,d:'M100,40C160,16 250,16 305,40L292,550C240,566 160,566 112,550Z',x:'M100,40C120,10 285,10 305,40',c:[200,280],sz:4,pain:'Low',fit:'2 to 8 in'},
+shoulder:{ppi:28,d:'M40,150C110,50 300,40 365,150L335,600L80,600C70,420 50,270 40,150Z',x:'M40,150C20,110 10,60 0,40M120,90C170,130 230,140 300,110',c:[200,230],sz:5,pain:'Low to medium',fit:'3 to 9 in'},
+hand:{ppi:62,d:'M128,300C118,250 124,225 142,220L268,220C284,225 290,245 284,300L272,560L142,560Z',x:'M140,222L138,90C138,70 168,70 168,90L170,222ZM174,222L174,60C174,40 204,40 204,60L204,222ZM208,222L210,72C210,52 240,52 240,72L238,222ZM242,226L248,110C248,92 276,92 276,110L270,236ZM132,330C100,300 80,262 74,236C70,222 86,214 96,224C110,244 124,262 140,280Z',c:[206,360],sz:2.5,pain:'High',fit:'1 to 4 in'},
+finger:{ppi:125,d:'M140,600L140,90C140,30 260,30 260,90L260,600Z',x:'M140,250C180,262 220,262 260,250M140,440C180,452 220,452 260,440M170,60C190,52 210,52 230,60L232,120C210,128 190,128 168,120Z',c:[200,345],sz:.75,pain:'High',fit:'0.5 to 1 in'},
+thigh:{ppi:34,d:'M70,20C160,0 300,0 335,40L305,580L130,580C100,400 60,200 70,20Z',x:'M130,580C160,600 280,600 305,580',c:[200,260],sz:6,pain:'Low to medium',fit:'3 to 10 in'},
+calf:{ppi:34,d:'M128,30C200,8 292,30 292,120C302,260 272,420 242,575L168,575C148,420 108,260 113,120C113,70 118,45 128,30Z',x:'M168,575C170,590 240,590 242,575',c:[205,210],sz:4,pain:'Low to medium',fit:'2 to 8 in'},
+ankle:{ppi:38,d:'M130,0L270,0L272,360C276,410 300,440 350,452C395,462 400,540 380,565L120,565C108,520 112,460 128,400Z',x:'M262,420C250,402 232,396 220,406C210,420 220,440 240,442',c:[200,360],sz:2.5,pain:'High',fit:'1 to 4 in'},
+foot:{ppi:40,d:'M135,600L132,330C130,250 112,160 130,100C150,45 262,45 272,100C288,170 272,250 270,330L270,600Z',x:'M140,110C138,84 152,72 166,82M176,92C176,66 192,58 204,72M210,92C212,70 226,64 236,78M242,100C246,82 258,80 264,94',c:[200,380],sz:3,pain:'High',fit:'1.5 to 5 in'},
+chest:{ppi:20,d:TORSO,x:'M150,40C170,80 230,80 250,40M60,300C120,345 170,335 195,290M205,290C230,335 280,345 340,300',c:[120,220],sz:5,pain:'Medium',fit:'3 to 10 in'},
+sternum:{ppi:20,d:TORSO,x:'M150,40C170,80 230,80 250,40M60,300C120,345 170,335 195,290M205,290C230,335 280,345 340,300',c:[200,330],sz:5,pain:'High',fit:'3 to 8 in'},
+collar:{ppi:24,d:'M0,200C80,120 150,110 170,30L230,30C250,110 320,120 400,200L400,600L0,600Z',x:'M60,232C120,212 160,216 190,242M210,242C240,216 280,212 340,232',c:[120,260],sz:4,pain:'Medium to high',fit:'2 to 8 in'},
+ribs:{ppi:30,d:'M140,40C200,28 262,60 272,120L284,575L128,575C108,420 98,250 108,130C110,80 120,55 140,40Z',x:'M140,40C120,20 180,10 210,30',c:[195,300],sz:5,pain:'High',fit:'3 to 10 in'},
+hip:{ppi:26,d:'M60,0L280,0C340,120 370,240 340,360C320,460 300,520 290,600L90,600C100,480 120,380 110,300C100,200 80,100 60,0Z',x:'M70,40C160,60 240,60 290,40',c:[230,260],sz:5,pain:'Medium',fit:'3 to 9 in'},
+back:{ppi:22,d:TBACK,x:'M150,62C160,30 240,30 250,62',c:[200,220],sz:8,pain:'Low to medium',fit:'4 to 14 in'},
+spine:{ppi:22,d:TBACK,x:'M150,62C160,30 240,30 250,62M200,70L200,570',c:[200,300],sz:2,pain:'High',fit:'1 to 3 in wide (long and narrow)'},
+lower:{ppi:24,d:'M60,0L340,0C350,160 360,320 390,600L10,600C40,320 50,160 60,0Z',x:'M200,0L200,420',c:[200,330],sz:7,pain:'Medium',fit:'4 to 12 in'},
+neck:{ppi:30,d:'M140,0L260,0L270,330C330,360 400,380 400,600L0,600C0,380 70,360 130,330Z',x:'M140,0C150,60 250,60 260,0',c:[200,250],sz:2.5,pain:'Medium',fit:'1 to 4 in'},
+ear:{ppi:110,d:'M0,0L400,0L400,600L0,600Z',x:'M230,140C310,130 330,250 300,330C280,385 258,425 228,432C206,380 212,300 216,250C210,200 212,158 230,140ZM0,90C110,46 290,36 400,66',c:[150,300],sz:1,pain:'Medium',fit:'0.5 to 2 in'}};
 const TONES=['#f3d6c2','#e2b48f','#c68a5e','#8d5a3b','#5a3825'];
 const place={id:null,part:'forearm',tone:1,size:3,rot:0,x:null,y:null};
 $('pltone').innerHTML=TONES.map((t,i)=>`<button data-i="${i}" style="background:${t}" aria-label="Skin tone ${i+1}"${i===1?' class="on"':''}></button>`).join('');
 function renderPlace(){const D=byId(place.id||ld('cur','d000')),P=PARTS[place.part];if(place.x==null){place.x=P.c[0];place.y=P.c[1]}
 const w=place.size*P.ppi,tone=TONES[place.tone];
-$('plname').textContent=D.name;$('plsz').textContent=`${place.size} in wide`;
+$('plname').textContent=D.name;$('plsz').textContent=`${place.size} in wide`;$('plinfo').textContent=`Common size here: ${P.fit}. Pain: ${P.pain}.`;
 const sv2=art(D,null,{}).replace('<svg ',`<svg x="${-w/2}" y="${-w/2}" width="${w}" height="${w}" `);
 $('pstage').innerHTML=`<svg viewBox="0 0 400 600" xmlns="http://www.w3.org/2000/svg" id="plsvg"><path d="${P.d}" fill="${tone}" stroke="rgba(0,0,0,.35)" stroke-width="2"/><path d="${P.x}" fill="${tone}" stroke="rgba(0,0,0,.35)" stroke-width="2"/>
 <g id="plg" transform="translate(${place.x},${place.y}) rotate(${place.rot})" style="mix-blend-mode:multiply;cursor:grab" opacity=".9"><rect x="${-w/2}" y="${-w/2}" width="${w}" height="${w}" fill="transparent"/>${sv2.replace(/<rect width="200" height="200" fill="#fff"\/>/,'')}</g></svg>`;
@@ -1077,12 +1116,54 @@ const sp=e=>{const m=svg.getScreenCTM().inverse(),p=svg.createSVGPoint();p.x=e.c
 g.addEventListener('pointerdown',e=>{e.preventDefault();try{g.setPointerCapture(e.pointerId)}catch(_){}const p=sp(e);drag={dx:p.x-place.x,dy:p.y-place.y}});
 g.addEventListener('pointermove',e=>{if(!drag)return;const p=sp(e);place.x=p.x-drag.dx;place.y=p.y-drag.dy;g.setAttribute('transform',`translate(${place.x},${place.y}) rotate(${place.rot})`)});
 const up=()=>drag=null;g.addEventListener('pointerup',up);g.addEventListener('pointercancel',up)}
-$('plpart').addEventListener('change',e=>{place.part=e.target.value;place.x=null;renderPlace()});
+$('plpart').addEventListener('change',e=>{place.part=e.target.value;place.x=null;place.size=PARTS[place.part].sz;$('plsize').value=place.size;renderPlace()});
 $('pltone').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;place.tone=+b.dataset.i;[...$('pltone').children].forEach(x=>x.classList.toggle('on',x===b));renderPlace()});
 $('plsize').addEventListener('input',e=>{place.size=+e.target.value;renderPlace()});
 $('plrot').addEventListener('input',e=>{place.rot=+e.target.value;renderPlace()});
 $('plpick').addEventListener('click',()=>{location.hash='library'});
 $('plcenter').addEventListener('click',()=>{place.x=null;renderPlace()});
+
+/* ---------- full screen drawing ---------- */
+let fsKind=null;
+const fsB=(id,label,on)=>`<button data-a="${id}"${on?' class="on"':''}>${label}</button>`;
+function fsRender(){if(!fsKind)return;const mn=$('fsbar').classList.contains('min');let b=`<button id="fsgrip" aria-label="Drag to move the toolbar" title="Drag to move">⠿</button><button id="fsx" data-a="exit">✕ Exit</button>`;
+if(fsKind==='practice'){const st=$('pstep').options.length;
+b+=fsB('undo','Undo')+'<span class="sep"></span>'+['liner','shader','stipple'].map(k=>fsB('b:'+k,k[0].toUpperCase()+k.slice(1),pState.brush===k)).join('')+'<span class="sep"></span>'+
+[['#141414','Black'],['#c8312b','Red'],['erase','Eraser']].map(([c,n])=>fsB('c:'+c,n,pState.col===c)).join('')+'<span class="sep"></span>'+
+fsB('sprev','◀ Step')+`<button disabled style="opacity:1">${pState.step+1}/${st}</button>`+fsB('snext','Step ▶')+fsB('tpl',pState.hidden?'Show guide':'Hide guide')+fsB('save','Save')}
+else b+=fsB('dagain','Try again')+fsB('dnew','New target')+fsB('drnd','Random');
+b+=`<button id="fsmin" data-a="min" aria-label="${mn?'Show toolbar':'Collapse toolbar'}">${mn?'▾ Tools':'▴'}</button>`;$('fsbar').innerHTML=b;fsPlace()}
+/* drag the toolbar by its grip; position is remembered */
+let fsPos=ld('fsbarpos',null);
+function fsPlace(){const bar=$('fsbar');if(!fsPos){bar.style.left='';bar.style.top='';bar.style.transform='';return}const r=bar.getBoundingClientRect();const x=Math.max(4,Math.min(innerWidth-r.width-4,fsPos.x)),y=Math.max(4,Math.min(innerHeight-r.height-4,fsPos.y));bar.style.left=x+'px';bar.style.top=y+'px';bar.style.transform='none'}
+let fsDrag=null;
+$('fsbar').addEventListener('pointerdown',e=>{if(!e.target.closest('#fsgrip'))return;e.preventDefault();const bar=$('fsbar'),r=bar.getBoundingClientRect();fsDrag={dx:e.clientX-r.left,dy:e.clientY-r.top,id:e.pointerId};bar.classList.add('drag');try{bar.setPointerCapture(e.pointerId)}catch(_){}});
+$('fsbar').addEventListener('pointermove',e=>{if(!fsDrag||e.pointerId!==fsDrag.id)return;fsPos={x:e.clientX-fsDrag.dx,y:e.clientY-fsDrag.dy};fsPlace()});
+$('fsbar').addEventListener('dblclick',e=>{if(e.target.closest('#fsgrip')){fsPos=null;sv('fsbarpos',null);fsPlace()}});
+const fsDrop=e=>{if(!fsDrag||e.pointerId!==fsDrag.id)return;fsDrag=null;$('fsbar').classList.remove('drag');sv('fsbarpos',fsPos)};
+$('fsbar').addEventListener('pointerup',fsDrop);$('fsbar').addEventListener('pointercancel',fsDrop);
+addEventListener('resize',()=>{if(fsKind)fsPlace()});
+function fsEnter(kind){fsKind=kind;document.body.classList.add('fs');fsRender();
+const el=document.documentElement,rq=el.requestFullscreen||el.webkitRequestFullscreen;try{const p=rq&&rq.call(el);if(p&&p.catch)p.catch(()=>{})}catch(_){}
+if(kind==='practice'){Object.assign(view,{x:0,y:0,s:1,r:0});applyView()}}
+function fsExit(){fsKind=null;document.body.classList.remove('fs');$('fsbar').classList.remove('min');
+const fe=document.fullscreenElement||document.webkitFullscreenElement,ex=document.exitFullscreen||document.webkitExitFullscreen;if(fe&&ex)try{const p=ex.call(document);if(p&&p.catch)p.catch(()=>{})}catch(_){}}
+$('pfs').addEventListener('click',()=>fsEnter('practice'));$('dfs').addEventListener('click',()=>fsEnter('drills'));
+['fullscreenchange','webkitfullscreenchange'].forEach(n=>document.addEventListener(n,()=>{if(!(document.fullscreenElement||document.webkitFullscreenElement)&&fsKind&&fsWasNative)fsExit();fsWasNative=!!(document.fullscreenElement||document.webkitFullscreenElement)}));
+let fsWasNative=false;
+addEventListener('keydown',e=>{if(e.key==='Escape'&&fsKind)fsExit()});
+addEventListener('hashchange',()=>{if(fsKind)fsExit()});
+$('fsbar').addEventListener('click',e=>{const t=e.target.closest('button[data-a]');if(!t)return;const a=t.dataset.a;
+if(a==='exit')return fsExit();
+if(a==='min'){$('fsbar').classList.toggle('min');fsRender();return}
+if(a==='undo')$('pundo').click();
+if(a.startsWith('b:'))$('pbr').querySelector(`[data-b="${a.slice(2)}"]`).click();
+if(a.startsWith('c:'))$('pcol').querySelector(`[data-c="${a.slice(2)}"]`).click();
+if(a==='sprev'||a==='snext'){const n=$('pstep').options.length,v=Math.max(0,Math.min(n-1,pState.step+(a==='snext'?1:-1)));pState.step=v;loadPractice()}
+if(a==='tpl')$('phide').click();
+if(a==='save'){$('psave').click();t.textContent='Saved ✓';setTimeout(fsRender,1200);return}
+if(a==='dagain')$('dclr').click();if(a==='dnew')$('dnew').click();if(a==='drnd')$('drnd').click();
+fsRender()});
 
 $('mplace').addEventListener('click',()=>{place.id=cd.id;place.x=null;closeD();location.hash='place'});
 renderGrid();route();loadWork().then(()=>{if(location.hash==='#work')renderWork()});

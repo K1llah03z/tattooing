@@ -6,7 +6,8 @@ A tattoo practice app that runs in the browser. Everything is in one page with n
 - **Practice:** trace any design at any step. Two-finger zoom, pan and rotate; liner, shader and stipple brushes; Apple Pencil pressure and palm rejection; undo, timer and "Save to My work".
 - **Drills:** 26 drills in four groups (lines, curves, shapes, dotwork), each scored on accuracy, coverage and smoothness. Easy, Normal and Hard levels, a random drill button and a 5-drill warm-up with an average score. Best scores are kept for each level.
 - **My work:** saved practice pieces, with your first try shown next to your latest. Includes a **flash sheet builder** and **backup/restore**.
-- **Try on:** preview any design on a forearm, upper arm, calf, hand, ribs or back, to scale in inches, with skin tones.
+- **Try on:** preview any design on 21 body placements (arms, hands, fingers, legs, feet, torso, neck, behind the ear), to scale in inches, with skin tones, a common size and pain level for each spot.
+- **Full screen:** draw or do drills edge to edge, with a floating toolbar you can drag anywhere and collapse.
 - **Stencil:** turn a drawing or photo into stencil lines (outline or solid), mirror it and set the print size. Practicing over a stencil gives automatic steps: guides, outline, details, shading.
 - **Log:** track practice sessions, total hours, day streak and the last 14 days.
 - **Basics:** line weight, drills, needle groupings, safety and getting an apprenticeship.
