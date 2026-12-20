@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ink Practice</title>
-<meta name="claude:search" content="A tattoo practice app for artists learning to tattoo. Browse 1,080 flash designs, including Japanese and Chinese motifs like koi, dragons, hannya masks and cherry blossoms, Korean, Japanese and Chinese lettering, meaningful symbols like peace and love, plus original anime-style characters, in traditional, neo-traditional, blackwork, fineline and dotwork styles, each broken into step-by-step drawing stages, then trace them on a practice canvas, turn drawings into stencils and log practice hours. Dark tattoo-shop look with paper flash cards.">
+<meta name="claude:search" content="A tattoo practice app for artists learning to tattoo. Browse 1,080 flash designs, including Japanese and Chinese motifs like koi, dragons, hannya masks and cherry blossoms, Korean, Japanese and Chinese lettering, meaningful symbols like peace and love, plus original anime-style characters, in traditional, neo-traditional, blackwork, fineline and dotwork styles, each broken into step-by-step drawing stages, then trace them on a zoomable practice canvas with Apple Pencil palm rejection and tattoo-style brushes, score line drills, save work and build flash sheets, preview placement on the body, turn drawings into stencils and log practice hours. Dark tattoo-shop look with paper flash cards.">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -51,7 +51,7 @@ nav a.on{background:var(--paper);color:#141414}
 <header><div class="wrap hd">
 <a class="logo" href="#library"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#141414"/><g transform="translate(256,240) rotate(-40) scale(1.5) translate(-100,-100)" stroke-linejoin="round" stroke-linecap="round"><path d="M100,20L106,120L94,120Z" fill="#f4eee3" stroke="#f4eee3" stroke-width="4" fill-rule="evenodd" /><path d="M90,120L110,120L112,175L88,175Z" fill="#e0352b" stroke="#f4eee3" stroke-width="6" fill-rule="evenodd" /><path d="M88,140L112,140M88,155L112,155" fill="none" stroke="#f4eee3" stroke-width="4" fill-rule="evenodd" /></g><g transform="translate(256,240) rotate(40) scale(1.5) translate(-100,-100)" stroke-linejoin="round" stroke-linecap="round"><path d="M100,20L106,120L94,120Z" fill="#f4eee3" stroke="#f4eee3" stroke-width="4" fill-rule="evenodd" /><path d="M90,120L110,120L112,175L88,175Z" fill="#e0352b" stroke="#f4eee3" stroke-width="6" fill-rule="evenodd" /><path d="M88,140L112,140M88,155L112,155" fill="none" stroke="#f4eee3" stroke-width="4" fill-rule="evenodd" /></g><g transform="translate(256,235) scale(1.4) translate(-100,-100)" stroke-linejoin="round" stroke-linecap="round"><path d="M100,165C40,120 40,60 75,55C90,53 100,65 100,75C100,65 110,53 125,55C160,60 160,120 100,165Z" fill="#c8312b" stroke="#f4eee3" stroke-width="7" fill-rule="evenodd" /><path d="M70,75C67,85 69,95 75,100" fill="none" stroke="#f4eee3" stroke-width="5" fill-rule="evenodd" /></g><path d="M146.0,338L96.0,342L116.0,362L96.0,382L140.0,386Z" fill="#c8312b" stroke="#141414" stroke-width="7" fill-rule="evenodd" /><path d="M366.0,338L416.0,342L396.0,362L416.0,382L372.0,386Z" fill="#c8312b" stroke="#141414" stroke-width="7" fill-rule="evenodd" /><path d="M146.0,330L366.0,330L374.0,390L138.0,390Z" fill="#f4eee3" stroke="#141414" stroke-width="7" fill-rule="evenodd" /><text x="256" y="376" text-anchor="middle" font-family="Alfa Slab One, Rockwell, Georgia, serif" font-weight="900" font-size="40" letter-spacing="4" fill="#141414">INK</text></svg><b>Ink Practice</b></a>
 <nav id="nav">
-<a href="#library">Library</a><a href="#practice">Practice</a><a href="#stencil">Stencil</a><a href="#log">Log</a><a href="#basics">Basics</a>
+<a href="#library">Library</a><a href="#practice">Practice</a><a href="#drills">Drills</a><a href="#work">My work</a><a href="#place">Try on</a><a href="#stencil">Stencil</a><a href="#log">Log</a><a href="#basics">Basics</a>
 </nav>
 </div></header>
 
@@ -126,16 +126,21 @@ nav a.on{background:var(--paper);color:#141414}
 <ol class="steps" id="msteps"></ol>
 <div class="tip" id="mtip"></div>
 <div class="row"><button class="btn" id="mprev">← Back</button><button class="btn pri" id="mnext">Next step →</button></div>
-<div class="row"><button class="btn" id="mprac">Practice this</button><button class="btn" id="mfav">☆ Favorite</button><button class="btn" id="mdone">Mark done</button></div>
+<div class="row"><button class="btn" id="mprac">Practice this</button><button class="btn" id="mplace">Try on body</button><button class="btn" id="mfav">☆ Favorite</button><button class="btn" id="mdone">Mark done</button></div>
 </div></div></div>
 
 <style>
 .pr{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;padding:24px 0 48px}
-.pad{position:relative;background:var(--paper);border-radius:14px;aspect-ratio:1;overflow:hidden;max-height:calc(100vh - 120px);margin:0 auto;width:100%}
+.pad{position:relative;background:var(--paper);border-radius:14px;aspect-ratio:1;overflow:hidden;margin:0 auto;width:min(100%,calc(100vh - 120px));align-self:start}
 .pad .tpl{position:absolute;inset:0;pointer-events:none;opacity:.35;display:flex}
 .pad .tpl svg,.pad .tpl img{width:100%;height:100%;object-fit:contain}
 .pad canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.pad .stage{position:absolute;inset:0;transform-origin:50% 50%}
+.padbar{position:absolute;left:10px;bottom:10px;display:flex;gap:6px;align-items:center;z-index:2}
+.padbar button{min-height:40px;min-width:40px;padding:0 12px;border-radius:10px;border:1px solid #cfc5b6;background:#fffaf2;color:#141414;font-weight:600}
+.padbar span{font-size:13px;color:#5d554c;font-weight:600;padding:0 6px}
 .pad,.pad *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.panel label.palm{flex-direction:row;color:var(--ink)}
 .palm{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:var(--ink);min-height:44px}
 .palm input{width:22px;height:22px;accent-color:var(--red)}
 .palm small{display:block;color:var(--mute);font-weight:400}
@@ -150,21 +155,117 @@ nav a.on{background:var(--paper);color:#141414}
 @media(max-width:860px){.pr{grid-template-columns:1fr}}
 </style>
 <section class="view" id="v-practice"><div class="wrap pr">
-<div class="pad" id="pad"><div class="tpl" id="tpl"></div><canvas id="cv" width="1000" height="1000" aria-label="Drawing canvas"></canvas></div>
+<div class="pad" id="pad"><div class="stage" id="stage"><div class="tpl" id="tpl"></div><canvas id="cv" width="1000" height="1000" aria-label="Drawing canvas"></canvas></div>
+<div class="padbar"><button id="prl" aria-label="Rotate left">↺</button><button id="prr" aria-label="Rotate right">↻</button><button id="pvreset">Reset view</button><span id="pzoom">100%</span></div></div>
 <div class="panel">
 <div><h2 id="pname">Practice</h2><div style="color:var(--mute);font-size:14px" id="psub"></div></div>
 <label>Show template up to step<select class="field" id="pstep"></select></label>
 <label>Template visibility <input type="range" id="pop" min="0" max="100" value="35"></label>
+<div class="seg" id="pbr"><button data-b="liner" class="on">Liner</button><button data-b="shader">Shader</button><button data-b="stipple">Stipple</button></div>
 <label>Brush size <input type="range" id="pw" min="1" max="30" value="5"></label>
 <div class="seg" id="pcol"><button data-c="#141414" class="on">Black</button><button data-c="#c8312b">Red</button><button data-c="erase">Eraser</button></div>
 <label class="palm"><input type="checkbox" id="ppen"><span>Pencil only (palm rejection)<small id="ppenmsg">Turns on by itself the first time you draw with Apple Pencil.</small></span></label>
+<p class="note" style="margin:0">Two fingers: pinch to zoom, drag to move, twist to rotate.</p>
 <div class="seg"><button id="pundo">Undo</button><button id="pclr">Clear</button><button id="phide">Hide template</button></div>
 <div class="seg"><button id="ppick">Pick design</button><button id="prnd">Random</button></div>
 <div><div style="color:var(--mute);font-size:14px;font-weight:600">Session time</div><div class="timer" id="ptime">0:00</div></div>
+<div class="seg"><button id="psave">Save to My work</button></div>
 <button class="btn pri" id="plog">Log this session</button>
+<p class="note" id="pmsg" style="margin:0" aria-live="polite"></p>
 </div>
 </div></section>
 
+<style>
+.dr{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;padding:24px 0 48px}
+.dpad{position:relative;background:var(--paper);border-radius:14px;aspect-ratio:1;overflow:hidden;width:min(100%,calc(100vh - 120px));margin:0 auto;align-self:start}
+#dtype button{flex:1 1 30%}
+.dpad canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.score{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;align-items:center}
+.score .big{grid-column:1/-1;font:52px/1 "Alfa Slab One",serif;color:var(--yel)}
+.score span{font-size:14px;color:var(--mute);font-weight:600}
+.meter{height:10px;background:#2a2523;border-radius:6px;overflow:hidden}.meter i{display:block;height:100%;background:var(--teal)}
+.best{list-style:none;margin:0;padding:0;font-size:14px;display:grid;grid-template-columns:1fr auto;gap:4px 10px}
+.best b{color:var(--ink)}
+@media(max-width:860px){.dr{grid-template-columns:1fr}}
+</style>
+<section class="view" id="v-drills"><div class="wrap dr">
+<div class="dpad" id="dpad"><canvas id="dt" width="1000" height="1000" aria-hidden="true"></canvas><canvas id="dc" width="1000" height="1000" aria-label="Drill canvas"></canvas></div>
+<div class="panel">
+<div><h2>Line drills</h2><p class="note" style="margin:4px 0 0">Trace the gray guide in one smooth stroke, starting at the green dot. Clean lines beat fast ones.</p></div>
+<div class="seg" id="dtype"><button data-t="line" class="on">Line</button><button data-t="circle">Circle</button><button data-t="ellipse">Oval</button><button data-t="scurve">S-curve</button><button data-t="wave">Wave</button><button data-t="spiral">Spiral</button></div>
+<div class="seg"><button id="dnew">New target</button><button id="dclr">Try again</button></div>
+<label class="palm"><input type="checkbox" id="dpen"><span>Pencil only (palm rejection)</span></label>
+<div class="score" id="dscore"><div class="big">–</div><span>Accuracy</span><div class="meter"><i id="dm1" style="width:0"></i></div><span>Coverage</span><div class="meter"><i id="dm2" style="width:0"></i></div><span>Smoothness</span><div class="meter"><i id="dm3" style="width:0"></i></div></div>
+<p class="note" id="dtip" style="margin:0"></p>
+<div><div style="color:var(--mute);font-size:14px;font-weight:600;margin-bottom:6px">Best scores</div><ul class="best" id="dbest"></ul></div>
+<div class="note" id="dcount">0 drills this session</div>
+<button class="btn pri" id="dlog">Log drill session</button>
+</div></div></section>
+<style>
+.wk{padding:28px 0 56px}
+.wk h1{font-size:clamp(32px,5vw,50px)}
+.wk h2{font-size:28px;margin:40px 0 6px}
+.wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px;margin-top:16px}
+.wcard{background:var(--paper);color:#141414;border-radius:12px;overflow:hidden;border:0;padding:0;text-align:left;position:relative}
+.wcard img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.wcard div{padding:8px 10px;font-size:13px}.wcard b{display:block;font-size:14px}
+.wcard.sel{outline:4px solid var(--red);outline-offset:-4px}
+.wcard .ck{position:absolute;top:8px;right:8px;width:28px;height:28px;border-radius:50%;background:#141414;color:#fff;display:grid;place-items:center;font-weight:700}
+.wcard svg{display:block;width:100%;aspect-ratio:1;padding:10px}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;padding:18px}
+.cmp figure{margin:0}.cmp img{width:100%;border-radius:10px;background:var(--paper)}.cmp figcaption{margin-top:6px;font-weight:600}
+.fsc{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-top:14px}
+.fsc label{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--mute);font-weight:600}
+.fsout{margin-top:16px;background:var(--panel);border-radius:14px;padding:12px;text-align:center}
+.fsout img{max-width:100%;border-radius:8px}
+.bk{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+</style>
+<section class="view" id="v-work"><div class="wrap wk">
+<h1>My work</h1>
+<p class="note" style="max-width:65ch">Pieces saved from the Practice canvas. Tap one to compare it with your first try at the same design.</p>
+<div class="wgrid" id="wgrid"></div>
+
+<h2>Flash sheet builder</h2>
+<p class="note" style="max-width:65ch;margin:0">Tap designs to add them to a sheet: your favorites from the Library and your saved work. Then build a clean flash sheet to print or show a shop.</p>
+<div class="wgrid" id="fsel"></div>
+<div class="fsc">
+<label>Sheet title<input class="field" id="fst" value="FLASH" maxlength="24"></label>
+<label>Artist name<input class="field" id="fsn" placeholder="Your name" maxlength="32"></label>
+<label>Columns<select class="field" id="fcol"><option>2</option><option selected>3</option><option>4</option></select></label>
+<label>Paper<select class="field" id="fpap"><option value="#f4eee3">Cream</option><option value="#ffffff">White</option></select></label>
+<button class="btn pri" id="fbuild">Build sheet</button>
+</div>
+<div class="fsout" id="fsout" hidden></div>
+
+<h2>Backup and restore</h2>
+<p class="note" style="max-width:65ch;margin:0">Your favorites, log, drill scores and saved work live only in this browser. Clearing Safari's website data erases them. Save a backup file now and then, for example to Files or iCloud Drive.</p>
+<div class="bk"><button class="btn pri" id="bexp">Download backup</button><label class="btn" style="display:inline-flex;align-items:center;cursor:pointer">Restore from file<input type="file" id="bimp" accept="application/json,.json" hidden></label><span class="note" id="bmsg" aria-live="polite"></span></div>
+</div></section>
+<div class="ov" id="wov" role="dialog" aria-modal="true" aria-label="Saved piece"><div class="md" style="display:block;max-width:900px">
+<div class="row" style="padding:14px 18px 0;align-items:center"><h2 id="wtt" style="font-size:26px"></h2><button class="btn close" id="wx" aria-label="Close">✕</button></div>
+<div class="cmp" id="wcmp"></div>
+<div class="row" style="padding:0 18px 18px"><button class="btn" id="wdel">Delete this piece</button></div>
+</div></div>
+<style>
+.pl{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;padding:24px 0 48px}
+.pstage{background:#262120;border-radius:14px;aspect-ratio:2/3;width:min(100%,calc((100vh - 120px)*.667));margin:0 auto;display:flex;justify-content:center;align-self:start}
+.pstage svg{height:100%;width:auto;max-width:100%;touch-action:none}
+.tones{display:flex;gap:8px}.tones button{width:44px;height:44px;border-radius:50%;border:3px solid transparent}.tones button.on{border-color:var(--ink)}
+.psize{font:28px "Alfa Slab One",serif}
+@media(max-width:860px){.pl{grid-template-columns:1fr}.pstage{width:min(100%,46vh)}}
+</style>
+<section class="view" id="v-place"><div class="wrap pl">
+<div class="pstage" id="pstage"></div>
+<div class="panel">
+<div><h2>Try it on</h2><div class="note" id="plname"></div></div>
+<label>Body placement<select class="field" id="plpart"><option value="forearm">Inner forearm</option><option value="upper">Upper arm</option><option value="calf">Calf</option><option value="hand">Back of hand</option><option value="ribs">Ribs (side)</option><option value="back">Upper back</option></select></label>
+<div><div style="color:var(--mute);font-size:14px;font-weight:600;margin-bottom:6px">Skin tone</div><div class="tones" id="pltone"></div></div>
+<label>Size (width) <input type="range" id="plsize" min="1" max="12" step=".25" value="3"></label>
+<div class="psize" id="plsz">3 in</div>
+<label>Rotate <input type="range" id="plrot" min="-180" max="180" value="0"></label>
+<p class="note" style="margin:0">Drag the design to move it. Sizes are to scale for an average adult; measure the real spot before you commit.</p>
+<div class="seg"><button id="plpick">Pick design</button><button id="plcenter">Re-center</button></div>
+</div></div></section>
 <style>
 .st{display:grid;grid-template-columns:300px minmax(0,1fr);gap:20px;padding:24px 0 48px}
 .stout{background:#fff;border-radius:14px;min-height:320px;display:flex;align-items:center;justify-content:center;padding:16px;color:#555;text-align:center}
@@ -616,11 +717,11 @@ let fav=new Set(ld('fav',[])),done=new Set(ld('done',[]));
 const byId=id=>DES.find(d=>d.id===id)||DES[0];
 
 /* ---------- routing ---------- */
-const VIEWS=['library','practice','stencil','log','basics'];
+const VIEWS=['library','practice','drills','work','place','stencil','log','basics'];
 function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'library';
 VIEWS.forEach(x=>$('v-'+x).classList.toggle('on',x===v));
 document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+v));
-if(v==='log')renderLog();if(v==='practice')loadPractice();window.scrollTo(0,0)}
+if(v==='log')renderLog();if(v==='practice')loadPractice();if(v==='work')renderWork();if(v==='place')renderPlace();window.scrollTo(0,0)}
 addEventListener('hashchange',route);
 
 /* ---------- library ---------- */
@@ -667,49 +768,100 @@ $('mprac').addEventListener('click',()=>{pState.id=cd.id;pState.img=null;pState.
 addEventListener('keydown',e=>{if(!$('ov').classList.contains('on'))return;if(e.key==='Escape')closeD();if(e.key==='ArrowRight')$('mnext').click();if(e.key==='ArrowLeft'&&cs>0)$('mprev').click()});
 
 /* ---------- practice ---------- */
-const pState={id:ld('cur','d000'),img:null,step:null,strokes:[],col:'#141414',start:null,hidden:false};
-const cv=$('cv'),cx=cv.getContext('2d');
-function loadPractice(){const D=byId(pState.id);
-if(pState.img){$('tpl').innerHTML=`<img src="${pState.img}" alt="Stencil template">`;$('pname').textContent='Your stencil';$('psub').textContent='Trace over your own stencil';$('pstep').innerHTML='<option>Full image</option>';return}
-const st=steps(D);if(pState.step==null)pState.step=st.length-1;
+const pState={id:ld('cur','d000'),img:null,imgSteps:null,step:null,strokes:[],col:'#141414',brush:'liner',start:null,hidden:false};
+const cv=$('cv'),cx=cv.getContext('2d'),pad=$('pad'),stage=$('stage');
+function loadPractice(){
+if(pState.img){const S=pState.imgSteps||[{t:'Full stencil',url:pState.img}];if(pState.step==null||pState.step>=S.length)pState.step=S.length-1;
+$('pname').textContent='Your stencil';$('psub').textContent='Steps worked out from your image';
+$('pstep').innerHTML=S.map((s,i)=>`<option value="${i}"${i===pState.step?' selected':''}>${i+1}. ${s.t}</option>`).join('');
+$('tpl').innerHTML=`<img src="${S[pState.step].url}" alt="Stencil template">`;return}
+const D=byId(pState.id),st=steps(D);if(pState.step==null||pState.step>=st.length)pState.step=st.length-1;
 $('pname').textContent=D.name;$('psub').textContent=`${D.style} · ${D.lvl}`;
 $('pstep').innerHTML=st.map((s,i)=>`<option value="${i}"${i===pState.step?' selected':''}>${i+1}. ${s.t}</option>`).join('');
 $('tpl').innerHTML=art(D,pState.step)}
 $('pstep').addEventListener('change',e=>{pState.step=+e.target.value;loadPractice()});
 $('pop').addEventListener('input',e=>{$('tpl').style.opacity=e.target.value/100});
 $('pcol').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pState.col=b.dataset.c;[...$('pcol').children].forEach(x=>x.classList.toggle('on',x===b))});
-function seg(s,i){const a=s.pts[i-1],b=s.pts[i];cx.globalCompositeOperation=s.c==='erase'?'destination-out':'source-over';cx.strokeStyle=s.c==='erase'?'#000':s.c;cx.lineWidth=s.w*(s.pen?(.35+b[2]):1);cx.lineCap='round';cx.beginPath();cx.moveTo(a[0],a[1]);cx.lineTo(b[0],b[1]);cx.stroke()}
+$('pbr').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pState.brush=b.dataset.b;[...$('pbr').children].forEach(x=>x.classList.toggle('on',x===b))});
+const rng=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+function seg(s,i,ctx=cx){const a=s.pts[i-1],b=s.pts[i],er=s.c==='erase',pr=s.pen?(.35+b[2]):1,w=s.w*pr;
+ctx.globalCompositeOperation=er?'destination-out':'source-over';
+if(s.b==='stipple'&&!er){ctx.globalAlpha=1;ctx.fillStyle=s.c;const r=rng(s.seed+i*7919),n=Math.max(1,Math.round(Math.hypot(b[0]-a[0],b[1]-a[1])/5*(.4+pr)));
+for(let k=0;k<n;k++){const t=r(),an=r()*6.283,rd=Math.sqrt(r())*w*1.8;ctx.beginPath();ctx.arc(a[0]+(b[0]-a[0])*t+Math.cos(an)*rd,a[1]+(b[1]-a[1])*t+Math.sin(an)*rd,1.3+r()*1.5,0,6.283);ctx.fill()}return}
+ctx.globalAlpha=(s.b==='shader'&&!er)?.07:1;ctx.strokeStyle=er?'#000':s.c;ctx.lineWidth=(s.b==='shader'&&!er)?w*3:w;ctx.lineCap='round';
+ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();ctx.globalAlpha=1}
 function redraw(){cx.clearRect(0,0,1000,1000);for(const s of pState.strokes){if(s.pts.length===1)s.pts.push([s.pts[0][0]+.1,s.pts[0][1],s.pts[0][2]]);for(let i=1;i<s.pts.length;i++)seg(s,i)}}
-let drawing=null;
-const pos=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width*1000,(e.clientY-r.top)/r.height*1000,e.pressure||.5]};
+/* view: translate, rotate, zoom */
+const view={x:0,y:0,s:1,r:0};
+function applyView(){stage.style.transform=`translate(${view.x}px,${view.y}px) rotate(${view.r}rad) scale(${view.s})`;$('pzoom').textContent=Math.round(view.s*100)+'%'}
+const padC=()=>{const R=pad.getBoundingClientRect();return{cx:R.left+R.width/2,cy:R.top+R.height/2,w:R.width}};
+const toLocal=(X,Y,v=view)=>{const P=padC(),dx=X-P.cx-v.x,dy=Y-P.cy-v.y,c=Math.cos(v.r),s=Math.sin(v.r);return[(dx*c+dy*s)/v.s,(-dx*s+dy*c)/v.s,P]};
+const pos=e=>{const[ux,uy,P]=toLocal(e.clientX,e.clientY);return[(ux/P.w+.5)*1000,(uy/P.w+.5)*1000,e.pressure||.5]};
+function anchor(X,Y,local,s,r){const P=padC(),c=Math.cos(r),sn=Math.sin(r),lx=local[0]*s,ly=local[1]*s;view.s=s;view.r=r;view.x=X-P.cx-(lx*c-ly*sn);view.y=Y-P.cy-(lx*sn+ly*c);applyView()}
+$('pvreset').addEventListener('click',()=>{Object.assign(view,{x:0,y:0,s:1,r:0});applyView()});
+const rot=d=>{const P=padC(),l=toLocal(P.cx,P.cy);anchor(P.cx,P.cy,l,view.s,view.r+d)};
+$('prl').addEventListener('click',()=>rot(-PI/12));$('prr').addEventListener('click',()=>rot(PI/12));
+pad.addEventListener('wheel',e=>{e.preventDefault();const l=toLocal(e.clientX,e.clientY);anchor(e.clientX,e.clientY,l,Math.min(6,Math.max(.5,view.s*Math.exp(-e.deltaY*.0015))),view.r)},{passive:false});
+/* drawing + gestures */
+let drawing=null,gest=null;const touches=new Map();
 let penOnly=ld('pen',false);$('ppen').checked=penOnly;
-const setPen=(on,msg)=>{penOnly=on;$('ppen').checked=on;sv('pen',on);if(msg)$('ppenmsg').textContent=msg};
+const setPen=(on,msg)=>{penOnly=on;$('ppen').checked=on;sv('pen',on);if(msg)$('ppenmsg').textContent=msg;const d=$('dpen');if(d)d.checked=on};
 $('ppen').addEventListener('change',e=>setPen(e.target.checked,e.target.checked?'Only Apple Pencil draws. Your palm and fingers are ignored.':'Fingers and Pencil both draw.'));
+const gInfo=()=>{const[a,b]=[...touches.values()];return{mx:(a.x+b.x)/2,my:(a.y+b.y)/2,d:Math.hypot(b.x-a.x,b.y-a.y)||1,an:Math.atan2(b.y-a.y,b.x-a.x)}};
 cv.addEventListener('pointerdown',e=>{
 if(e.pointerType==='pen'&&!penOnly)setPen(true,'Apple Pencil detected. Your palm and fingers are now ignored.');
-if(penOnly&&e.pointerType==='touch')return;   /* palm or finger: ignore */
-if(drawing)return;                              /* one stroke at a time */
+if(e.pointerType==='touch'){touches.set(e.pointerId,{x:e.clientX,y:e.clientY});
+if(touches.size>=2){if(drawing&&drawing.touch){pState.strokes.pop();redraw();drawing=null}const g=gInfo();gest={...g,s:view.s,r:view.r,l:toLocal(g.mx,g.my)};return}
+if(penOnly)return}
+if(drawing)return;
 e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(_){}
-drawing={pid:e.pointerId,c:pState.col,w:+$('pw').value*2,pen:e.pointerType==='pen',pts:[pos(e)]};pState.strokes.push(drawing);if(!pState.start)pState.start=Date.now()});
-cv.addEventListener('pointermove',e=>{if(!drawing||e.pointerId!==drawing.pid)return;
+drawing={pid:e.pointerId,touch:e.pointerType==='touch',c:pState.col,b:pState.brush,seed:Math.floor(Math.random()*1e9),w:+$('pw').value*2,pen:e.pointerType==='pen',pts:[pos(e)]};pState.strokes.push(drawing);if(!pState.start)pState.start=Date.now()});
+cv.addEventListener('pointermove',e=>{
+if(e.pointerType==='touch'&&touches.has(e.pointerId)){touches.set(e.pointerId,{x:e.clientX,y:e.clientY});
+if(gest&&touches.size>=2){const g=gInfo();anchor(g.mx,g.my,gest.l,Math.min(6,Math.max(.5,gest.s*g.d/gest.d)),gest.r+(g.an-gest.an));return}}
+if(!drawing||e.pointerId!==drawing.pid)return;
 const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];for(const ev of (evs.length?evs:[e])){drawing.pts.push(pos(ev));seg(drawing,drawing.pts.length-1)}});
-const endS=e=>{if(!drawing||e.pointerId!==drawing.pid)return;if(drawing.pts.length===1)redraw();drawing=null};
+const endS=e=>{if(e.pointerType==='touch'){touches.delete(e.pointerId);if(touches.size<2)gest=null}
+if(!drawing||e.pointerId!==drawing.pid)return;if(drawing.pts.length===1)redraw();drawing=null};
 cv.addEventListener('pointerup',endS);cv.addEventListener('pointercancel',endS);
-cv.addEventListener('touchstart',e=>{if(penOnly)e.preventDefault()},{passive:false});
+cv.addEventListener('touchstart',e=>{if(penOnly||e.touches.length>1)e.preventDefault()},{passive:false});
 $('pundo').addEventListener('click',()=>{pState.strokes.pop();redraw()});
 $('pclr').addEventListener('click',()=>{pState.strokes=[];redraw()});
 $('phide').addEventListener('click',e=>{pState.hidden=!pState.hidden;$('tpl').style.visibility=pState.hidden?'hidden':'';e.target.textContent=pState.hidden?'Show template':'Hide template'});
 $('ppick').addEventListener('click',()=>{location.hash='library'});
-$('prnd').addEventListener('click',()=>{pState.id=DES[Math.floor(Math.random()*DES.length)].id;pState.img=null;pState.step=null;pState.strokes=[];redraw();loadPractice()});
+$('prnd').addEventListener('click',()=>{pState.id=DES[Math.floor(Math.random()*DES.length)].id;pState.img=null;pState.imgSteps=null;pState.step=null;pState.strokes=[];redraw();loadPractice()});
 const mins=()=>pState.start?Math.max(1,Math.round((Date.now()-pState.start)/60000)):0;
 setInterval(()=>{if(!pState.start)return;const s=Math.floor((Date.now()-pState.start)/1000);$('ptime').textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`},1000);
 $('plog').addEventListener('click',()=>{$('lm').value=mins()||30;$('lx').value=pState.img?'My stencil':byId(pState.id).name;$('lt').value='Full design';pState.start=null;$('ptime').textContent='0:00';location.hash='log'});
+$('psave').addEventListener('click',async()=>{if(!pState.strokes.length){$('pmsg').textContent='Draw something first, then save it.';return}
+const c=document.createElement('canvas');c.width=c.height=800;const x=c.getContext('2d');x.fillStyle='#f4eee3';x.fillRect(0,0,800,800);x.drawImage(cv,0,0,800,800);
+await saveWork({id:Date.now(),date:ds(new Date()),design:pState.img?'My stencil':byId(pState.id).name,did:pState.img?'stencil':pState.id,img:c.toDataURL('image/jpeg',.85)});
+$('pmsg').textContent='Saved to My work.'});
 
 /* ---------- stencil ---------- */
 let srcImg=null,stUrl=null;
 $('sf').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{srcImg=i;makeSt()};i.src=r.result};r.readAsDataURL(f)});
 $('slib').addEventListener('click',()=>{const D=byId(ld('cur','d000'));const i=new Image();i.onload=()=>{srcImg=i;$('sm').value='solid';makeSt()};i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(art(D,null,{defs:true,bg:true,size:800}))});
 ['sm','st','sc','smir','sw'].forEach(id=>$(id).addEventListener('input',()=>srcImg&&makeSt()));
+let stSteps=null;
+function buildSteps(g,W,H,t,col){
+const cr=parseInt(col.slice(1,3),16),cg=parseInt(col.slice(3,5),16),cb=parseInt(col.slice(5,7),16);
+const mag=new Float32Array(W*H);for(let y=1;y<H-1;y++)for(let X=1;X<W-1;X++){const i=y*W+X,gx=-g[i-W-1]-2*g[i-1]-g[i+W-1]+g[i-W+1]+2*g[i+1]+g[i+W+1],gy=-g[i-W-1]-2*g[i-W]-g[i-W+1]+g[i+W-1]+2*g[i+W]+g[i+W+1];mag[i]=Math.hypot(gx,gy)}
+const nz=[];for(let i=0;i<W*H;i+=3)if(mag[i]>40)nz.push(mag[i]);nz.sort((a,b)=>a-b);const pc=q=>nz.length?nz[Math.min(nz.length-1,Math.floor(nz.length*q))]:200;
+const hi=pc(.6),lo=pc(.2);
+/* guides: blurred silhouette at low resolution */
+const sw=Math.max(8,Math.round(W/10)),sh=Math.max(8,Math.round(H/10)),sm=document.createElement('canvas');sm.width=sw;sm.height=sh;
+const src=document.createElement('canvas');src.width=W;src.height=H;const sx=src.getContext('2d'),sd=sx.createImageData(W,H);for(let i=0;i<W*H;i++){const v=g[i];sd.data[i*4]=sd.data[i*4+1]=sd.data[i*4+2]=v;sd.data[i*4+3]=255}sx.putImageData(sd,0,0);
+const smx=sm.getContext('2d');smx.drawImage(src,0,0,sw,sh);const big=document.createElement('canvas');big.width=W;big.height=H;const bx=big.getContext('2d');bx.imageSmoothingEnabled=true;bx.drawImage(sm,0,0,W,H);const bl=bx.getImageData(0,0,W,H).data;
+const layer=(fn)=>{const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),o=x.createImageData(W,H),d=o.data;
+for(let i=0;i<W*H;i++){const r=fn(i);if(r){d[i*4]=r[0];d[i*4+1]=r[1];d[i*4+2]=r[2];d[i*4+3]=r[3]}}x.putImageData(o,0,0);return c.toDataURL('image/png')};
+const BLUE=[90,169,230,170],INK=[cr,cg,cb,255],SHD=[cr,cg,cb,110];
+const guide=i=>bl[i*4]<215;
+return[{t:'Block in guides',url:layer(i=>guide(i)&&!(guide(i-1)&&guide(i+1)&&guide(i-W)&&guide(i+W))?BLUE:guide(i)?[90,169,230,40]:null)},
+{t:'Main outline',url:layer(i=>mag[i]>hi?INK:guide(i)&&!(guide(i-1)&&guide(i+1)&&guide(i-W)&&guide(i+W))?BLUE:null)},
+{t:'Inner details',url:layer(i=>mag[i]>lo?INK:null)},
+{t:'Shading',url:layer(i=>mag[i]>lo?INK:g[i]<t?SHD:null)},
+{t:'Full stencil',url:layer(i=>mag[i]>lo||g[i]<t?INK:null)}]}
 function makeSt(){const max=900,k=Math.min(1,max/Math.max(srcImg.width,srcImg.height)),W=Math.round(srcImg.width*k),H=Math.round(srcImg.height*k);
 const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,W,H);x.drawImage(srcImg,0,0,W,H);
 const id=x.getImageData(0,0,W,H),d=id.data,g=new Float32Array(W*H);for(let i=0;i<W*H;i++)g[i]=d[i*4]*.3+d[i*4+1]*.59+d[i*4+2]*.11;
@@ -718,11 +870,11 @@ const out=x.createImageData(W,H),o=out.data;
 for(let y=0;y<H;y++)for(let X=0;X<W;X++){const i=y*W+X;let ink;
 if(mode==='solid')ink=g[i]<t;else{if(X===0||y===0||X===W-1||y===H-1){ink=false}else{const gx=-g[i-W-1]-2*g[i-1]-g[i+W-1]+g[i-W+1]+2*g[i+1]+g[i+W+1],gy=-g[i-W-1]-2*g[i-W]-g[i-W+1]+g[i+W-1]+2*g[i+W]+g[i+W+1];ink=Math.hypot(gx,gy)>(260-t)*2.2}}
 const p=i*4;if(ink){o[p]=cr;o[p+1]=cg;o[p+2]=cb}else{o[p]=o[p+1]=o[p+2]=255}o[p+3]=255}
-x.putImageData(out,0,0);stUrl=c.toDataURL('image/png');
+x.putImageData(out,0,0);stUrl=c.toDataURL('image/png');stSteps=buildSteps(g,W,H,t,col);
 let url=stUrl;if($('smir').checked){const m=document.createElement('canvas');m.width=W;m.height=H;const mx=m.getContext('2d');mx.translate(W,0);mx.scale(-1,1);mx.drawImage(c,0,0);url=m.toDataURL('image/png')}
 $('sout').innerHTML=`<img src="${url}" alt="Stencil preview">`;
 const inch=+$('sw').value||4;$('snote').textContent=`Print at ${inch} in wide × ${(inch*H/W).toFixed(1)} in tall. Right-click or long-press the stencil to save it.`}
-$('sprac').addEventListener('click',()=>{if(!stUrl){$('snote').textContent='Make a stencil first, then practice over it.';return}pState.img=stUrl;pState.strokes=[];redraw();location.hash='practice'});
+$('sprac').addEventListener('click',()=>{if(!stUrl){$('snote').textContent='Make a stencil first, then practice over it.';return}pState.img=stUrl;pState.imgSteps=stSteps;pState.step=null;pState.strokes=[];redraw();location.hash='practice'});
 
 /* ---------- log ---------- */
 const ds=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
@@ -738,7 +890,130 @@ const bars=[];for(let i=13;i>=0;i--){const x=new Date();x.setDate(x.getDate()-i)
 const mx=Math.max(30,...bars.map(b=>b[1]));$('lbars').innerHTML=bars.map(([k,m])=>`<div style="height:${m/mx*100}%" title="${k}: ${m} min"></div>`).join('');
 $('lent').innerHTML=LOG.length?[...LOG].sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id).map(x=>`<li><div><b>${esc(x.type)}</b> · ${x.min} min${x.design?` · ${esc(x.design)}`:''}<br><small>${esc(x.date)}</small>${x.notes?`<p style="margin:6px 0 0">${esc(x.notes)}</p>`:''}</div><button data-del="${x.id}" aria-label="Delete entry">✕</button></li>`).join(''):`<li><div style="color:var(--mute)">No sessions yet. This week: ${wmin} minutes. Log your first practice on the left.</div></li>`}
 
-renderGrid();route();
+/* ---------- drills ---------- */
+const dt=$('dt'),dc=$('dc'),dtx=dt.getContext('2d'),dcx=dc.getContext('2d');
+const DN={line:'Line',circle:'Circle',ellipse:'Oval',scurve:'S-curve',wave:'Wave',spiral:'Spiral'};
+let dType='line',target=[],dStrokes=[],dDraw=null,dCount=0,dStart=null,dBest=ld('drillbest',{});
+const R=(a,b)=>a+Math.random()*(b-a);
+function makeTarget(){const p=[],N=400;
+if(dType==='line'){const a=R(0,PI),L=R(500,700),cxp=R(420,580),cyp=R(420,580);for(let i=0;i<=N;i++){const t=i/N-.5;p.push([cxp+Math.cos(a)*L*t,cyp+Math.sin(a)*L*t])}}
+if(dType==='circle'){const r=R(200,320),o=R(0,6.28);for(let i=0;i<=N;i++){const a=o+i/N*2*PI;p.push([500+Math.cos(a)*r,500+Math.sin(a)*r])}}
+if(dType==='ellipse'){const rx=R(280,360),ry=R(120,200),rt=R(0,PI);for(let i=0;i<=N;i++){const a=i/N*2*PI,x=Math.cos(a)*rx,y=Math.sin(a)*ry;p.push([500+x*Math.cos(rt)-y*Math.sin(rt),500+x*Math.sin(rt)+y*Math.cos(rt)])}}
+if(dType==='scurve'){const fl=Math.random()<.5;const P0=[180,fl?800:200],P1=[R(700,900),fl?R(700,900):R(100,300)],P2=[R(100,300),fl?R(100,300):R(700,900)],P3=[820,fl?200:800];for(let i=0;i<=N;i++){const t=i/N,u=1-t;p.push([u*u*u*P0[0]+3*u*u*t*P1[0]+3*u*t*t*P2[0]+t*t*t*P3[0],u*u*u*P0[1]+3*u*u*t*P1[1]+3*u*t*t*P2[1]+t*t*t*P3[1]])}}
+if(dType==='wave'){const A=R(60,120),f=R(1.5,3),y0=R(400,600);for(let i=0;i<=N;i++){const x=150+700*i/N;p.push([x,y0+A*Math.sin((i/N)*f*2*PI)])}}
+if(dType==='spiral'){const turns=R(2.5,3.5),o=R(0,6.28);for(let i=0;i<=N;i++){const t=i/N,a=o+t*turns*2*PI,r=20+t*300;p.push([500+Math.cos(a)*r,500+Math.sin(a)*r])}}
+target=p;dStrokes=[];dcx.clearRect(0,0,1000,1000);drawTarget();setScore(null)}
+function drawTarget(){dtx.clearRect(0,0,1000,1000);dtx.lineCap=dtx.lineJoin='round';dtx.beginPath();target.forEach((q,i)=>i?dtx.lineTo(q[0],q[1]):dtx.moveTo(q[0],q[1]));
+dtx.strokeStyle='rgba(20,20,20,.12)';dtx.lineWidth=46;dtx.stroke();dtx.setLineDash([10,12]);dtx.strokeStyle='rgba(20,20,20,.4)';dtx.lineWidth=2;dtx.stroke();dtx.setLineDash([]);
+dtx.fillStyle='#2a9d8f';dtx.beginPath();dtx.arc(target[0][0],target[0][1],12,0,6.283);dtx.fill()}
+function resample(pts,step){const o=[];if(!pts.length)return o;o.push(pts[0]);let acc=0;for(let i=1;i<pts.length;i++){const a=o[o.length-1],b=pts[i],d=Math.hypot(b[0]-a[0],b[1]-a[1]);if(d>=step){o.push(b)}}return o}
+function score(){const U=dStrokes.flatMap(s=>resample(s,6));if(U.length<4)return null;const tol=30;
+const near=(p,L)=>{let m=1e9;for(const q of L){const d=(p[0]-q[0])**2+(p[1]-q[1])**2;if(d<m)m=d}return Math.sqrt(m)};
+const err=U.reduce((a,p)=>a+near(p,target),0)/U.length,acc=Math.max(0,1-err/tol);
+const T=target.filter((_,i)=>i%2===0),cov=T.filter(q=>near(q,U)<tol).length/T.length;
+let turns=[];for(const s of dStrokes){const r=resample(s,10);for(let i=2;i<r.length;i++){const a1=Math.atan2(r[i-1][1]-r[i-2][1],r[i-1][0]-r[i-2][0]),a2=Math.atan2(r[i][1]-r[i-1][1],r[i][0]-r[i-1][0]);let d=a2-a1;while(d>PI)d-=2*PI;while(d<-PI)d+=2*PI;turns.push(d)}}
+let jit=0;for(let i=1;i<turns.length;i++)jit+=Math.abs(turns[i]-turns[i-1]);jit=turns.length>1?jit/(turns.length-1):0;const sm=Math.max(0,1-jit/.45);
+return{acc,cov,sm,total:Math.round(100*(.45*acc+.35*cov+.2*sm))}}
+function setScore(s){const b=$('dscore').querySelector('.big');if(!s){b.textContent='–';['dm1','dm2','dm3'].forEach(i=>$(i).style.width='0');$('dtip').textContent='';return}
+b.textContent=s.total;$('dm1').style.width=s.acc*100+'%';$('dm2').style.width=s.cov*100+'%';$('dm3').style.width=s.sm*100+'%';
+const low=Math.min(s.acc,s.cov,s.sm);$('dtip').textContent=s.total>=90?'Excellent, shop-ready linework.':low===s.cov?'Follow the whole guide from end to end without lifting.':low===s.acc?'Stay closer to the center line. Slow down a little.':'Smoother: move from your elbow and shoulder, not just your wrist.';
+if(!dBest[dType]||s.total>dBest[dType]){dBest[dType]=s.total;sv('drillbest',dBest)}renderBest()}
+function renderBest(){$('dbest').innerHTML=Object.keys(DN).map(k=>`<li>${DN[k]}</li><li><b>${dBest[k]??'–'}</b></li>`).join('');$('dcount').textContent=`${dCount} drill${dCount===1?'':'s'} this session`}
+const dpos=e=>{const r=dc.getBoundingClientRect();return[(e.clientX-r.left)/r.width*1000,(e.clientY-r.top)/r.height*1000]};
+dc.addEventListener('pointerdown',e=>{if(e.pointerType==='pen'&&!penOnly)setPen(true,'Apple Pencil detected. Your palm and fingers are now ignored.');if(penOnly&&e.pointerType==='touch')return;if(dDraw)return;
+e.preventDefault();try{dc.setPointerCapture(e.pointerId)}catch(_){}dDraw={pid:e.pointerId,pts:[dpos(e)]};dStrokes.push(dDraw.pts);if(!dStart)dStart=Date.now()});
+dc.addEventListener('pointermove',e=>{if(!dDraw||e.pointerId!==dDraw.pid)return;const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];
+for(const ev of (evs.length?evs:[e])){const p=dpos(ev),a=dDraw.pts[dDraw.pts.length-1];dDraw.pts.push(p);dcx.strokeStyle='#141414';dcx.lineWidth=7;dcx.lineCap='round';dcx.beginPath();dcx.moveTo(a[0],a[1]);dcx.lineTo(p[0],p[1]);dcx.stroke()}});
+const dEnd=e=>{if(!dDraw||e.pointerId!==dDraw.pid)return;dDraw=null;const s=score();if(s){dCount++;setScore(s)}};
+dc.addEventListener('pointerup',dEnd);dc.addEventListener('pointercancel',dEnd);
+dc.addEventListener('touchstart',e=>{if(penOnly)e.preventDefault()},{passive:false});
+$('dtype').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;dType=b.dataset.t;[...$('dtype').children].forEach(x=>x.classList.toggle('on',x===b));makeTarget()});
+$('dnew').addEventListener('click',makeTarget);
+$('dclr').addEventListener('click',()=>{dStrokes=[];dcx.clearRect(0,0,1000,1000);setScore(null)});
+$('dpen').addEventListener('change',e=>setPen(e.target.checked,e.target.checked?'Only Apple Pencil draws. Your palm and fingers are ignored.':'Fingers and Pencil both draw.'));
+$('dlog').addEventListener('click',()=>{$('lm').value=dStart?Math.max(1,Math.round((Date.now()-dStart)/60000)):15;$('lt').value='Linework drills';$('lx').value='';$('ln').value=`${dCount} drills. Best: ${Object.keys(DN).filter(k=>dBest[k]).map(k=>DN[k]+' '+dBest[k]).join(', ')}`;dStart=null;location.hash='log'});
+$('dpen').checked=penOnly;makeTarget();renderBest();
+
+/* ---------- my work (IndexedDB) ---------- */
+let WORK=[],dbh=null;
+const dbOpen=()=>new Promise(res=>{try{const r=indexedDB.open('inkp',1);r.onupgradeneeded=()=>r.result.createObjectStore('work',{keyPath:'id'});r.onsuccess=()=>{dbh=r.result;res(dbh)};r.onerror=()=>res(null)}catch(e){res(null)}});
+const dbTx=(mode,fn)=>new Promise(res=>{if(!dbh)return res(null);try{const t=dbh.transaction('work',mode),s=t.objectStore('work'),q=fn(s);t.oncomplete=()=>res(q&&q.result);t.onerror=()=>res(null)}catch(e){res(null)}});
+async function loadWork(){await dbOpen();const a=await dbTx('readonly',s=>s.getAll());WORK=(a||WORK).sort((x,y)=>x.id-y.id)}
+async function saveWork(o){WORK.push(o);await dbTx('readwrite',s=>s.put(o));if(location.hash==='#work')renderWork()}
+async function delWork(id){WORK=WORK.filter(w=>w.id!==id);await dbTx('readwrite',s=>s.delete(id))}
+let wSel=null;const fPick=new Set();
+function renderWork(){
+$('wgrid').innerHTML=WORK.length?[...WORK].reverse().map(w=>`<button class="wcard" data-w="${w.id}"><img src="${w.img}" alt=""><div><b>${esc(w.design)}</b>${esc(w.date)}</div></button>`).join(''):'<p class="note">Nothing saved yet. Use "Save to My work" on the Practice canvas.</p>';
+const favD=[...fav].map(byId);
+$('fsel').innerHTML=(favD.map(d=>`<button class="wcard${fPick.has('d:'+d.id)?' sel':''}" data-f="d:${d.id}">${fPick.has('d:'+d.id)?'<span class="ck">✓</span>':''}${art(d)}<div><b>${esc(d.name)}</b>Favorite</div></button>`).join('')+
+WORK.map(w=>`<button class="wcard${fPick.has('w:'+w.id)?' sel':''}" data-f="w:${w.id}">${fPick.has('w:'+w.id)?'<span class="ck">✓</span>':''}<img src="${w.img}" alt=""><div><b>${esc(w.design)}</b>My work</div></button>`).join(''))||'<p class="note">Favorite some designs in the Library (♥) or save practice pieces to fill a sheet.</p>'}
+$('wgrid').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b)return;wSel=WORK.find(w=>w.id===+b.dataset.w);if(!wSel)return;
+const first=WORK.find(w=>w.did===wSel.did);$('wtt').textContent=wSel.design;
+$('wcmp').innerHTML=(first&&first.id!==wSel.id?`<figure><img src="${first.img}" alt="First try"><figcaption>First try · ${esc(first.date)}</figcaption></figure>`:'')+`<figure><img src="${wSel.img}" alt="This piece"><figcaption>${first&&first.id!==wSel.id?'This one':'Saved'} · ${esc(wSel.date)}</figcaption></figure>`;
+$('wov').classList.add('on')});
+const wClose=()=>$('wov').classList.remove('on');
+$('wx').addEventListener('click',wClose);$('wov').addEventListener('click',e=>{if(e.target===$('wov'))wClose()});
+$('wdel').addEventListener('click',async()=>{if(!wSel)return;if($('wdel').dataset.sure!=='1'){$('wdel').dataset.sure='1';$('wdel').textContent='Tap again to delete';return}
+$('wdel').dataset.sure='';$('wdel').textContent='Delete this piece';await delWork(wSel.id);fPick.delete('w:'+wSel.id);wClose();renderWork()});
+$('fsel').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;const k=b.dataset.f;fPick.has(k)?fPick.delete(k):fPick.add(k);renderWork()});
+const loadImg=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src});
+$('fbuild').addEventListener('click',async()=>{const keys=[...fPick];const out=$('fsout');out.hidden=false;
+if(!keys.length){out.innerHTML='<p class="note">Tap at least one design above first.</p>';return}
+out.innerHTML='<p class="note">Building your sheet…</p>';
+const cols=+$('fcol').value,cell=560,gap=40,head=260,foot=90,rows=Math.ceil(keys.length/cols),W=cols*cell+(cols+1)*gap,H=head+rows*(cell+70)+foot;
+const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.fillStyle=$('fpap').value;x.fillRect(0,0,W,H);
+x.strokeStyle='#141414';x.lineWidth=10;x.strokeRect(24,24,W-48,H-48);x.lineWidth=3;x.strokeRect(44,44,W-88,H-88);
+x.fillStyle='#141414';x.textAlign='center';x.font='120px "Alfa Slab One", Georgia, serif';x.fillText($('fst').value.trim()||'FLASH',W/2,200);
+for(let i=0;i<keys.length;i++){const k=keys[i],col=i%cols,row=Math.floor(i/cols),X=gap+col*(cell+gap),Y=head+row*(cell+70);let img,label;
+if(k[0]==='d'){const d=byId(k.slice(2));img=await loadImg('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(art(d,null,{defs:true,size:cell})));label=d.name}
+else{const w=WORK.find(q=>q.id===+k.slice(2));if(!w)continue;img=await loadImg(w.img);label=w.design;x.save();x.globalCompositeOperation='multiply'}
+if(img)x.drawImage(img,X,Y,cell,cell);x.restore();x.globalCompositeOperation='source-over';
+x.fillStyle='#141414';x.font='600 30px "Work Sans", system-ui, sans-serif';x.fillText(`${i+1}. ${label.length>34?label.slice(0,33)+'…':label}`,X+cell/2,Y+cell+46)}
+const nm=$('fsn').value.trim();if(nm){x.font='600 40px "Work Sans", system-ui, sans-serif';x.fillText(nm,W/2,H-60)}
+out.innerHTML=`<img src="${c.toDataURL('image/jpeg',.92)}" alt="Your flash sheet"><p class="note">Long-press (iPad) or right-click the sheet to save it, then print or share it.</p>`});
+/* backup */
+$('bexp').addEventListener('click',()=>{const ls={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith('inkp.'))ls[k]=localStorage.getItem(k)}}catch(e){}
+const blob=new Blob([JSON.stringify({app:'ink-practice',v:1,saved:new Date().toISOString(),ls,work:WORK})],{type:'application/json'});
+const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`ink-practice-backup-${ds(new Date())}.json`;document.body.appendChild(a);a.click();a.remove();
+$('bmsg').textContent=`Backup made: ${WORK.length} saved pieces, ${LOG.length} log entries. If nothing downloaded, open the app from your GitHub site; previews here can block downloads.`});
+$('bimp').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=async()=>{try{const b=JSON.parse(r.result);if(b.app!=='ink-practice')throw 0;
+for(const[k,v]of Object.entries(b.ls||{}))if(k.startsWith('inkp.'))try{localStorage.setItem(k,v)}catch(_){}
+for(const w of b.work||[])if(!WORK.some(q=>q.id===w.id)){WORK.push(w);await dbTx('readwrite',s=>s.put(w))}
+fav=new Set(ld('fav',[]));done=new Set(ld('done',[]));LOG=ld('log',[]);dBest=ld('drillbest',{});renderBest();renderWork();renderGrid();
+$('bmsg').textContent=`Restored ${(b.work||[]).length} saved pieces and your log, favorites and scores.`}catch(err){$('bmsg').textContent='That file is not an Ink Practice backup.'}};r.readAsText(f);e.target.value=''});
+
+/* ---------- placement preview ---------- */
+const PARTS={
+forearm:{ppi:46,d:'M120,40C150,28 250,28 280,40L262,520C250,548 150,548 138,520Z',x:'M138,520C128,566 272,566 262,520',c:[200,260]},
+upper:{ppi:40,d:'M100,40C160,16 250,16 305,40L292,550C240,566 160,566 112,550Z',x:'M100,40C120,10 285,10 305,40',c:[200,280]},
+calf:{ppi:34,d:'M128,30C200,8 292,30 292,120C302,260 272,420 242,575L168,575C148,420 108,260 113,120C113,70 118,45 128,30Z',x:'M168,575C170,590 240,590 242,575',c:[205,210]},
+hand:{ppi:62,d:'M128,300C118,250 124,225 142,220L268,220C284,225 290,245 284,300L272,560L142,560Z',x:'M140,222L138,90C138,70 168,70 168,90L170,222ZM174,222L174,60C174,40 204,40 204,60L204,222ZM208,222L210,72C210,52 240,52 240,72L238,222ZM242,226L248,110C248,92 276,92 276,110L270,236ZM132,330C100,300 80,262 74,236C70,222 86,214 96,224C110,244 124,262 140,280Z',c:[206,360]},
+ribs:{ppi:30,d:'M140,40C200,28 262,60 272,120L284,575L128,575C108,420 98,250 108,130C110,80 120,55 140,40Z',x:'M140,40C120,20 180,10 210,30',c:[195,300]},
+back:{ppi:22,d:'M70,70C130,48 270,48 330,70L350,190C338,310 308,430 306,575L94,575C92,430 62,310 50,190Z',x:'M150,62C160,30 240,30 250,62',c:[200,220]}};
+const TONES=['#f3d6c2','#e2b48f','#c68a5e','#8d5a3b','#5a3825'];
+const place={id:null,part:'forearm',tone:1,size:3,rot:0,x:null,y:null};
+$('pltone').innerHTML=TONES.map((t,i)=>`<button data-i="${i}" style="background:${t}" aria-label="Skin tone ${i+1}"${i===1?' class="on"':''}></button>`).join('');
+function renderPlace(){const D=byId(place.id||ld('cur','d000')),P=PARTS[place.part];if(place.x==null){place.x=P.c[0];place.y=P.c[1]}
+const w=place.size*P.ppi,tone=TONES[place.tone];
+$('plname').textContent=D.name;$('plsz').textContent=`${place.size} in wide`;
+const sv2=art(D,null,{}).replace('<svg ',`<svg x="${-w/2}" y="${-w/2}" width="${w}" height="${w}" `);
+$('pstage').innerHTML=`<svg viewBox="0 0 400 600" xmlns="http://www.w3.org/2000/svg" id="plsvg"><path d="${P.d}" fill="${tone}" stroke="rgba(0,0,0,.35)" stroke-width="2"/><path d="${P.x}" fill="${tone}" stroke="rgba(0,0,0,.35)" stroke-width="2"/>
+<g id="plg" transform="translate(${place.x},${place.y}) rotate(${place.rot})" style="mix-blend-mode:multiply;cursor:grab" opacity=".9"><rect x="${-w/2}" y="${-w/2}" width="${w}" height="${w}" fill="transparent"/>${sv2.replace(/<rect width="200" height="200" fill="#fff"\/>/,'')}</g></svg>`;
+const svg=$('plsvg'),g=$('plg');let drag=null;
+const sp=e=>{const m=svg.getScreenCTM().inverse(),p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(m)};
+g.addEventListener('pointerdown',e=>{e.preventDefault();try{g.setPointerCapture(e.pointerId)}catch(_){}const p=sp(e);drag={dx:p.x-place.x,dy:p.y-place.y}});
+g.addEventListener('pointermove',e=>{if(!drag)return;const p=sp(e);place.x=p.x-drag.dx;place.y=p.y-drag.dy;g.setAttribute('transform',`translate(${place.x},${place.y}) rotate(${place.rot})`)});
+const up=()=>drag=null;g.addEventListener('pointerup',up);g.addEventListener('pointercancel',up)}
+$('plpart').addEventListener('change',e=>{place.part=e.target.value;place.x=null;renderPlace()});
+$('pltone').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;place.tone=+b.dataset.i;[...$('pltone').children].forEach(x=>x.classList.toggle('on',x===b));renderPlace()});
+$('plsize').addEventListener('input',e=>{place.size=+e.target.value;renderPlace()});
+$('plrot').addEventListener('input',e=>{place.rot=+e.target.value;renderPlace()});
+$('plpick').addEventListener('click',()=>{location.hash='library'});
+$('plcenter').addEventListener('click',()=>{place.x=null;renderPlace()});
+
+$('mplace').addEventListener('click',()=>{place.id=cd.id;place.x=null;closeD();location.hash='place'});
+renderGrid();route();loadWork().then(()=>{if(location.hash==='#work')renderWork()});
+try{if('serviceWorker' in navigator&&location.protocol==='https:'&&/github\.io$/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#lf input,#lf textarea,#lf select,#q').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>

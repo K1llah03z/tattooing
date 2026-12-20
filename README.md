@@ -3,12 +3,15 @@
 A tattoo practice app that runs in the browser. Everything is in one page with no build step.
 
 - **Library:** 1,080 designs (108 motifs, including Japanese & Chinese, Korean, anime-style and love & meaning collections, × 5 styles × solo or framed). Each one breaks down into step-by-step drawing stages with tips.
-- **Practice:** trace any design on a canvas, at any step, with template opacity, brush, eraser, undo and a session timer.
-- **Stencil:** turn a drawing or photo into stencil lines (outline or solid), mirror it and set the print size.
+- **Practice:** trace any design at any step. Two-finger zoom, pan and rotate; liner, shader and stipple brushes; Apple Pencil pressure and palm rejection; undo, timer and "Save to My work".
+- **Drills:** trace lines, circles, ovals, S-curves, waves and spirals and get scored on accuracy, coverage and smoothness. Best scores are kept.
+- **My work:** saved practice pieces, with your first try shown next to your latest. Includes a **flash sheet builder** and **backup/restore**.
+- **Try on:** preview any design on a forearm, upper arm, calf, hand, ribs or back, to scale in inches, with skin tones.
+- **Stencil:** turn a drawing or photo into stencil lines (outline or solid), mirror it and set the print size. Practicing over a stencil gives automatic steps: guides, outline, details, shading.
 - **Log:** track practice sessions, total hours, day streak and the last 14 days.
 - **Basics:** line weight, drills, needle groupings, safety and getting an apprenticeship.
 
-Favorites, completed designs and the practice log are saved in your browser (localStorage).
+Everything is saved in the browser on that device (localStorage and IndexedDB). Use **My work → Download backup** now and then. Once the site is on GitHub Pages it also works offline after the first visit (`sw.js`).
 
 ## Publish on GitHub Pages
 
