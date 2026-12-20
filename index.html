@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ink Practice</title>
-<meta name="claude:search" content="A tattoo practice app for artists learning to tattoo. Browse 500 flash designs in traditional, neo-traditional, blackwork, fineline and dotwork styles, each broken into step-by-step drawing stages, then trace them on a practice canvas, turn drawings into stencils and log practice hours. Dark tattoo-shop look with paper flash cards.">
+<meta name="claude:search" content="A tattoo practice app for artists learning to tattoo. Browse 980 flash designs, including Japanese and Chinese motifs like koi, dragons, hannya masks and cherry blossoms, Korean symbols and Hangul lettering, meaningful symbols like peace and love, plus original anime-style characters, in traditional, neo-traditional, blackwork, fineline and dotwork styles, each broken into step-by-step drawing stages, then trace them on a practice canvas, turn drawings into stencils and log practice hours. Dark tattoo-shop look with paper flash cards.">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#121010">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Black+Han+Sans&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#121010;--panel:#1d1a19;--line:#322c29;--ink:#f3ede4;--mute:#aaa196;--paper:#f4eee3;--pink:#141414;--red:#e0352b;--teal:#2a9d8f;--yel:#e8b02a}
 *{box-sizing:border-box;min-width:0}
@@ -78,10 +78,10 @@ nav a.on{background:var(--paper);color:#141414}
 .more{display:flex;justify-content:center;padding:24px 0 48px}
 </style>
 <section class="view" id="v-library"><div class="wrap">
-<div class="intro"><div><h1>500 designs, step by step</h1><p>Pick a design, follow the drawing stages one at a time, then practice it on the canvas. 50 classic motifs, each done in 5 tattoo styles, solo or framed.</p></div>
+<div class="intro"><div><h1>980 designs, step by step</h1><p>Pick a design, follow the drawing stages one at a time, then practice it on the canvas. 98 motifs, including Japanese &amp; Chinese, Korean, anime-style and love &amp; meaning collections, each done in 5 tattoo styles, solo or framed.</p></div>
 <button class="btn pri" id="rnd">Random design</button></div>
 <div class="tools">
-<input class="field" id="q" type="search" placeholder="Search rose, skull, banner, fineline…" aria-label="Search designs">
+<input class="field" id="q" type="search" placeholder="Search love, peace, koi, rose, banner…" aria-label="Search designs">
 <select class="field" id="fc" aria-label="Category"></select>
 <select class="field" id="fd" aria-label="Difficulty"><option value="">Any level</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select>
 <select class="field" id="fx" aria-label="Show"><option value="">All designs</option><option value="fav">Favorites</option><option value="todo">Not done yet</option><option value="done">Done</option></select>
@@ -108,6 +108,7 @@ nav a.on{background:var(--paper);color:#141414}
 .steps button.on{border-color:var(--red);color:var(--ink);background:#2a1715}
 .steps button.on span{background:var(--red);color:#fff}
 .steps button.past span{background:var(--teal);color:#fff}
+.mean{margin:0;color:var(--ink)}.mean b{color:var(--yel)}
 .tip{background:#141110;border-left:4px solid var(--red);padding:12px 14px;border-radius:8px}
 .tip b{display:block;margin-bottom:4px}
 .close{margin-left:auto}
@@ -119,6 +120,7 @@ nav a.on{background:var(--paper);color:#141414}
 <div class="side">
 <div class="row" style="align-items:start"><h2 id="mt"></h2><button class="btn close" id="mx" aria-label="Close">✕</button></div>
 <div class="row" id="mpills"></div>
+<p class="mean" id="mmean"></p>
 <ol class="steps" id="msteps"></ol>
 <div class="tip" id="mtip"></div>
 <div class="row"><button class="btn" id="mprev">← Back</button><button class="btn pri" id="mnext">Next step →</button></div>
@@ -403,6 +405,118 @@ M('Hand of fate','Mystic',3,{g:['M60,60L140,60L140,170L60,170Z'],
 o:['M70,170L70,110L60,95C55,88 62,80 70,86L75,92L75,55C75,46 87,46 87,55L87,90L88,45C88,36 100,36 100,45L101,88L102,48C102,39 114,39 114,48L114,92L116,62C116,53 128,53 128,62L128,120C128,145 118,160 110,170Z'],
 d:[E(100,125,16,10),C(100,125,5),'M87,90L87,100M101,88L101,100M114,92L114,100'],f:[[0,'w'],[E(100,125,16,10),'b']],s:['M120,100L128,100L128,120C128,145 118,160 110,170L104,170C116,150 122,130 120,100Z']});
 
+/* ---------- Japanese & Chinese collection ---------- */
+const JC='Japanese & Chinese';
+MOT.forEach(m=>{if(['Koi','Lotus','Wave'].includes(m.name))m.cat=JC});
+const petals=(n,r0,r1,w,rot=0)=>{let p='';for(let i=0;i<n;i++){const a=rot+i*2*PI/n;p+=`M${pt(100,100,r0,a-w)}Q${pt(100,100,(r0+r1)*.62,a-w*1.15)} ${pt(100,100,r1,a)}Q${pt(100,100,(r0+r1)*.62,a+w*1.15)} ${pt(100,100,r0,a+w)}Z`}return p};
+const cloud=(cx,cy,rx,ry,n)=>{const q=[];for(let i=0;i<n;i++){const a=i*2*PI/n;q.push([+(cx+rx*Math.cos(a)).toFixed(1),+(cy+ry*Math.sin(a)).toFixed(1)])}const b=(Math.PI*(rx+ry)/n*.62).toFixed(1);return 'M'+q[0]+q.map((p,i)=>`A${b},${b} 0 0,1 ${q[(i+1)%n]}`).join('')+'Z'};
+(()=>{let p='',inn='',st='';for(let i=0;i<5;i++){const a=-PI/2+i*2*PI/5;p+=`M${pt(100,100,9,a-.5)}Q${pt(100,100,46,a-.62)} ${pt(100,100,64,a-.17)}L${pt(100,100,54,a)}L${pt(100,100,64,a+.17)}Q${pt(100,100,46,a+.62)} ${pt(100,100,9,a+.5)}Z`;
+inn+=`M${pt(100,100,9,a-.45)}Q${pt(100,100,24,a-.4)} ${pt(100,100,30,a)}Q${pt(100,100,24,a+.4)} ${pt(100,100,9,a+.45)}Z`;const e=pt(100,100,24,a+PI/5);st+=`M100,100L${e}`+C(e[0],e[1],2)}
+M('Cherry blossom',JC,1,{g:[C(100,100,64),star(100,100,64,40,5)],o:[p,C(100,100,9)],d:[st],f:[[0,'p'],[1,'y']],s:[inn]})})();
+M('Yin yang',JC,1,{g:[C(100,100,70),'M100,30L100,170'],o:[C(100,100,70),'M100,30A35,35 0 0,1 100,100A35,35 0 0,0 100,170A70,70 0 0,1 100,30Z'],d:[C(100,65,9),C(100,135,9)],
+f:[[0,'w'],[1,'k'],[C(100,65,9),'w'],[C(100,135,9),'k']],s:[]});
+M('Chrysanthemum',JC,2,{g:[C(100,100,74),C(100,100,48),C(100,100,14)],o:[petals(16,42,74,.13),petals(14,12,50,.17,.2),C(100,100,13)],d:[C(100,100,6)],f:[[0,'r'],[1,'y'],[2,'y']],s:[C(100,100,30)+C(100,100,13)]});
+(()=>{let out='';for(let i=0;i<6;i++){const a=-PI/2+i*PI/3+.3;out+=`M${pt(100,96,40,a-.5)}C${pt(100,96,78,a-.62)} ${pt(100,96,84,a-.12)} ${pt(100,96,74,a)}C${pt(100,96,84,a+.12)} ${pt(100,96,78,a+.62)} ${pt(100,96,40,a+.5)}Z`}
+let mid='';for(let i=0;i<5;i++){const a=-PI/2+i*2*PI/5;mid+=`M${pt(100,96,12,a-.6)}C${pt(100,96,50,a-.7)} ${pt(100,96,56,a-.1)} ${pt(100,96,48,a)}C${pt(100,96,56,a+.1)} ${pt(100,96,50,a+.7)} ${pt(100,96,12,a+.6)}Z`}
+M('Peony',JC,3,{g:[C(100,96,74),C(100,96,48)],o:['M90,150C70,158 52,172 40,180C60,180 82,170 90,150Z','M110,150C130,158 148,172 160,180C140,180 118,170 110,150Z',out,mid,C(100,96,15)],d:['M100,86C92,88 92,100 100,102C108,100 106,92 102,92','M90,152L50,178M110,152L150,178'],f:[[0,'g'],[1,'g'],[2,'p'],[3,'r'],[4,'y']],s:['M100,62A34,34 0 0,1 134,96L115,96A15,15 0 0,0 100,81Z']})})();
+M('Paper lantern',JC,1,{g:[E(100,105,48,55),'M100,20L100,192'],o:[E(100,105,48,55),'M78,46L122,46L122,56L78,56Z','M80,154L120,154L120,164L80,164Z','M100,30L100,46',C(100,26,5),'M100,164L100,175M93,175L107,175L109,192L91,192Z'],
+d:['M57,80C80,73 120,73 143,80','M52,105L148,105','M57,130C80,137 120,137 143,130',E(100,105,18,52)],f:[[0,'r'],[1,'k'],[2,'k'],[5,'y']],s:['M128,60C150,80 150,130 128,150C140,130 140,80 128,60Z']});
+(()=>{const a0=-PI*.92,a1=-PI*.08,n=10;let rib='',sh=[];for(let i=0;i<=n;i++){const a=a0+(a1-a0)*i/n;rib+=`M100,165L${pt(100,165,95,a)}`;if(i<n&&i%2===0){const b=a0+(a1-a0)*(i+1)/n;sh.push(poly([pt(100,165,30,a),pt(100,165,95,a),pt(100,165,95,b),pt(100,165,30,b)]))}}
+const fan=`M${pt(100,165,95,a0)}A95,95 0 0,1 ${pt(100,165,95,a1)}L${pt(100,165,30,a1)}A30,30 0 0,0 ${pt(100,165,30,a0)}Z`;
+M('Folding fan',JC,2,{g:[C(100,165,95),C(100,165,30)],o:[fan,C(100,108,20)],d:[rib,C(100,165,4)],f:[[0,'w'],[1,'r']],s:sh})})();
+M('Torii gate',JC,1,{g:['M30,175L170,175','M66,50L66,175M134,50L134,175'],o:['M28,40Q100,52 172,40L174,32Q100,44 26,32Z','M32,52Q100,62 168,52L168,44Q100,54 32,44Z','M44,72L156,72L156,82L44,82Z','M60,58L72,58L76,175L56,175Z','M128,58L140,58L144,175L124,175Z','M94,60L106,60L106,72L94,72Z'],
+d:['M30,175L170,175'],f:[[0,'k'],[1,'r'],[2,'r'],[3,'r'],[4,'r'],[5,'k']],s:['M66,82L72,82L76,175L66,175Z','M134,82L140,82L144,175L134,175Z']});
+(()=>{const roof=(y,w)=>`M${100-w},${y}Q100,${y-6} ${100+w},${y}Q${100+w-8},${y-6} ${100+w*.55},${y-16}L${100-w*.55},${y-16}Q${100-w+8},${y-6} ${100-w},${y}Z`,wall=(y,w,h)=>`M${100-w*.55},${y}L${100+w*.55},${y}L${100+w*.55},${y+h}L${100-w*.55},${y+h}Z`;
+M('Pagoda',JC,2,{g:['M100,18L100,172','M40,172L160,172'],o:[wall(136,64,26),wall(100,54,26),wall(64,44,26),'M98,18L102,18L102,48L98,48Z',roof(136,72),roof(100,60),roof(64,48),'M42,172L158,172L152,162L48,162Z'],
+d:['M94,144L106,144L106,158L94,158Z','M95,108L105,108L105,122L95,122Z','M96,72L104,72L104,86L96,86Z','M94,30L106,30M94,38L106,38'],f:[[0,'r'],[1,'r'],[2,'r'],[3,'y'],[4,'b'],[5,'b'],[6,'b'],[7,'n']],s:['M110,136L135,136L135,162L110,162Z','M110,100L130,100L130,126L110,126Z','M110,64L124,64L124,90L110,90Z']})})();
+M('Katana',JC,2,{g:['M30,172L176,26'],o:['M64,124Q116,62 170,20Q179,22 177,32Q132,84 76,136Z',C(66,130,12),'M58,138L34,164L42,172L66,146Z',C(37,169,5)],
+d:['M78,124Q100,100 118,86Q130,74 142,62Q154,48 168,34','M56,146L48,148M52,152L44,154M48,158L40,160','M54,142L62,150M48,148L56,156M42,154L50,162'],f:[[0,'w'],[1,'y'],[2,'r'],[3,'y']],s:['M66,126Q118,66 172,24Q160,40 120,80Q95,104 70,130Z']});
+M('Hannya mask',JC,3,{g:[E(100,105,48,72),'M100,30L100,180'],o:['M55,70C55,40 80,30 100,30C120,30 145,40 145,70L148,110C148,150 125,175 100,178C75,175 52,150 52,110Z','M62,52C50,38 46,24 50,10C58,24 66,36 74,44Z','M138,52C150,38 154,24 150,10C142,24 134,36 126,44Z','M70,130C80,120 120,120 130,130C128,155 115,166 100,166C85,166 72,155 70,130Z'],
+d:['M68,82L92,92L88,100L70,96Z','M132,82L108,92L112,100L130,96Z','M62,72L92,84M138,72L108,84','M76,132L82,150L88,134Z','M124,132L118,150L112,134Z','M74,131L126,131','M70,36C80,44 90,47 100,47C110,47 120,44 130,36','M96,104L94,116L106,116L104,104'],
+f:[[0,'w'],[1,'y'],[2,'y'],[3,'r'],['M68,82L92,92L88,100L70,96Z','y'],['M132,82L108,92L112,100L130,96Z','y']],s:['M52,110C52,140 70,165 92,177C72,160 58,138 57,112Z','M148,110C148,140 130,165 108,177C128,160 142,138 143,112Z']});
+M('Dragon head',JC,3,{g:[E(100,100,70,32),'M120,62L175,25'],o:['M150,72L180,84L160,92L182,104L158,112L174,128L148,120Z','M120,62C130,40 150,28 176,25C161,36 149,49 142,64Z','M30,95C40,80 60,72 80,74L110,60C125,55 140,60 150,72L172,70L160,86C165,95 165,108 155,118L120,128C100,132 85,128 75,120L50,122C40,122 32,112 36,104Z','M50,122L78,124C95,140 116,146 136,138L120,128'],
+d:[E(108,82,7,5),C(109,82,2),C(42,98,3),'M95,72C105,68 115,70 122,76','M52,122L56,130L60,122M64,123L68,131L72,123','M40,106C30,120 22,135 24,152','M62,110C56,130 60,150 72,162','M120,90C128,98 136,100 146,98','M84,100C92,106 100,108 110,106'],
+f:[[0,'r'],[1,'y'],[2,'g'],[3,'g'],[E(108,82,7,5),'y']],s:['M75,120L120,128L136,138C116,146 95,140 78,124Z']});
+M('Lucky cat',JC,2,{g:[C(100,82,40),'M60,175L140,175'],o:['M60,175C55,145 62,124 75,116L125,116C138,124 145,145 140,175Z','M62,75L64,40L84,58C94,55 106,55 116,58L136,40L138,75C146,92 140,112 100,116C60,112 54,92 62,75Z','M134,118C140,100 140,84 148,72C156,70 162,76 160,86L150,122Z','M72,112C90,120 110,120 128,112L128,121C110,129 90,129 72,121Z',C(100,130,7),E(100,156,16,11)],
+d:['M78,82C82,77 88,77 92,82M108,82C112,77 118,77 122,82','M96,94L104,94L100,99Z','M100,99C98,104 92,105 89,102M100,99C102,104 108,105 111,102','M68,66L68,50L78,60','M132,66L132,50L122,60','M100,128L100,134',C(150,79,3)],f:[[0,'w'],[1,'w'],[2,'w'],[3,'r'],[4,'y'],[5,'y'],['M68,66L68,50L78,60Z','p'],['M132,66L132,50L122,60Z','p']],s:['M125,116C138,124 145,145 140,175L128,175C132,150 130,130 125,116Z']});
+M('Daruma',JC,1,{g:[E(100,102,62,72),E(100,96,32,34)],o:['M100,30C145,30 165,70 160,115C155,160 130,175 100,175C70,175 45,160 40,115C35,70 55,30 100,30Z','M100,62C125,62 135,80 132,100C128,122 115,130 100,130C85,130 72,122 68,100C65,80 75,62 100,62Z'],
+d:[C(86,92,8),C(114,92,8),'M74,80C80,74 90,74 96,80','M126,80C120,74 110,74 104,80','M84,112C92,106 98,110 100,114C102,110 108,106 116,112C110,118 104,116 100,114C96,116 90,118 84,112Z','M78,150C90,142 110,142 122,150','M88,160C96,155 104,155 112,160'],
+f:[[0,'r'],[1,'w'],[C(86,92,4),'k'],['M84,112C92,106 98,110 100,114C102,110 108,106 116,112C110,118 104,116 100,114C96,116 90,118 84,112Z','k'],['M78,150C90,142 110,142 122,150C112,148 88,148 78,150Z','y']],s:['M140,60C158,85 162,130 140,162C150,130 150,90 140,60Z']});
+M('Bonsai',JC,2,{g:['M50,142L150,142',E(100,80,60,30)],o:['M95,142C90,120 70,110 80,90C88,75 110,80 112,62L118,63C118,85 98,85 94,98C90,112 108,122 105,142Z',cloud(70,84,30,15,9),cloud(124,58,32,15,9),cloud(124,104,24,12,8),'M55,150L145,150L138,175L62,175Z','M50,142L150,142L150,150L50,150Z'],
+d:['M70,163L130,163','M100,112L116,104'],f:[[0,'n'],[1,'g'],[2,'g'],[3,'g'],[4,'b'],[5,'b']],s:['M45,88C60,98 85,98 100,88C90,100 60,102 45,88Z','M96,62C112,72 140,72 156,62C145,76 110,76 96,62Z']});
+M('Mount Fuji',JC,1,{g:['M20,160L180,160',C(150,50,18)],o:[C(150,50,18),'M20,160L80,62C90,52 110,52 120,62L180,160Z','M80,62C90,52 110,52 120,62L134,86L122,80L112,92L100,80L88,92L78,80L66,86Z'],
+d:['M30,142C45,134 60,134 75,142','M118,130C133,122 148,122 163,130','M100,92L96,160'],f:[[0,'r'],[1,'b'],[2,'w']],s:['M112,92L122,80L134,86L180,160L120,160Z']});
+M('Origami crane',JC,1,{g:['M30,120L172,120','M100,40L100,135'],o:['M100,100L55,42L96,112Z','M60,120L100,100L140,120L100,134Z','M60,120L34,70L46,72L70,118Z','M34,70L26,82L41,75Z','M140,120L172,80L166,98L150,124Z','M100,104L150,40L108,112Z'],
+d:['M100,100L100,134','M80,112L120,112'],f:[[0,'r'],[1,'r'],[2,'r'],[3,'r'],[4,'r'],[5,'r']],s:['M100,100L55,42L80,104Z','M100,100L100,134L60,120Z']});
+M('Bamboo',JC,1,{g:['M77,175L77,30','M119,175L121,45'],o:['M70,175L70,30L84,30L84,175Z','M110,175L114,45L128,45L124,175Z','M84,70C100,60 120,58 140,62C120,68 100,72 84,70Z','M70,110C56,98 46,92 30,95C46,104 56,110 70,110Z','M126,92C140,84 158,84 172,90C158,96 140,96 126,92Z','M70,52C60,42 48,38 36,40C46,48 58,52 70,52Z'],
+d:['M68,70L86,70M68,110L86,110M68,148L86,148','M111,85L127,85M110,125L126,125M109,160L125,160'],f:[[0,'g'],[1,'g'],[2,'g'],[3,'g'],[4,'g'],[5,'g']],s:['M78,30L84,30L84,175L78,175Z','M121,45L128,45L124,175L117,175Z']});
+M('Kumo cloud',JC,2,{g:['M30,140L170,140',E(100,110,70,30)],o:['M30,130C25,110 45,100 58,108C55,88 80,80 92,94C98,74 128,74 132,96C148,88 170,100 165,120C175,125 172,140 160,140L40,140C32,140 28,136 30,130Z'],
+d:['M58,108C62,117 73,119 77,110C79,104 72,100 68,104','M92,94C96,104 108,106 112,98C114,92 106,88 102,92','M132,96C134,106 146,108 150,100C152,94 144,90 140,94','M45,155C75,148 125,160 155,152'],f:[[0,'w']],s:['M34,132C80,126 130,126 166,130C170,138 165,140 160,140L40,140C34,140 32,136 34,132Z']});
+M('Lucky coin',JC,1,{g:[C(100,100,62),'M86,86L114,86L114,114L86,114Z'],o:[C(100,100,62)+'M86,86L114,86L114,114L86,114Z','M100,38C90,24 78,18 66,22C76,28 86,32 93,40Z','M100,162L100,176M93,176L107,176L109,194L91,194Z'],
+d:[C(100,100,52),C(100,62,4),C(138,100,4),C(100,138,4),C(62,100,4)],f:[[0,'y'],[1,'r'],[2,'r']],s:['M150,100A50,50 0 0,1 100,150L100,162A62,62 0 0,0 162,100Z']});
+(()=>{const P=[];for(let i=0;i<8;i++)P.push(pt(100,100,i%2?22:72,-PI/2+i*PI/4));const s=[];for(let i=0;i<8;i+=2)s.push(poly([[100,100],P[i],P[(i+1)%8]]));
+M('Shuriken',JC,1,{g:[C(100,100,72),C(100,100,22)],o:[poly(P)+C(100,100,10)],d:[C(100,100,16)],f:[[0,'w']],s})})();
+
+
+/* ---------- Anime-style originals ---------- */
+const AN='Anime-style';
+M('Kitsune mask',AN,2,{g:[E(100,110,48,65),'M100,40L100,175'],o:['M100,175C70,160 52,120 55,85L40,30L75,58C85,54 115,54 125,58L160,30L145,85C148,120 130,160 100,175Z'],
+d:['M48,42L70,62L58,72Z','M152,42L130,62L142,72Z','M68,95C78,88 88,90 94,98C84,100 74,100 68,95Z','M132,95C122,88 112,90 106,98C116,100 126,100 132,95Z','M100,68C94,76 94,84 100,90C106,84 106,76 100,68Z','M62,118L80,114M62,126L80,122M138,118L120,114M138,126L120,122','M94,148L106,148L100,156Z','M100,156C96,162 90,163 86,160M100,156C104,162 110,163 114,160'],
+f:[[0,'w'],['M48,42L70,62L58,72Z','r'],['M152,42L130,62L142,72Z','r'],['M68,95C78,88 88,90 94,98C84,100 74,100 68,95Z','r'],['M132,95C122,88 112,90 106,98C116,100 126,100 132,95Z','r'],['M100,68C94,76 94,84 100,90C106,84 106,76 100,68Z','r'],['M94,148L106,148L100,156Z','k']],s:['M55,90C54,120 70,155 100,175C78,155 64,125 62,95Z']});
+M('Chibi ninja',AN,2,{g:[C(100,92,56),'M70,146L130,146L130,180L70,180Z'],o:['M76,146L124,146L130,180L70,180Z',C(100,92,56),'M156,84C170,80 180,90 186,100C176,96 168,94 158,92Z','M44,80C70,70 130,70 156,80L156,92C130,82 70,82 44,92Z','M86,73L114,73L114,87L86,87Z','M48,108C60,132 80,146 100,146C120,146 140,132 152,108C135,116 65,116 48,108Z'],
+d:[E(80,101,8,11),E(120,101,8,11),'M92,80L108,80','M86,160L114,160'],f:[[0,'b'],[1,'w'],[2,'b'],[3,'b'],[4,'w'],[5,'k'],[E(80,101,8,11),'k'],[E(120,101,8,11),'k'],[C(83,97,3)+C(123,97,3),'w']],s:['M140,50C156,66 160,90 152,108C148,90 146,70 140,50Z']});
+M('Anime eyes',AN,2,{g:[E(64,106,28,24),E(136,106,28,24),'M20,106L180,106'],o:['M38,94C50,82 75,82 86,90C88,110 80,128 62,128C46,128 38,112 38,94Z','M162,94C150,82 125,82 114,90C112,110 120,128 138,128C154,128 162,112 162,94Z',E(64,106,16,20),E(136,106,16,20),'M30,90C45,70 75,68 92,82L88,88C72,78 48,80 36,96Z','M170,90C155,70 125,68 108,82L112,88C128,78 152,80 164,96Z'],
+d:[E(64,108,8,10),E(136,108,8,10),'M36,60C50,52 70,52 84,58','M164,60C150,52 130,52 116,58',star(100,60,9,2.5,4)],f:[[0,'w'],[1,'w'],[2,'b'],[3,'b'],[4,'k'],[5,'k'],[E(64,108,8,10),'k'],[E(136,108,8,10),'k'],[C(58,98,5)+C(70,116,3)+C(130,98,5)+C(142,116,3),'w']],s:['M48,100C54,88 74,88 80,100C72,94 56,94 48,100Z','M120,100C126,88 146,88 152,100C144,94 128,94 120,100Z']});
+M('Cat-ear chibi',AN,3,{g:[C(100,100,52),'M58,58L56,22L84,44','M142,58L144,22L116,44'],o:['M58,60L56,22L86,44Z','M142,60L144,22L114,44Z',C(100,104,50),'M48,100C44,130 50,150 60,160C62,140 58,120 56,104Z','M152,100C156,130 150,150 140,160C138,140 142,120 144,104Z','M46,104C40,60 66,40 100,40C134,40 160,60 154,104C148,92 140,84 132,80C128,90 118,96 106,96C112,88 112,80 110,76C100,88 84,94 70,92C74,86 76,80 76,76C66,82 54,92 46,104Z'],
+d:['M62,48L62,32L76,44','M138,48L138,32L124,44',E(80,118,9,12),E(120,118,9,12),'M96,138C98,142 102,142 104,138'],f:[[0,'p'],[1,'p'],[2,'w'],[3,'p'],[4,'p'],[5,'p'],[E(80,118,9,12),'b'],[E(120,118,9,12),'b'],[C(83,113,3)+C(123,113,3),'w'],[E(68,134,7,3)+E(132,134,7,3),'r']],s:['M110,42C135,46 152,66 154,104C146,80 132,62 110,42Z']});
+
+/* ---------- Love & meaning ---------- */
+const LM='Love & meaning',KO='Korean';
+const tf=(d,cx,cy,s)=>d.replace(/(-?[\d.]+),(-?[\d.]+)/g,(m,x,y)=>`${+(cx+(x-100)*s).toFixed(1)},${+(cy+(y-110)*s).toFixed(1)}`);
+const HT='M100,165C40,120 40,60 75,55C90,53 100,65 100,75C100,65 110,53 125,55C160,60 160,120 100,165Z';
+(()=>{const arm=a=>{const dx=-Math.sin(a)*6,dy=Math.cos(a)*6,q=pt(100,100,57,a);return poly([[100+dx,100+dy],[q[0]+dx,q[1]+dy],[q[0]-dx,q[1]-dy],[100-dx,100-dy]])};
+M('Peace sign',LM,1,{g:[C(100,100,68),'M100,32L100,168'],o:[C(100,100,68)+C(100,100,56),'M94,44L106,44L106,156L94,156Z',arm(PI*.75),arm(PI*.25)],d:[],f:[[0,'b'],[1,'b'],[2,'b'],[3,'b']],s:['M148,100A48,48 0 0,1 100,148L100,156A56,56 0 0,0 156,100Z']})})();
+M('Dove',LM,2,{g:[E(100,108,62,20),'M100,95L115,32'],o:['M80,96C78,70 90,45 115,32C110,55 112,78 110,96Z','M40,110C55,95 80,92 105,95C120,85 135,80 150,84C158,86 162,92 160,96L170,100L158,102C150,115 130,125 105,124C85,124 65,120 50,128L30,130L45,118Z','M95,95C105,72 125,55 150,50C138,68 128,84 118,96Z','M168,100C176,110 178,122 172,134'],
+d:[C(150,90,2),'M90,80C94,70 100,60 108,50','M108,88C116,78 126,70 138,62'],f:[[0,'w'],[1,'w'],[2,'w'],['M172,108C182,106 186,110 184,114C178,116 174,112 172,108Z','g'],['M176,120C168,118 164,122 166,126C172,128 176,124 176,120Z','g']],s:['M50,124C70,118 120,124 156,104C148,116 128,124 105,124C85,124 65,120 50,124Z']});
+M('Tree of life',LM,2,{g:[C(100,100,72),'M100,30L100,170'],o:[C(100,100,72),cloud(100,76,52,32,12),'M92,150C94,130 96,115 90,100L98,98C100,110 102,110 104,98L112,100C106,115 106,130 108,150Z'],d:['M92,150C80,160 70,165 56,164M100,150L100,168M108,150C120,160 130,165 144,164','M94,104L78,92M106,104L122,92'],f:[[0,'w'],[1,'g'],[2,'n']],s:['M56,90C80,104 120,104 144,90C130,112 70,112 56,90Z']});
+M('Semicolon',LM,1,{g:['M100,40L100,170'],o:[C(100,70,16),'M86,112C86,100 114,100 114,114C114,142 100,160 80,168L76,160C90,152 98,140 98,128C90,128 86,122 86,112Z'],d:[],f:[[0,'k'],[1,'k'],[tf(HT,130,62,.18),'r']],s:[]});
+M('Unalome',LM,1,{g:['M100,10L100,178'],o:['M100,176C88,176 82,166 88,158C94,150 108,152 108,162C108,172 92,174 86,164C78,150 96,138 100,130C104,122 90,118 90,110C90,102 110,98 110,90C110,82 100,80 100,72L100,44'],d:[C(100,34,3),C(100,24,2.5),C(100,15,2)],f:[[C(100,34,3)+C(100,24,2.5)+C(100,15,2),'k']],s:[]});
+(()=>{const T=[0,1,2].map(i=>pt(100,104,70,-PI/2+i*2*PI/3));const L=i=>`M${T[i]}A72,72 0 0,1 ${T[(i+1)%3]}A72,72 0 0,1 ${T[i]}Z`;
+M('Triquetra',LM,2,{g:[C(100,104,70),poly(T)],o:[L(0),L(1),L(2),C(100,104,40)],d:[],f:[[0,'g'],[1,'g'],[2,'g']],s:[]})})();
+M('Infinity heart',LM,1,{g:[C(70,100,28),C(130,100,28)],o:['M100,100C85,75 45,70 45,100C45,130 85,125 100,100C115,75 155,70 155,100C155,130 115,125 100,100ZM138,100C138,90 120,90 110,100C120,110 138,110 138,100Z',tf(HT,70,104,.32)],d:[],f:[[0,'b'],[1,'r']],s:[]});
+M('Linked hearts',LM,1,{g:[C(80,100,40),C(120,100,40)],o:[tf(HT,82,106,.75),tf(HT,122,106,.75)],d:[tf('M70,75C67,85 69,95 75,100',82,106,.75),tf('M70,75C67,85 69,95 75,100',122,106,.75)],f:[[0,'r'],[1,'p']],s:[]});
+(()=>{let r='';for(let i=0;i<7;i++){const a=PI/2+i*PI/6;r+=poly([pt(100,100,46,a-.14),pt(100,100,70,a),pt(100,100,46,a+.14)])}
+M('Sun and moon',LM,2,{g:[C(100,100,42),'M100,40L100,160'],o:[r,C(100,100,42),'M100,58A42,42 0 0,1 100,142A28,42 0 0,0 100,58Z'],d:[C(84,96,3),'M78,110C84,116 90,116 94,112',C(116,96,2)],f:[[0,'r'],[1,'y'],[2,'b']],s:[]})})();
+M('Music notes',LM,1,{g:['M80,60L80,150','M153,48L153,140'],o:['M80,150L80,64L86,63L86,150Z','M150,140L150,50L156,49L156,140Z','M80,64L156,49L156,64L80,79Z',E(70,150,14,10),E(140,140,14,10)],d:[],f:[[0,'k'],[1,'k'],[2,'k'],[3,'k'],[4,'k']],s:[]});
+
+/* ---------- Korean ---------- */
+const HG=(word,c)=>({g:['M28,124L172,124','M28,66L172,66','M28,95L172,95'],o:[],d:['M50,142C80,136 120,148 150,140'],f:[],s:[],t:{s:word,y:122,z:62,c}});
+M('Taegeuk',KO,1,{g:[C(100,100,70),'M30,100L170,100'],o:[C(100,100,70),'M30,100A70,70 0 0,1 170,100A35,35 0 0,1 100,100A35,35 0 0,0 30,100Z'],d:[],f:[[0,'b'],[1,'r']],bw:[1],s:[]});
+(()=>{let p='';for(let i=0;i<5;i++){const a=-PI/2+i*2*PI/5;p+=`M${pt(100,100,10,a-.6)}C${pt(100,100,70,a-.8)} ${pt(100,100,80,a+.15)} ${pt(100,100,62,a+.4)}L${pt(100,100,10,a+.6)}Z`}
+M('Mugunghwa',KO,2,{g:[C(100,100,74),C(100,100,24)],o:[p,star(100,100,26,9,5)],d:['M100,100L112,76',C(113,73,4)],f:[[0,'p'],[1,'r'],[C(113,73,4),'y']],s:[]})})();
+M('Sarang 사랑 (love)',KO,1,HG('사랑','r'));
+M('Pyeonghwa 평화 (peace)',KO,2,HG('평화','b'));
+M('Huimang 희망 (hope)',KO,2,HG('희망','g'));
+M('Gajok 가족 (family)',KO,2,HG('가족','r'));
+M('Haengbok 행복 (happiness)',KO,2,HG('행복','y'));
+M('Hahoe mask',KO,2,{g:[E(100,100,44,62),'M100,36L100,176'],o:['M60,60C60,35 140,35 140,60C146,100 140,135 122,152L78,152C60,135 54,100 60,60Z','M78,152C88,166 112,166 122,152L118,170C110,178 90,178 82,170Z'],
+d:['M68,94C74,84 86,84 92,94','M132,94C126,84 114,84 108,94','M64,78C72,70 86,70 94,76','M136,78C128,70 114,70 106,76','M100,92C96,110 92,118 96,122C100,124 104,124 108,122','M76,136C88,148 112,148 124,136','M62,110C66,120 70,126 76,128','M138,110C134,120 130,126 124,128'],f:[[0,'w'],[1,'w']],s:['M136,70C142,100 138,130 122,150C130,125 134,100 136,70Z']});
+M('Lucky pouch',KO,1,{g:[E(100,128,52,42),'M100,56L100,172'],o:['M70,92C68,70 80,60 100,60C120,60 132,70 130,92C118,86 82,86 70,92Z','M60,90C40,110 40,160 100,170C160,160 160,110 140,90C125,96 75,96 60,90Z',C(100,134,15)],
+d:['M66,92C90,100 110,100 134,92','M100,98L96,118M100,98L104,118','M92,134L108,134M100,126L100,142'],f:[[0,'p'],[1,'r'],[2,'y']],s:['M140,96C152,115 152,150 120,166C140,145 144,120 140,96Z']});
+M('Magpie',KO,2,{g:[E(100,108,60,24),'M30,150L180,140'],o:['M50,100C60,80 90,78 110,90L150,120L175,140L168,146L140,130C120,138 90,134 70,118L50,112Z','M50,102C44,92 50,82 60,83C68,84 70,92 66,100Z','M48,94L36,97L48,100Z','M30,152C80,142 130,152 180,142'],
+d:['M90,128L88,148M100,130L100,148',C(56,91,2.5)],f:[[0,'k'],[1,'k'],[2,'k'],['M70,110C80,120 100,124 115,118C105,108 85,104 70,110Z','w'],['M90,95C100,92 112,96 120,104C110,104 98,102 90,95Z','w'],[C(62,148,5)+C(150,146,5),'p']],s:[]});
+M('Moon jar',KO,1,{g:[C(100,112,58),'M100,44L100,170'],o:['M82,62C50,66 38,95 42,118C46,145 70,162 100,162C130,162 154,145 158,118C162,95 150,66 118,62Z','M84,50L116,50L118,62L82,62Z','M86,160L114,160L112,168L88,168Z'],
+d:['M58,92C54,104 54,118 58,130','M84,55L116,55'],f:[[0,'w'],[1,'w'],[2,'w']],s:['M118,62C150,66 162,95 158,118C154,145 130,162 104,162C134,150 150,120 146,96C144,80 134,68 118,62Z']});
+M('Maedeup knot',KO,2,{g:['M100,16L100,190',C(100,100,40)],o:['M100,40C90,30 90,20 100,14C110,20 110,30 100,40Z',petals(4,12,42,.42,PI/4),'M100,68L132,100L100,132L68,100Z','M88,140L112,140L118,190L82,190Z','M100,40L100,68M100,132L100,140'],
+d:['M92,150L88,188M100,150L100,188M108,150L112,188','M86,100L114,100M100,86L100,114'],f:[[0,'r'],[1,'r'],[2,'r'],[3,'r']],s:[]});
+
+const MEAN={Rose:'Love, beauty and balance; thorns add that love can hurt.',Dagger:'Courage and sacrifice; through a heart it means betrayal or heartbreak.',Heart:'Love and devotion, often for family or a partner.',Swallow:'Coming home safely; sailors got one for every 5,000 miles.',Anchor:'Stability, hope and staying grounded.',Skull:'Mortality and living fully while you can.',Snake:'Rebirth, healing and transformation.','Cat head':'Independence, mystery and good luck.',Eye:'Protection and awareness.',Gem:'Strength, clarity and your own value.','Nautical star':'Guidance and always finding your way home.','Crescent moon':'Change, intuition and the feminine.',Sun:'Life, energy and new beginnings.','Lightning bolt':'Power, speed and sudden inspiration.',Flame:'Passion, transformation and surviving hard times.',Butterfly:'Change, growth and freedom.','Spider web':'Being caught in time, or the connections between people.',Spider:'Patience and creativity.','Ship wheel':'Taking control of your own direction.','Compass rose':'Guidance and travel.',Lotus:'Rising above hardship; purity from mud.',Mushroom:'Growth, magic and a love of nature.',Fern:'New life and sincerity.',Cherries:'Sweetness, youth and fun.',Bee:'Hard work, community and family.',Koi:'Perseverance; a koi swimming upstream becomes a dragon.',Wave:'Strength, the power of nature and going with the flow.',Mountain:'Overcoming obstacles and steady strength.','Pine tree':'Long life and resilience.',Feather:'Freedom, lightness and a connection to loved ones.',Key:'Opportunity and unlocking something new.',Padlock:'Commitment; locked love.',Hourglass:'Time is precious.',Candle:'Hope and remembrance.',Crown:'Leadership, success and self-worth.',Bat:'Rebirth and intuition; luck in Chinese culture.',Cactus:'Endurance and thriving anywhere.',Arrow:'Moving forward; you get pulled back before launching.',Spade:'Luck, risk and taking your chances.',Dice:'Chance and living boldly.',Saturn:'Wonder, curiosity and big dreams.',Crystals:'Healing, energy and clarity.',Potion:'Magic and transformation.',Ghost:'Remembrance, or a playful love of the spooky.',Daisy:'Innocence and new beginnings.','Paw print':'Love for a pet.',Cloud:'Dreams, imagination and calm.',Horseshoe:'Good luck and protection.',Ankh:'Life and immortality (ancient Egypt).',Infinity:'Forever; eternal love or friendship.',Mandala:'Wholeness, balance and the universe.','Hand of fate':'Protection from harm (hamsa).',
+'Cherry blossom':'Beauty and how short life is; enjoy the moment.','Yin yang':'Balance of opposites.',Chrysanthemum:'Long life and joy; a symbol of the Japanese emperor.',Peony:'Wealth, honor and good fortune.','Paper lantern':'Guidance, celebration and remembering ancestors.','Folding fan':'Good fortune that opens wider over time.','Torii gate':'Passing from the everyday into the sacred.',Pagoda:'Spiritual growth and enlightenment.',Katana:'Honor, discipline and strength.','Hannya mask':'Jealousy and heartbreak; also protection against evil.','Dragon head':'Wisdom, power and good fortune.','Lucky cat':'Good luck and welcoming success.',Daruma:'Perseverance: fall down seven times, get up eight.',Bonsai:'Patience, harmony and care.','Mount Fuji':'Strength, beauty and endurance.','Origami crane':'Hope, healing and long life.',Bamboo:'Flexibility and resilience; bends but doesn\'t break.','Kumo cloud':'Good fortune and the heavens.','Lucky coin':'Wealth and prosperity.',Shuriken:'Precision, focus and stealth.',
+'Kitsune mask':'Cleverness, magic and protection; the fox spirit.','Chibi ninja':'Stealth, loyalty and a love of anime.','Anime eyes':'A love of anime and expressive emotion.','Cat-ear chibi':'Playfulness and a love of anime.',
+'Peace sign':'Peace and nonviolence.',Dove:'Peace, hope and the spirit.','Tree of life':'Family, growth and connection between all life.',Semicolon:'Mental health awareness: your story isn\'t over.',Unalome:'The winding path to enlightenment.',Triquetra:'Eternity, unity and threes like mind, body and spirit.','Infinity heart':'Endless love.','Linked hearts':'Two people joined; love or friendship.','Sun and moon':'Balance, partnership and opposites that complete each other.','Music notes':'A love of music.',
+Taegeuk:'Harmony of opposite forces, from the Korean flag.',Mugunghwa:'Korea\'s national flower; endurance and eternity.','Sarang 사랑 (love)':'Means "love" in Korean.','Pyeonghwa 평화 (peace)':'Means "peace" in Korean.','Huimang 희망 (hope)':'Means "hope" in Korean.','Gajok 가족 (family)':'Means "family" in Korean.','Haengbok 행복 (happiness)':'Means "happiness" in Korean.','Hahoe mask':'Joy and laughter, from Korean mask dance.','Lucky pouch':'Good fortune (bokjumeoni), given at the new year.',Magpie:'Good news is coming; a lucky bird in Korea.','Moon jar':'Simple beauty, humility and fullness, like the full moon.','Maedeup knot':'Good wishes and lasting bonds.'};
+MOT.forEach(m=>m.mean=MEAN[m.name]||'');
+
 const WORDS=['MOM','TRUE','FATE','LUCK','HOPE','WILD','FREE','LOVE','BRAVE','DREAM','RISE','STAY'];
 const FR=['circle','banner','diamond','stars'];
 const FRN={circle:'circle frame',diamond:'diamond frame',stars:'sparkle flash'};
@@ -450,11 +564,15 @@ let g='',fills='',sh='',ln='',fr='',frf='',clip='';
 if(has('guide')&&upto<=idx('detail'))g=Mo.g.map(d=>`<path d="${d}" fill="none" stroke="#5aa9e6" stroke-width="${1.4/sc}" stroke-dasharray="${5/sc} ${4/sc}"/>`).join('');
 const colored=(S.id==='trad'||S.id==='neo')&&has('color');
 if(colored)fills=Mo.f.map(([p,c])=>`<path d="${fp(p)}" fill="${pal[c]}" fill-rule="evenodd"/>`).join('');
-if(S.id==='black'&&has('pack'))fills=Mo.f.map(([p])=>`<path d="${fp(p)}" fill="${K}" fill-rule="evenodd"/>`).join('');
+if(S.id==='black'&&has('pack'))fills=Mo.f.filter((x,i)=>!Mo.bw||Mo.bw.includes(i)).map(([p])=>`<path d="${fp(p)}" fill="${K}" fill-rule="evenodd"/>`).join('');
 if(S.id==='dot'&&has('stipple'))fills=Mo.f.map(([p,c])=>`<path d="${fp(p)}" fill="url(#${c==='k'?'dd':'dl'})" fill-rule="evenodd"/>`).join('');
+const T=Mo.t;let tx='';
+const tt=(fill,extra='')=>T?`<text x="100" y="${T.y}" text-anchor="middle" font-family="Black Han Sans,Malgun Gothic,Apple SD Gothic Neo,sans-serif" font-size="${T.z}" ${extra} fill="${fill}">${T.s}</text>`:'';
+if(T){const sf={trad:has('shade')?K:'',neo:has('shade')?K:'',fine:has('hatch')?'url(#ht)':'',dot:has('stipple')?'url(#dd)':'',black:''}[S.id];if(sf)tx+=tt(sf,'transform="translate(4,5)"'+(S.id==='neo'?' opacity=".45"':''));
+const cf=colored?pal[T.c]:(S.id==='black'&&has('pack'))?K:(S.id==='dot'&&has('stipple'))?'url(#dl)':'';if(cf)tx+=tt(cf)}
 const shf={trad:has('shade')?K:'',neo:has('shade')?K:'',fine:has('hatch')?'url(#ht)':'',dot:has('stipple')?'url(#dd)':'',black:''}[S.id];
 if(shf)sh=Mo.s.map(d=>`<path d="${d}" fill="${shf}" fill-rule="evenodd"${S.id==='neo'?' opacity=".42"':''}/>`).join('');
-if(has('line'))ln+=`<g stroke="${lc('line')}" stroke-width="${ow}">${Mo.o.map(d=>`<path d="${d}"/>`).join('')}</g>`;
+if(has('line'))ln+=`<g stroke="${lc('line')}" stroke-width="${ow}">${Mo.o.map(d=>`<path d="${d}"/>`).join('')}${tt('none',`stroke-width="${Math.max(1,ow*.55)}"`)}</g>`;
 if(has('detail'))ln+=`<g stroke="${lc('detail')}" stroke-width="${dw}">${Mo.d.map(d=>`<path d="${d}"/>`).join('')}</g>`;
 if(S.id==='black'&&has('neg')){clip=`<clipPath id="cp${D.m}">${Mo.f.map(([p])=>`<path d="${fp(p)}"/>`).join('')}</clipPath>`;
 ln+=`<g clip-path="url(#cp${D.m})" stroke="${cur==='neg'?HI:P}" stroke-width="${dw*1.1}">${Mo.d.map(d=>`<path d="${d}"/>`).join('')}</g>`}
@@ -469,7 +587,7 @@ const bf=colored?pal.w:'none';frf=`<path d="${main}" fill="${bf}"/><path d="${tl
 fr=`<path d="${tl}"/><path d="${tr}"/><path d="${main}"/>`;
 frf+=`<text x="100" y="172" text-anchor="middle" font-family="Alfa Slab One,Georgia,serif" font-size="19" letter-spacing="1.5" fill="${c}">${D.w}</text>`}
 fr=`<g fill="none" stroke="${c}" stroke-width="${w}">${fr}</g>`}
-return `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"${opt.size?` width="${opt.size}" height="${opt.size}"`:''} role="img" aria-label="${D.name}">${opt.defs?DEFS:''}${opt.bg?'<rect width="200" height="200" fill="#fff"/>':''}<g stroke-linecap="round" stroke-linejoin="round">${frf}<g transform="translate(100,${ty}) scale(${sc}) translate(-100,-100)">${clip}${g}${fills}${sh}<g fill="none">${ln}</g></g>${fr}</g></svg>`}
+return `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"${opt.size?` width="${opt.size}" height="${opt.size}"`:''} role="img" aria-label="${D.name}">${opt.defs?DEFS:''}${opt.bg?'<rect width="200" height="200" fill="#fff"/>':''}<g stroke-linecap="round" stroke-linejoin="round">${frf}<g transform="translate(100,${ty}) scale(${sc}) translate(-100,-100)">${clip}${g}${tx}${fills}${sh}<g fill="none">${ln}</g></g>${fr}</g></svg>`}
 
 /* ---------- storage ---------- */
 const ld=(k,d)=>{try{const v=localStorage.getItem('inkp.'+k);return v?JSON.parse(v):d}catch(e){return d}};
@@ -494,7 +612,7 @@ $('chips').innerHTML=['All',...STY.map(s=>s.name)].map((n,i)=>`<button class="ch
 function list(){const q=flt.q.toLowerCase().trim();
 return DES.filter(d=>(!flt.style||d.style===flt.style)&&(!flt.cat||d.cat===flt.cat)&&(!flt.lvl||d.lvl===flt.lvl)&&
 (!flt.x||(flt.x==='fav'?fav.has(d.id):flt.x==='done'?done.has(d.id):!done.has(d.id)))&&
-(!q||`${d.name} ${d.style} ${d.cat} ${d.f||'solo'} ${d.lvl}`.toLowerCase().includes(q)))}
+(!q||`${d.name} ${d.style} ${d.cat} ${d.f||'solo'} ${d.lvl} ${MOT[d.m].mean}`.toLowerCase().includes(q)))}
 function renderGrid(){const L=list();
 $('count').textContent=`Showing ${Math.min(shown,L.length)} of ${L.length} designs`;
 $('grid').innerHTML=L.slice(0,shown).map(d=>`<button class="card" data-id="${d.id}"><span class="tag">${d.style}</span>${fav.has(d.id)?'<span class="fv">♥</span>':''}${done.has(d.id)?'<span class="dn">✓ done</span>':''}${art(d)}<div class="meta"><div class="nm">${esc(d.name)}</div><div class="sb"><span>${d.lvl}</span><span>${steps(d).length} steps</span></div></div></button>`).join('')||'<p style="color:var(--mute)">No designs match. Try clearing a filter.</p>';
@@ -517,7 +635,7 @@ function drawD(){const st=steps(cd);
 $('mart').innerHTML=art(cd,cs);$('mt').textContent=cd.name;
 $('mpills').innerHTML=[cd.style,cd.cat,cd.lvl,`${st.length} steps`,`about ${st.length*10} min`].map(t=>`<span class="pill">${t}</span>`).join('');
 $('msteps').innerHTML=st.map((s,i)=>`<li><button data-i="${i}" class="${i===cs?'on':i<cs?'past':''}"><span>${i+1}</span>${s.t}</button></li>`).join('');
-$('mtip').innerHTML=`<b>Step ${cs+1}: ${st[cs].t}</b>${st[cs].tip}`;
+$('mmean').innerHTML=MOT[cd.m].mean?`<b>Meaning:</b> ${MOT[cd.m].mean}`:'';$('mtip').innerHTML=`<b>Step ${cs+1}: ${st[cs].t}</b>${st[cs].tip}`;
 $('mprev').disabled=cs===0;$('mnext').textContent=cs===st.length-1?'Start over':'Next step →';
 $('mfav').textContent=fav.has(cd.id)?'♥ Favorited':'☆ Favorite';$('mdone').textContent=done.has(cd.id)?'✓ Done':'Mark done'}
 $('msteps').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cs=+b.dataset.i;drawD()}});
