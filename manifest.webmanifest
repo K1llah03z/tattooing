@@ -1,7 +1,7 @@
 {
   "name": "Ink Practice",
   "short_name": "Ink Practice",
-  "description": "980 tattoo designs with step-by-step drawing guides, a practice canvas, stencil maker and practice log.",
+  "description": "1,080 tattoo designs with step-by-step drawing guides, a practice canvas, stencil maker and practice log.",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#121010",

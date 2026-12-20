@@ -2,7 +2,7 @@
 
 A tattoo practice app that runs in the browser. Everything is in one page with no build step.
 
-- **Library:** 980 designs (98 motifs, including Japanese & Chinese, Korean, anime-style and love & meaning collections, × 5 styles × solo or framed). Each one breaks down into step-by-step drawing stages with tips.
+- **Library:** 1,080 designs (108 motifs, including Japanese & Chinese, Korean, anime-style and love & meaning collections, × 5 styles × solo or framed). Each one breaks down into step-by-step drawing stages with tips.
 - **Practice:** trace any design on a canvas, at any step, with template opacity, brush, eraser, undo and a session timer.
 - **Stencil:** turn a drawing or photo into stencil lines (outline or solid), mirror it and set the print size.
 - **Log:** track practice sessions, total hours, day streak and the last 14 days.

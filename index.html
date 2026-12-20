@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ink Practice</title>
-<meta name="claude:search" content="A tattoo practice app for artists learning to tattoo. Browse 980 flash designs, including Japanese and Chinese motifs like koi, dragons, hannya masks and cherry blossoms, Korean symbols and Hangul lettering, meaningful symbols like peace and love, plus original anime-style characters, in traditional, neo-traditional, blackwork, fineline and dotwork styles, each broken into step-by-step drawing stages, then trace them on a practice canvas, turn drawings into stencils and log practice hours. Dark tattoo-shop look with paper flash cards.">
+<meta name="claude:search" content="A tattoo practice app for artists learning to tattoo. Browse 1,080 flash designs, including Japanese and Chinese motifs like koi, dragons, hannya masks and cherry blossoms, Korean, Japanese and Chinese lettering, meaningful symbols like peace and love, plus original anime-style characters, in traditional, neo-traditional, blackwork, fineline and dotwork styles, each broken into step-by-step drawing stages, then trace them on a practice canvas, turn drawings into stencils and log practice hours. Dark tattoo-shop look with paper flash cards.">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -12,6 +12,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Black+Han+Sans&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Yuji+Boku&text=%E6%84%9B%E5%B9%B3%E5%92%8C%E5%B8%8C%E6%9C%9B%E5%AE%B6%E6%97%8F%E5%B9%B8%E3%81%9B&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&text=%E7%88%B1%E5%92%8C%E5%B9%B3%E5%B8%8C%E6%9C%9B%E5%AE%B6%E5%BA%AD%E5%B9%B8%E7%A6%8F&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#121010;--panel:#1d1a19;--line:#322c29;--ink:#f3ede4;--mute:#aaa196;--paper:#f4eee3;--pink:#141414;--red:#e0352b;--teal:#2a9d8f;--yel:#e8b02a}
 *{box-sizing:border-box;min-width:0}
@@ -78,7 +80,7 @@ nav a.on{background:var(--paper);color:#141414}
 .more{display:flex;justify-content:center;padding:24px 0 48px}
 </style>
 <section class="view" id="v-library"><div class="wrap">
-<div class="intro"><div><h1>980 designs, step by step</h1><p>Pick a design, follow the drawing stages one at a time, then practice it on the canvas. 98 motifs, including Japanese &amp; Chinese, Korean, anime-style and love &amp; meaning collections, each done in 5 tattoo styles, solo or framed.</p></div>
+<div class="intro"><div><h1>1,080 designs, step by step</h1><p>Pick a design, follow the drawing stages one at a time, then practice it on the canvas. 108 motifs, including Japanese &amp; Chinese, Korean, anime-style and love &amp; meaning collections, each done in 5 tattoo styles, solo or framed.</p></div>
 <button class="btn pri" id="rnd">Random design</button></div>
 <div class="tools">
 <input class="field" id="q" type="search" placeholder="Search love, peace, koi, rose, banner…" aria-label="Search designs">
@@ -490,7 +492,7 @@ M('Sun and moon',LM,2,{g:[C(100,100,42),'M100,40L100,160'],o:[r,C(100,100,42),'M
 M('Music notes',LM,1,{g:['M80,60L80,150','M153,48L153,140'],o:['M80,150L80,64L86,63L86,150Z','M150,140L150,50L156,49L156,140Z','M80,64L156,49L156,64L80,79Z',E(70,150,14,10),E(140,140,14,10)],d:[],f:[[0,'k'],[1,'k'],[2,'k'],[3,'k'],[4,'k']],s:[]});
 
 /* ---------- Korean ---------- */
-const HG=(word,c)=>({g:['M28,124L172,124','M28,66L172,66','M28,95L172,95'],o:[],d:['M50,142C80,136 120,148 150,140'],f:[],s:[],t:{s:word,y:122,z:62,c}});
+const HG=(word,c,font,z=62,y=122)=>({g:['M28,124L172,124','M28,66L172,66','M28,95L172,95'],o:[],d:['M50,142C80,136 120,148 150,140'],f:[],s:[],t:{s:word,y,z,c,font}});
 M('Taegeuk',KO,1,{g:[C(100,100,70),'M30,100L170,100'],o:[C(100,100,70),'M30,100A70,70 0 0,1 170,100A35,35 0 0,1 100,100A35,35 0 0,0 30,100Z'],d:[],f:[[0,'b'],[1,'r']],bw:[1],s:[]});
 (()=>{let p='';for(let i=0;i<5;i++){const a=-PI/2+i*2*PI/5;p+=`M${pt(100,100,10,a-.6)}C${pt(100,100,70,a-.8)} ${pt(100,100,80,a+.15)} ${pt(100,100,62,a+.4)}L${pt(100,100,10,a+.6)}Z`}
 M('Mugunghwa',KO,2,{g:[C(100,100,74),C(100,100,24)],o:[p,star(100,100,26,9,5)],d:['M100,100L112,76',C(113,73,4)],f:[[0,'p'],[1,'r'],[C(113,73,4),'y']],s:[]})})();
@@ -499,6 +501,17 @@ M('Pyeonghwa 평화 (peace)',KO,2,HG('평화','b'));
 M('Huimang 희망 (hope)',KO,2,HG('희망','g'));
 M('Gajok 가족 (family)',KO,2,HG('가족','r'));
 M('Haengbok 행복 (happiness)',KO,2,HG('행복','y'));
+const JF='Yuji Boku,Hiragino Mincho ProN,Yu Mincho,Noto Serif JP,serif',ZF='Ma Shan Zheng,KaiTi,STKaiti,Noto Serif SC,serif';
+M('Ai 愛 (love, Japanese)',JC,1,HG('愛','r',JF,88,130));
+M('Heiwa 平和 (peace, Japanese)',JC,2,HG('平和','b',JF,64));
+M('Kibō 希望 (hope, Japanese)',JC,2,HG('希望','g',JF,64));
+M('Kazoku 家族 (family, Japanese)',JC,2,HG('家族','r',JF,64));
+M('Shiawase 幸せ (happiness, Japanese)',JC,2,HG('幸せ','y',JF,64));
+M('Ài 爱 (love, Chinese)',JC,1,HG('爱','r',ZF,92,132));
+M('Hépíng 和平 (peace, Chinese)',JC,2,HG('和平','b',ZF,70,126));
+M('Xīwàng 希望 (hope, Chinese)',JC,2,HG('希望','g',ZF,70,126));
+M('Jiātíng 家庭 (family, Chinese)',JC,2,HG('家庭','r',ZF,70,126));
+M('Xìngfú 幸福 (happiness, Chinese)',JC,2,HG('幸福','y',ZF,70,126));
 M('Hahoe mask',KO,2,{g:[E(100,100,44,62),'M100,36L100,176'],o:['M60,60C60,35 140,35 140,60C146,100 140,135 122,152L78,152C60,135 54,100 60,60Z','M78,152C88,166 112,166 122,152L118,170C110,178 90,178 82,170Z'],
 d:['M68,94C74,84 86,84 92,94','M132,94C126,84 114,84 108,94','M64,78C72,70 86,70 94,76','M136,78C128,70 114,70 106,76','M100,92C96,110 92,118 96,122C100,124 104,124 108,122','M76,136C88,148 112,148 124,136','M62,110C66,120 70,126 76,128','M138,110C134,120 130,126 124,128'],f:[[0,'w'],[1,'w']],s:['M136,70C142,100 138,130 122,150C130,125 134,100 136,70Z']});
 M('Lucky pouch',KO,1,{g:[E(100,128,52,42),'M100,56L100,172'],o:['M70,92C68,70 80,60 100,60C120,60 132,70 130,92C118,86 82,86 70,92Z','M60,90C40,110 40,160 100,170C160,160 160,110 140,90C125,96 75,96 60,90Z',C(100,134,15)],
@@ -514,7 +527,7 @@ const MEAN={Rose:'Love, beauty and balance; thorns add that love can hurt.',Dagg
 'Cherry blossom':'Beauty and how short life is; enjoy the moment.','Yin yang':'Balance of opposites.',Chrysanthemum:'Long life and joy; a symbol of the Japanese emperor.',Peony:'Wealth, honor and good fortune.','Paper lantern':'Guidance, celebration and remembering ancestors.','Folding fan':'Good fortune that opens wider over time.','Torii gate':'Passing from the everyday into the sacred.',Pagoda:'Spiritual growth and enlightenment.',Katana:'Honor, discipline and strength.','Hannya mask':'Jealousy and heartbreak; also protection against evil.','Dragon head':'Wisdom, power and good fortune.','Lucky cat':'Good luck and welcoming success.',Daruma:'Perseverance: fall down seven times, get up eight.',Bonsai:'Patience, harmony and care.','Mount Fuji':'Strength, beauty and endurance.','Origami crane':'Hope, healing and long life.',Bamboo:'Flexibility and resilience; bends but doesn\'t break.','Kumo cloud':'Good fortune and the heavens.','Lucky coin':'Wealth and prosperity.',Shuriken:'Precision, focus and stealth.',
 'Kitsune mask':'Cleverness, magic and protection; the fox spirit.','Chibi ninja':'Stealth, loyalty and a love of anime.','Anime eyes':'A love of anime and expressive emotion.','Cat-ear chibi':'Playfulness and a love of anime.',
 'Peace sign':'Peace and nonviolence.',Dove:'Peace, hope and the spirit.','Tree of life':'Family, growth and connection between all life.',Semicolon:'Mental health awareness: your story isn\'t over.',Unalome:'The winding path to enlightenment.',Triquetra:'Eternity, unity and threes like mind, body and spirit.','Infinity heart':'Endless love.','Linked hearts':'Two people joined; love or friendship.','Sun and moon':'Balance, partnership and opposites that complete each other.','Music notes':'A love of music.',
-Taegeuk:'Harmony of opposite forces, from the Korean flag.',Mugunghwa:'Korea\'s national flower; endurance and eternity.','Sarang 사랑 (love)':'Means "love" in Korean.','Pyeonghwa 평화 (peace)':'Means "peace" in Korean.','Huimang 희망 (hope)':'Means "hope" in Korean.','Gajok 가족 (family)':'Means "family" in Korean.','Haengbok 행복 (happiness)':'Means "happiness" in Korean.','Hahoe mask':'Joy and laughter, from Korean mask dance.','Lucky pouch':'Good fortune (bokjumeoni), given at the new year.',Magpie:'Good news is coming; a lucky bird in Korea.','Moon jar':'Simple beauty, humility and fullness, like the full moon.','Maedeup knot':'Good wishes and lasting bonds.'};
+'Ai 愛 (love, Japanese)':'Means "love" in Japanese.','Heiwa 平和 (peace, Japanese)':'Means "peace" in Japanese.','Kibō 希望 (hope, Japanese)':'Means "hope" in Japanese.','Kazoku 家族 (family, Japanese)':'Means "family" in Japanese.','Shiawase 幸せ (happiness, Japanese)':'Means "happiness" in Japanese.','Ài 爱 (love, Chinese)':'Means "love" in Chinese (simplified characters).','Hépíng 和平 (peace, Chinese)':'Means "peace" in Chinese.','Xīwàng 希望 (hope, Chinese)':'Means "hope" in Chinese.','Jiātíng 家庭 (family, Chinese)':'Means "family" in Chinese.','Xìngfú 幸福 (happiness, Chinese)':'Means "happiness" in Chinese.',Taegeuk:'Harmony of opposite forces, from the Korean flag.',Mugunghwa:'Korea\'s national flower; endurance and eternity.','Sarang 사랑 (love)':'Means "love" in Korean.','Pyeonghwa 평화 (peace)':'Means "peace" in Korean.','Huimang 희망 (hope)':'Means "hope" in Korean.','Gajok 가족 (family)':'Means "family" in Korean.','Haengbok 행복 (happiness)':'Means "happiness" in Korean.','Hahoe mask':'Joy and laughter, from Korean mask dance.','Lucky pouch':'Good fortune (bokjumeoni), given at the new year.',Magpie:'Good news is coming; a lucky bird in Korea.','Moon jar':'Simple beauty, humility and fullness, like the full moon.','Maedeup knot':'Good wishes and lasting bonds.'};
 MOT.forEach(m=>m.mean=MEAN[m.name]||'');
 
 const WORDS=['MOM','TRUE','FATE','LUCK','HOPE','WILD','FREE','LOVE','BRAVE','DREAM','RISE','STAY'];
@@ -567,7 +580,7 @@ if(colored)fills=Mo.f.map(([p,c])=>`<path d="${fp(p)}" fill="${pal[c]}" fill-rul
 if(S.id==='black'&&has('pack'))fills=Mo.f.filter((x,i)=>!Mo.bw||Mo.bw.includes(i)).map(([p])=>`<path d="${fp(p)}" fill="${K}" fill-rule="evenodd"/>`).join('');
 if(S.id==='dot'&&has('stipple'))fills=Mo.f.map(([p,c])=>`<path d="${fp(p)}" fill="url(#${c==='k'?'dd':'dl'})" fill-rule="evenodd"/>`).join('');
 const T=Mo.t;let tx='';
-const tt=(fill,extra='')=>T?`<text x="100" y="${T.y}" text-anchor="middle" font-family="Black Han Sans,Malgun Gothic,Apple SD Gothic Neo,sans-serif" font-size="${T.z}" ${extra} fill="${fill}">${T.s}</text>`:'';
+const tt=(fill,extra='')=>T?`<text x="100" y="${T.y}" text-anchor="middle" font-family="${T.font||'Black Han Sans,Malgun Gothic,Apple SD Gothic Neo,sans-serif'}" font-size="${T.z}" ${extra} fill="${fill}">${T.s}</text>`:'';
 if(T){const sf={trad:has('shade')?K:'',neo:has('shade')?K:'',fine:has('hatch')?'url(#ht)':'',dot:has('stipple')?'url(#dd)':'',black:''}[S.id];if(sf)tx+=tt(sf,'transform="translate(4,5)"'+(S.id==='neo'?' opacity=".45"':''));
 const cf=colored?pal[T.c]:(S.id==='black'&&has('pack'))?K:(S.id==='dot'&&has('stipple'))?'url(#dl)':'';if(cf)tx+=tt(cf)}
 const shf={trad:has('shade')?K:'',neo:has('shade')?K:'',fine:has('hatch')?'url(#ht)':'',dot:has('stipple')?'url(#dd)':'',black:''}[S.id];
