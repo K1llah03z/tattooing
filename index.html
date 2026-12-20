@@ -359,6 +359,12 @@ nav a.on{background:var(--paper);color:#141414}
 </main>
 
 <script>
+/* Error reporter: written in old-style JavaScript so it runs on any Safari. Shows a red box with the exact problem. */
+window.__inkErr=function(msg){try{var b=document.getElementById('errbar');if(!b){b=document.createElement('div');b.id='errbar';b.setAttribute('role','alert');b.style.cssText='position:fixed;left:8px;right:8px;bottom:8px;z-index:999;background:#e0352b;color:#fff;padding:12px 14px;border-radius:10px;font:14px/1.45 -apple-system,system-ui,sans-serif;white-space:pre-wrap;max-height:45vh;overflow:auto';(document.body||document.documentElement).appendChild(b);b.textContent='Something went wrong. Please screenshot this box.\n'+navigator.userAgent}b.textContent+='\n\n'+msg}catch(e){}};
+window.addEventListener('error',function(e){window.__inkErr('Error: '+e.message+'\nLine '+e.lineno+', column '+e.colno+(e.error&&e.error.stack?'\n'+String(e.error.stack).split('\n').slice(0,4).join('\n'):''))});
+window.addEventListener('unhandledrejection',function(e){var r=e.reason;window.__inkErr('Promise error: '+(r&&r.message?r.message:r))});
+</script>
+<script>
 {
 /* ---------- path helpers ---------- */
 const C=(x,y,r)=>`M${x-r},${y}a${r},${r} 0 1,0 ${2*r},0a${r},${r} 0 1,0 ${-2*r},0Z`;
@@ -770,6 +776,7 @@ $('mdone').addEventListener('click',()=>{done.has(cd.id)?done.delete(cd.id):done
 $('mprac').addEventListener('click',()=>{pState.id=cd.id;pState.img=null;pState.step=null;closeD();location.hash='practice'});
 addEventListener('keydown',e=>{if(!$('ov').classList.contains('on'))return;if(e.key==='Escape')closeD();if(e.key==='ArrowRight')$('mnext').click();if(e.key==='ArrowLeft'&&cs>0)$('mprev').click()});
 
+try{renderGrid();route()}catch(err){window.__inkErr('Library: '+err.message+(err.stack?'\n'+String(err.stack).split('\n').slice(0,4).join('\n'):''))}
 /* ---------- practice ---------- */
 const pState={id:ld('cur','d000'),img:null,imgSteps:null,step:null,strokes:[],col:'#141414',brush:'liner',start:null,hidden:false};
 const cv=$('cv'),cx=cv.getContext('2d'),pad=$('pad'),stage=$('stage');
