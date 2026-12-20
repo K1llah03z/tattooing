@@ -2,8 +2,8 @@
 
 A tattoo practice app that runs in the browser. Everything is in one page with no build step.
 
-- **Library:** 1,080 designs (108 motifs, including Japanese & Chinese, Korean, anime-style and love & meaning collections, × 5 styles × solo or framed). Each one breaks down into step-by-step drawing stages with tips.
-- **Practice:** trace any design at any step. Two-finger zoom, pan and rotate; liner, shader and stipple brushes; Apple Pencil pressure and palm rejection; undo, timer and "Save to My work".
+- **Library:** 1,330 designs (133 motifs, including Goth, Japanese & Chinese, Korean, anime-style and love & meaning collections, × 5 styles × solo or framed). Each one breaks down into step-by-step drawing stages with tips.
+- **Practice:** trace any design at any step. Two-finger zoom, pan and rotate; two-finger tap to undo, three-finger tap to redo; brush sizes in real pen sizes (0.1 to 5 mm); liner, shader and stipple brushes; Apple Pencil pressure and palm rejection; undo, timer and "Save to My work".
 - **Drills:** 26 drills in four groups (lines, curves, shapes, dotwork), each scored on accuracy, coverage and smoothness. Easy, Normal and Hard levels, a random drill button and a 5-drill warm-up with an average score. Best scores are kept for each level.
 - **My work:** saved practice pieces, with your first try shown next to your latest. Includes a **flash sheet builder** and **backup/restore**.
 - **Try on:** preview any design on 21 body placements (arms, hands, fingers, legs, feet, torso, neck, behind the ear), to scale in inches, with skin tones, a common size and pain level for each spot.

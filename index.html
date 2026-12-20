@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ink Practice</title>
-<meta name="claude:search" content="A tattoo practice app for artists learning to tattoo. Browse 1,080 flash designs, including Japanese and Chinese motifs like koi, dragons, hannya masks and cherry blossoms, Korean, Japanese and Chinese lettering, meaningful symbols like peace and love, plus original anime-style characters, in traditional, neo-traditional, blackwork, fineline and dotwork styles, each broken into step-by-step drawing stages, then trace them on a zoomable practice canvas with Apple Pencil palm rejection and tattoo-style brushes, score line drills, save work and build flash sheets, preview placement on the body, turn drawings into stencils and log practice hours. Dark tattoo-shop look with paper flash cards.">
+<meta name="claude:search" content="A tattoo practice app for artists learning to tattoo. Browse 1,330 flash designs, including Japanese and Chinese motifs like koi, dragons, hannya masks and cherry blossoms, Korean, Japanese and Chinese lettering, meaningful symbols like peace and love, plus original anime-style characters, in traditional, neo-traditional, blackwork, fineline and dotwork styles, each broken into step-by-step drawing stages, then trace them on a zoomable practice canvas with Apple Pencil palm rejection and tattoo-style brushes, score line drills, save work and build flash sheets, preview placement on the body, turn drawings into stencils and log practice hours. Dark tattoo-shop look with paper flash cards.">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -84,7 +84,7 @@ nav a.on{background:var(--paper);color:#141414}
 .more{display:flex;justify-content:center;padding:24px 0 48px}
 </style>
 <section class="view" id="v-library"><div class="wrap">
-<div class="intro"><div><h1>1,080 designs, step by step</h1><p>Pick a design, follow the drawing stages one at a time, then practice it on the canvas. 108 motifs, including Japanese &amp; Chinese, Korean, anime-style and love &amp; meaning collections, each done in 5 tattoo styles, solo or framed.</p></div>
+<div class="intro"><div><h1>1,330 designs, step by step</h1><p>Pick a design, follow the drawing stages one at a time, then practice it on the canvas. 133 motifs, including Goth, Japanese &amp; Chinese, Korean, anime-style and love &amp; meaning collections, each done in 5 tattoo styles, solo or framed.</p></div>
 <button class="btn pri" id="rnd">Random design</button></div>
 <div class="tools">
 <input class="field" id="q" type="search" placeholder="Search love, peace, koi, rose, banner…" aria-label="Search designs">
@@ -146,7 +146,7 @@ nav a.on{background:var(--paper);color:#141414}
 .pad,.pad *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .panel label.palm{flex-direction:row;color:var(--ink)}
 .palm{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:var(--ink);min-height:44px}
-.palm input{width:22px;height:22px;accent-color:var(--red)}
+.palm input{width:22px;height:22px;accent-color:var(--red);flex:none}
 .palm small{display:block;color:var(--mute);font-weight:400}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:14px;align-self:start}
 .panel h2{font-size:24px}
@@ -159,18 +159,21 @@ nav a.on{background:var(--paper);color:#141414}
 @media(max-width:860px){.pr{grid-template-columns:1fr}}
 </style>
 <section class="view" id="v-practice"><div class="wrap pr">
-<div class="pad" id="pad"><div class="stage" id="stage"><div class="tpl" id="tpl"></div><canvas id="cv" width="1000" height="1000" aria-label="Drawing canvas"></canvas></div>
-<div class="padbar"><button id="prl" aria-label="Rotate left">↺</button><button id="prr" aria-label="Rotate right">↻</button><button id="pvreset">Reset view</button><button id="pfs" aria-label="Full screen">⛶ Full screen</button><span id="pzoom">100%</span></div></div>
+<div class="pad" id="pad"><div class="stage" id="stage"><div class="tpl" id="tpl"></div><canvas id="cv" width="1000" height="1000" aria-label="Drawing canvas"></canvas></div><div class="guard" id="pg"><i>⇕ drag</i><span>Palm rest: touches here are ignored</span></div>
+<div class="toast" id="ptoast" aria-live="polite"></div><div class="padbar"><button id="prl" aria-label="Rotate left">↺</button><button id="prr" aria-label="Rotate right">↻</button><button id="pvreset">Reset view</button><button id="pfs" aria-label="Full screen">⛶ Full screen</button><span id="pzoom">100%</span></div></div>
 <div class="panel">
 <div><h2 id="pname">Practice</h2><div style="color:var(--mute);font-size:14px" id="psub"></div></div>
 <label>Show template up to step<select class="field" id="pstep"></select></label>
-<label>Template visibility <input type="range" id="pop" min="0" max="100" value="35"></label>
+<label>Template visibility <span class="sval" id="popv">35%</span><input type="range" id="pop" min="0" max="100" value="35"></label>
 <div class="seg" id="pbr"><button data-b="liner" class="on">Liner</button><button data-b="shader">Shader</button><button data-b="stipple">Stipple</button></div>
-<label>Brush size <input type="range" id="pw" min="1" max="30" value="5"></label>
+<label>Brush size <span class="sval" id="pwv">0.5 mm</span><input type="range" id="pw" min="0" max="9" step="1" value="3"></label>
+<div class="bprev" aria-hidden="true"><i id="pwline"></i></div>
 <div class="seg" id="pcol"><button data-c="#141414" class="on">Black</button><button data-c="#c8312b">Red</button><button data-c="erase">Eraser</button></div>
-<label class="palm"><input type="checkbox" id="ppen"><span>Pencil only (palm rejection)<small id="ppenmsg">Turns on by itself the first time you draw with Apple Pencil.</small></span></label>
-<p class="note" style="margin:0">Two fingers: pinch to zoom, drag to move, twist to rotate.</p>
-<div class="seg"><button id="pundo">Undo</button><button id="pclr">Clear</button><button id="phide">Hide template</button></div>
+<label class="palm"><input type="checkbox" id="ppen"><span>Pencil only (palm rejection)<small id="ppenmsg">For Apple Pencil, Logitech Crayon and other "iPad pencils". Turns on by itself when one is used.</small></span></label>
+<label class="palm"><input type="checkbox" id="pguard"><span>Palm rest<small>For rubber-tip or disc styluses. Touches in the shaded area at the bottom are ignored. Drag its edge to resize.</small></span></label>
+<label class="palm"><input type="checkbox" id="ppress"><span>Pressure changes line width<small id="ppressmsg">Turns off by itself if your stylus has no pressure.</small></span></label>
+<p class="note" style="margin:0">Two fingers: pinch to zoom, drag to move, twist to rotate. <b>Tap with two fingers to undo, three to redo.</b></p>
+<div class="seg"><button id="pundo">Undo</button><button id="predo">Redo</button><button id="pclr">Clear</button><button id="phide">Hide template</button></div>
 <div class="seg"><button id="ppick">Pick design</button><button id="prnd">Random</button></div>
 <div><div style="color:var(--mute);font-size:14px;font-weight:600">Session time</div><div class="timer" id="ptime">0:00</div></div>
 <div class="seg"><button id="psave">Save to My work</button></div>
@@ -193,7 +196,7 @@ nav a.on{background:var(--paper);color:#141414}
 @media(max-width:860px){.dr{grid-template-columns:1fr}}
 </style>
 <section class="view" id="v-drills"><div class="wrap dr">
-<div class="dpad" id="dpad"><canvas id="dt" width="1000" height="1000" aria-hidden="true"></canvas><canvas id="dc" width="1000" height="1000" aria-label="Drill canvas"></canvas><div class="dbadge" id="dbadge" hidden></div></div>
+<div class="dpad" id="dpad"><canvas id="dt" width="1000" height="1000" aria-hidden="true"></canvas><canvas id="dc" width="1000" height="1000" aria-label="Drill canvas"></canvas><div class="guard" id="dg"><i>⇕ drag</i><span>Palm rest: touches here are ignored</span></div><div class="dbadge" id="dbadge" hidden></div><div class="toast" id="dtoast" aria-live="polite"></div></div>
 <div class="panel">
 <div><h2>Line drills</h2><p class="note" style="margin:4px 0 0" id="dhow">Trace the gray guide in smooth strokes, starting at the green dot. Clean lines beat fast ones.</p></div>
 <label>Drill<select class="field" id="dtype"></select></label>
@@ -202,6 +205,7 @@ nav a.on{background:var(--paper);color:#141414}
 <div class="seg"><button id="drnd">Random drill</button><button id="dwu">Warm-up (5)</button></div>
 <div class="seg"><button id="dfs">⛶ Full screen</button></div>
 <label class="palm"><input type="checkbox" id="dpen"><span>Pencil only (palm rejection)</span></label>
+<label class="palm"><input type="checkbox" id="dguard"><span>Palm rest (basic stylus)</span></label>
 <div class="score" id="dscore"><div class="big">–</div><span>Accuracy</span><div class="meter"><i id="dm1" style="width:0"></i></div><span>Coverage</span><div class="meter"><i id="dm2" style="width:0"></i></div><span id="dm3l">Smoothness</span><div class="meter"><i id="dm3" style="width:0"></i></div></div>
 <p class="note" id="dtip" style="margin:0" aria-live="polite"></p>
 <div class="note" id="dcur"></div>
@@ -278,6 +282,19 @@ nav a.on{background:var(--paper);color:#141414}
 
 <style>
 /* full screen drawing */
+.guard{position:absolute;left:0;right:0;bottom:0;background:repeating-linear-gradient(135deg,rgba(20,20,20,.07) 0 12px,rgba(20,20,20,.12) 12px 24px);border-top:2px dashed rgba(20,20,20,.35);z-index:3;display:none;pointer-events:none}
+.guard.on{display:block}
+.guard i{position:absolute;left:50%;top:-16px;transform:translateX(-50%);width:72px;height:30px;border-radius:15px;background:#141414;color:#f4eee3;font:600 12px system-ui;display:grid;place-items:center;font-style:normal;cursor:ns-resize;pointer-events:auto;touch-action:none}
+.guard span{position:absolute;right:12px;top:22px;font:600 13px system-ui;color:rgba(20,20,20,.55)}
+.ticks{position:relative;height:18px;margin-top:-2px;font-size:11px;color:var(--mute);font-weight:600}
+.ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.ticks span::before{content:'';position:absolute;left:50%;top:-5px;width:1px;height:4px;background:var(--mute)}
+.sval{float:right;color:var(--ink);font-weight:700}
+.panel label .sval{position:absolute;right:0;top:0}.panel label{position:relative}
+.bprev{height:36px;background:var(--paper);border-radius:8px;display:flex;align-items:center;padding:0 12px}
+.bprev i{display:block;width:100%;background:#141414;border-radius:20px;min-height:1px}
+.toast{position:absolute;top:14px;left:50%;transform:translateX(-50%);background:rgba(20,17,16,.88);color:#f3ede4;font:700 15px system-ui;padding:8px 16px;border-radius:999px;z-index:5;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
 .fsbar{display:none}
 body.fs{background:#f4eee3;overflow:hidden}
 body.fs header,body.fs .view.on .panel,body.fs #errbar,body.fs #pfs{display:none}
@@ -631,6 +648,52 @@ M('Linked hearts',LM,1,{g:[C(80,100,40),C(120,100,40)],o:[tf(HT,82,106,.75),tf(H
 M('Sun and moon',LM,2,{g:[C(100,100,42),'M100,40L100,160'],o:[r,C(100,100,42),'M100,58A42,42 0 0,1 100,142A28,42 0 0,0 100,58Z'],d:[C(84,96,3),'M78,110C84,116 90,116 94,112',C(116,96,2)],f:[[0,'r'],[1,'y'],[2,'b']],s:[]})})();
 M('Music notes',LM,1,{g:['M80,60L80,150','M153,48L153,140'],o:['M80,150L80,64L86,63L86,150Z','M150,140L150,50L156,49L156,140Z','M80,64L156,49L156,64L80,79Z',E(70,150,14,10),E(140,140,14,10)],d:[],f:[[0,'k'],[1,'k'],[2,'k'],[3,'k'],[4,'k']],s:[]});
 
+/* ---------- Goth ---------- */
+const GO='Goth';
+const flame=(x,y,s=1)=>`M${x},${y-20*s}C${x+7*s},${y-10*s} ${x+7*s},${y-4*s} ${x},${y}C${x-7*s},${y-4*s} ${x-7*s},${y-10*s} ${x},${y-20*s}Z`;
+const mir=d=>d.replace(/(-?[\d.]+),(-?[\d.]+)/g,(m,x,y)=>`${+(200-x).toFixed(1)},${y}`);
+(()=>{const wl='M70,96C55,80 35,74 14,82C22,88 24,96 20,104C30,100 38,104 40,112C46,106 54,108 58,116C62,108 68,104 74,106Z',bl='M70,96L30,90M70,100L40,108M70,104L56,114';
+M('Bat-winged heart',GO,2,{g:[C(100,108,34),'M14,96L186,96'],o:[wl,mir(wl),tf(HT,100,108,.55)],d:[bl,mir(bl),tf('M70,75C67,85 69,95 75,100',100,108,.55)],f:[[0,'k'],[1,'k'],[2,'r']],s:[tf('M100,165C70,140 55,115 58,90C65,115 85,140 100,165Z',100,108,.55)]})})();
+M('Coffin',GO,1,{g:['M100,24L100,180','M60,70L140,70'],o:['M80,30L120,30L140,70L125,175L75,175L60,70Z'],d:['M84,38L116,38L132,70L119,167L81,167L68,70Z','M100,62L100,124M86,82L114,82'],f:[[0,'n']],s:['M100,30L120,30L140,70L125,175L100,175Z']});
+M('Raven',GO,2,{g:[E(110,112,58,30),'M40,162L180,158'],o:['M40,162L180,158','M60,90C70,72 92,68 110,76C130,84 150,104 160,130L182,150L170,152L176,162L158,150C140,150 120,146 100,136C80,128 66,114 60,100Z','M60,92C54,78 64,64 78,66C90,68 94,78 92,88Z','M62,82L36,88L62,95Z','M90,96C110,92 135,104 150,126C130,124 110,118 92,110Z'],
+d:['M104,136L100,160M116,140L114,160','M100,104C116,106 130,114 140,122'],f:[[1,'k'],[2,'k'],[3,'k'],[4,'k'],[C(74,78,3),'w']],s:[]});
+M('Gothic cross',GO,2,{g:['M100,14L100,190','M30,80L170,80'],o:['M92,30L108,30L108,172L92,172Z','M45,72L155,72L155,88L45,88Z',C(100,24,10)+C(100,180,10)+C(39,80,10)+C(161,80,10),C(100,80,18)],d:[C(100,80,8),'M100,104L100,160','M96,24L104,24M100,20L100,28'],f:[[0,'k'],[1,'k'],[2,'k'],[3,'y'],[C(100,80,8),'r']],s:[]});
+M('Candelabra',GO,2,{g:['M50,100L150,100','M100,40L100,175'],o:['M54,62L66,62L66,98L54,98Z','M94,50L106,50L106,98L94,98Z','M134,62L146,62L146,98L134,98Z','M56,98L64,98C64,114 136,114 136,98L144,98C144,124 56,124 56,98Z','M97,112L103,112L103,160L97,160Z','M80,172L120,172L112,160L88,160Z',flame(60,58)+flame(100,46)+flame(140,58)],
+d:['M54,68C58,74 60,70 60,66M94,56C98,64 100,60 100,54','M90,136L110,136'],f:[[0,'w'],[1,'w'],[2,'w'],[3,'n'],[4,'n'],[5,'n'],[6,'y']],s:['M62,62L66,62L66,98L62,98Z','M102,50L106,50L106,98L102,98Z','M142,62L146,62L146,98L142,98Z']});
+(()=>{const ul='M94,88C70,50 30,46 22,70C16,92 50,104 94,102Z',ll='M94,106C70,108 48,130 56,150C66,160 88,140 96,116Z';
+M('Moth',GO,2,{g:[E(100,100,80,50),'M100,50L100,140'],o:[ul,mir(ul),ll,mir(ll),E(100,104,7,32),'M97,74C90,58 82,50 72,46M103,74C110,58 118,50 128,46'],d:[C(52,76,9)+C(52,76,4),C(148,76,9)+C(148,76,4),C(100,92,4),'M94,96C70,86 46,76 30,72M106,96C130,86 154,76 170,72'],f:[[0,'n'],[1,'n'],[2,'n'],[3,'n'],[4,'k'],[C(52,76,9),'y'],[C(148,76,9),'y']],s:['M94,100C70,96 50,92 40,84C60,96 80,102 94,102Z','M106,100C130,96 150,92 160,84C140,96 120,102 106,102Z']})})();
+(()=>{let sp='',th='';const O=[22,22];for(let i=0;i<=6;i++){const a=i*PI/12;sp+=`M22,22L${pt(22,22,165,a)}`}for(const r of[40,75,110,145])for(let i=0;i<6;i++){const a=i*PI/12,b=(i+1)*PI/12;th+=`M${pt(22,22,r,a)}Q${pt(22,22,r*.85,(a+b)/2)} ${pt(22,22,r,b)}`}
+let lg='';for(let i=0;i<4;i++){const y=114+i*4;lg+=`M144,${y}Q${130},${y-8+i*5} ${124},${y+4+i*6}M156,${y}Q${170},${y-8+i*5} ${176},${y+4+i*6}`}
+M('Corner web',GO,2,{g:['M22,22L187,22','M22,22L22,187',C(150,122,10)],o:[sp,'M150,22L150,108',E(150,112,6,6),E(150,126,9,11),lg],d:[th],f:[[3,'k'],[4,'k']],s:[]})})();
+M('Cathedral window',GO,2,{g:['M50,180L150,180',C(100,80,24),'M100,20L100,180'],o:['M50,180L50,90C50,50 80,28 100,20C120,28 150,50 150,90L150,180Z',C(100,80,24)],d:[petals(8,6,22,.32),C(100,80,6),'M100,104L100,180M75,118L75,180M125,118L125,180','M50,118L150,118','M58,90C60,70 70,56 82,48M142,90C140,70 130,56 118,48'],f:[[0,'b'],[1,'r'],[C(100,80,6),'y']],s:['M100,20C120,28 150,50 150,90L150,180L125,180L125,118L150,118Z']});
+M('Tombstone',GO,1,{g:[C(100,78,45),'M40,175L160,175'],o:['M55,175L55,75C55,40 145,40 145,75L145,175Z','M40,175L160,175L160,188L40,188Z'],d:['M40,175L46,166L50,175L56,163L60,175','M140,175L144,165L148,175L152,167L156,175','M120,58L114,70L120,78L112,90','M76,140L124,140'],f:[[0,'w'],[1,'n']],s:['M128,48C140,56 145,64 145,75L145,175L130,175Z'],t:{s:'RIP',y:118,z:36,c:'k',font:'Alfa Slab One,Georgia,serif'}});
+M('Triple moon',GO,1,{g:[C(100,100,30),C(52,100,30),C(148,100,30)],o:['M52,70A30,30 0 0,0 52,130A18,30 0 0,1 52,70Z','M148,70A30,30 0 0,1 148,130A18,30 0 0,0 148,70Z',C(100,100,30)],d:[C(90,92,5),C(110,110,4),C(104,86,3),star(100,48,6,1.6,4),star(100,152,6,1.6,4)],f:[[0,'y'],[1,'y'],[2,'w']],s:['M120,80A30,30 0 0,1 100,130C116,124 124,104 120,80Z']});
+(()=>{const P=[0,1,2,3,4].map(i=>pt(100,100,62,-PI/2+i*2*PI/5));
+M('Pentacle',GO,2,{g:[C(100,100,70),poly(P)],o:[C(100,100,70)+C(100,100,62),`M${P[0]}L${P[2]}L${P[4]}L${P[1]}L${P[3]}Z`],d:[],f:[[0,'y']],s:[]})})();
+M('Sacred heart',GO,3,{g:[C(100,112,42),'M100,30L100,170'],o:['M88,90C80,74 86,60 96,48C96,62 104,64 106,54C114,66 116,78 110,92Z',tf(HT,100,120,.62),'M62,108C80,98 120,98 138,108L138,116C120,106 80,106 62,116Z'],
+d:['M70,104L66,94M85,101L83,90M100,100L100,89M115,101L117,90M130,104L134,94','M100,48L100,38M94,42L106,42','M40,110L26,108M44,90L30,82M160,110L174,108M156,90L170,82',tf('M70,75C67,85 69,95 75,100',100,120,.62)],f:[[0,'y'],[1,'r'],[2,'g']],s:[tf('M100,165C70,140 55,115 58,90C65,115 85,140 100,165Z',100,120,.62)]});
+(()=>{let f='';[[80,34],[94,26],[108,30],[122,44]].forEach(([x,t])=>{const L=(118-t)/3;for(let k=0;k<3;k++){const y1=t+k*L+2,y2=t+(k+1)*L-2;f+=`M${x-4},${y1}Q${x},${y1-3} ${x+4},${y1}L${x+4},${y2}Q${x},${y2+3} ${x-4},${y2}Z`}});
+let m='';[80,94,108,122].forEach((x,i)=>{m+=`M${x-3},122L${x+3},122L${x+2-i},150L${x-2-i},150Z`});
+M('Skeleton hand',GO,3,{g:['M70,120L130,120L130,160L70,160Z','M100,20L100,195'],o:[f,'M68,132L60,120L44,98L50,94L66,114L76,124ZM44,94L36,82L42,78L50,90Z',m,C(84,158,5)+C(96,160,5)+C(108,160,5)+C(118,156,5),'M84,166L92,166L92,195L84,195ZM104,166L114,166L112,195L104,195Z'],d:[],f:[[0,'w'],[1,'w'],[2,'w'],[3,'w'],[4,'w']],s:[]})})();
+M('Poison bottle',GO,2,{g:[C(100,130,44),'M88,26L112,26L112,70L88,70Z'],o:['M80,70L120,70L120,82C140,90 146,110 144,135C142,160 124,172 100,172C76,172 58,160 56,135C54,110 60,90 80,82Z','M88,40L112,40L112,70L88,70Z','M86,26L114,26L112,40L88,40Z','M70,110L130,110L130,152L70,152Z'],
+d:[C(100,124,9),'M95,131L105,131L104,138L96,138Z','M84,146L116,132M84,132L116,146'],f:[[0,'g'],[1,'g'],[2,'n'],[3,'w'],[C(97,123,2)+C(103,123,2),'k']],s:['M126,88C140,100 146,118 144,135C142,160 124,172 108,172C126,160 136,138 126,88Z']});
+M('Black cat',GO,1,{g:[E(100,130,34,46),C(96,72,26)],o:['M128,170C150,170 170,160 168,140C166,128 156,130 158,140C160,152 148,160 130,160Z','M70,175C60,150 62,120 78,100C70,92 66,80 68,66L64,42L80,56C88,52 104,52 112,56L128,42L124,66C126,80 120,92 112,100C130,118 138,150 128,175Z'],d:[],f:[[0,'k'],[1,'k'],[E(86,76,5,7),'y'],[E(106,76,5,7),'y']],s:[]});
+M('Vampire lips',GO,2,{g:[E(100,110,62,32),'M40,100L160,100'],o:['M40,100C70,104 130,104 160,100C145,130 120,140 100,140C80,140 55,130 40,100Z','M40,100C60,80 85,78 100,88C115,78 140,80 160,100C130,98 120,96 100,100C80,96 70,98 40,100Z','M78,101L84,120L90,102Z','M122,101L116,120L110,102Z','M86,126C89,132 90,136 86,139C82,136 83,132 86,126Z','M114,128C117,136 118,141 114,144C110,141 111,136 114,128Z'],
+d:['M70,120C80,126 90,128 100,128','M60,90C70,86 80,86 90,90'],f:[[0,'r'],[1,'r'],[2,'w'],[3,'w'],[4,'r'],[5,'r']],s:['M50,104C70,108 130,108 150,104C140,116 60,116 50,104Z']});
+M('Blood drop',GO,1,{g:[C(100,122,45),'M100,30L100,167'],o:['M100,30C125,70 145,95 145,122A45,45 0 0,1 55,122C55,95 75,70 100,30Z','M152,140C156,148 157,152 152,156C147,152 148,148 152,140Z','M48,58C51,64 52,67 48,70C44,67 45,64 48,58Z'],d:['M74,118C74,104 80,94 86,86'],f:[[0,'r'],[1,'r'],[2,'r']],s:['M138,108C145,120 145,140 130,155C112,166 90,166 80,160C110,160 136,140 138,108Z']});
+M('Scythe',GO,2,{g:['M60,182L146,30','M40,60L142,34'],o:['M60,180L140,30L147,34L67,184Z','M141,31C110,18 66,28 36,62C68,48 102,46 130,56L146,38Z'],d:['M96,112L108,118M84,134L96,140','M60,52C80,42 104,40 124,44'],f:[[0,'n'],[1,'w']],s:['M36,62C68,48 102,46 130,56C100,52 70,54 36,62Z']});
+(()=>{const s=.62,cx=100,cy=106,T=d=>tf(d,cx,cy,s);const wl='M78,82C60,64 36,58 16,64C28,72 32,80 30,88C40,86 46,90 48,96C56,92 62,94 66,100C70,94 74,92 78,94Z',fl='M76,86L36,70M76,90L42,84M76,94L54,94';
+M('Winged hourglass',GO,2,{g:[C(100,100,60),'M16,80L184,80'],o:[wl,mir(wl),T('M60,35L140,35L140,45L60,45Z'),T('M60,155L140,155L140,165L60,165Z'),T('M70,45C70,85 95,90 95,100C95,110 70,115 70,155L130,155C130,115 105,110 105,100C105,90 130,85 130,45Z'),T('M64,45L64,155M136,45L136,155')],
+d:[fl,mir(fl)],f:[[0,'w'],[1,'w'],[2,'n'],[3,'n'],[4,'w'],[T('M78,62L122,62C118,85 105,92 100,98C95,92 82,85 78,62Z'),'y'],[T('M75,150C80,130 95,125 100,120C105,125 120,130 125,150Z'),'y']],s:[]})})();
+M('Planchette',GO,1,{g:['M100,34L162,140L38,140Z',C(100,100,20)],o:['M100,34C112,34 160,110 162,138C164,162 140,170 100,170C60,170 36,162 38,138C40,110 88,34 100,34Z'+C(100,100,20)],d:[C(100,100,26),C(70,152,4),C(130,152,4),C(100,52,3),'M84,140C90,134 96,134 100,140C104,134 110,134 116,140',star(100,128,6,1.8,4)],f:[[0,'w']],s:['M130,90C146,112 160,130 160,140C160,158 140,166 120,168C140,150 140,118 130,90Z']});
+M('Crystal ball',GO,2,{g:[C(100,88,50),'M54,172L146,172'],o:[C(100,88,50),'M66,140L134,140L146,172L54,172Z','M60,132C80,142 120,142 140,132L140,140C120,150 80,150 60,140Z'],d:['M80,82C90,62 115,64 118,82C120,98 100,102 96,92','M72,70C76,58 86,50 96,48',star(120,62,6,1.8,4),star(84,108,4,1.2,4)],f:[[0,'b'],[1,'n'],[2,'y']],s:['M140,96A50,50 0 0,1 96,138C120,130 136,116 140,96Z']});
+M('Dead tree',GO,2,{g:['M40,175L160,175',C(140,50,18)],o:[C(140,50,18),'M92,175C94,150 96,130 90,110C84,95 70,86 56,80L58,74C74,80 88,88 96,100C98,80 96,60 86,44L92,40C104,58 106,80 104,100C112,84 128,74 146,70L148,76C130,82 116,94 110,110C106,130 106,150 110,175Z'],d:['M70,84L60,66M88,50L78,34M132,76L146,58M142,72L162,74','M40,176C80,170 120,170 160,176'],f:[[0,'y'],[1,'k']],s:[]});
+M('Jack-o\'-lantern',GO,1,{g:[E(100,114,68,54),'M100,40L100,170'],o:['M96,62L94,44L106,44L104,62Z','M100,62C140,50 172,80 168,120C164,160 132,172 100,168C68,172 36,160 32,120C28,80 60,50 100,62Z'],
+d:['M100,64C86,90 86,140 100,166M100,64C114,90 114,140 100,166M66,70C52,100 54,140 72,162M134,70C148,100 146,140 128,162'],f:[[0,'g'],[1,'y'],['M64,100L84,100L74,84Z','k'],['M116,100L136,100L126,84Z','k'],['M94,118L106,118L100,108Z','k'],['M60,128L74,140L86,130L100,142L114,130L126,140L140,128C130,152 70,152 60,128Z','k']],s:['M150,80C166,100 168,140 140,162C152,140 156,110 150,80Z']});
+M('Witch hat',GO,1,{g:['M30,130L170,130','M100,24L100,120'],o:['M100,24C112,22 128,26 134,36C122,34 112,36 106,42C112,70 122,96 130,120L70,120C82,90 90,52 100,24Z','M30,130C50,112 150,112 170,130C150,142 50,142 30,130Z','M72,108L128,108L131,121L69,121Z','M92,106L108,106L108,123L92,123Z'],d:['M97,110L103,110L103,119L97,119Z'],f:[[0,'k'],[1,'k'],[2,'p'],[3,'y']],s:[]});
+(()=>{let ch='';for(let i=0;i<9;i++){const x=30+i*17.5,y=60+i*11;ch+=i%2?E(x,y,9,6):C(x,y,7)+C(x,y,3)}
+M('Chained heart',GO,2,{g:[C(100,104,40),'M30,60L170,150'],o:[tf(HT,100,106,.62),ch,'M90,142L110,142L110,160L90,160Z','M93,142L93,136C93,128 107,128 107,136L107,142'],d:[tf('M70,75C67,85 69,95 75,100',100,106,.62),C(100,150,2)],f:[[0,'r'],[1,'w'],[2,'y']],s:[tf('M100,165C70,140 55,115 58,90C65,115 85,140 100,165Z',100,106,.62)]})})();
+
 /* ---------- Korean ---------- */
 const HG=(word,c,font,z=62,y=122)=>({g:['M28,124L172,124','M28,66L172,66','M28,95L172,95'],o:[],d:['M50,142C80,136 120,148 150,140'],f:[],s:[],t:{s:word,y,z,c,font}});
 M('Taegeuk',KO,1,{g:[C(100,100,70),'M30,100L170,100'],o:[C(100,100,70),'M30,100A70,70 0 0,1 170,100A35,35 0 0,1 100,100A35,35 0 0,0 30,100Z'],d:[],f:[[0,'b'],[1,'r']],bw:[1],s:[]});
@@ -666,7 +729,7 @@ d:['M92,150L88,188M100,150L100,188M108,150L112,188','M86,100L114,100M100,86L100,
 const MEAN={Rose:'Love, beauty and balance; thorns add that love can hurt.',Dagger:'Courage and sacrifice; through a heart it means betrayal or heartbreak.',Heart:'Love and devotion, often for family or a partner.',Swallow:'Coming home safely; sailors got one for every 5,000 miles.',Anchor:'Stability, hope and staying grounded.',Skull:'Mortality and living fully while you can.',Snake:'Rebirth, healing and transformation.','Cat head':'Independence, mystery and good luck.',Eye:'Protection and awareness.',Gem:'Strength, clarity and your own value.','Nautical star':'Guidance and always finding your way home.','Crescent moon':'Change, intuition and the feminine.',Sun:'Life, energy and new beginnings.','Lightning bolt':'Power, speed and sudden inspiration.',Flame:'Passion, transformation and surviving hard times.',Butterfly:'Change, growth and freedom.','Spider web':'Being caught in time, or the connections between people.',Spider:'Patience and creativity.','Ship wheel':'Taking control of your own direction.','Compass rose':'Guidance and travel.',Lotus:'Rising above hardship; purity from mud.',Mushroom:'Growth, magic and a love of nature.',Fern:'New life and sincerity.',Cherries:'Sweetness, youth and fun.',Bee:'Hard work, community and family.',Koi:'Perseverance; a koi swimming upstream becomes a dragon.',Wave:'Strength, the power of nature and going with the flow.',Mountain:'Overcoming obstacles and steady strength.','Pine tree':'Long life and resilience.',Feather:'Freedom, lightness and a connection to loved ones.',Key:'Opportunity and unlocking something new.',Padlock:'Commitment; locked love.',Hourglass:'Time is precious.',Candle:'Hope and remembrance.',Crown:'Leadership, success and self-worth.',Bat:'Rebirth and intuition; luck in Chinese culture.',Cactus:'Endurance and thriving anywhere.',Arrow:'Moving forward; you get pulled back before launching.',Spade:'Luck, risk and taking your chances.',Dice:'Chance and living boldly.',Saturn:'Wonder, curiosity and big dreams.',Crystals:'Healing, energy and clarity.',Potion:'Magic and transformation.',Ghost:'Remembrance, or a playful love of the spooky.',Daisy:'Innocence and new beginnings.','Paw print':'Love for a pet.',Cloud:'Dreams, imagination and calm.',Horseshoe:'Good luck and protection.',Ankh:'Life and immortality (ancient Egypt).',Infinity:'Forever; eternal love or friendship.',Mandala:'Wholeness, balance and the universe.','Hand of fate':'Protection from harm (hamsa).',
 'Cherry blossom':'Beauty and how short life is; enjoy the moment.','Yin yang':'Balance of opposites.',Chrysanthemum:'Long life and joy; a symbol of the Japanese emperor.',Peony:'Wealth, honor and good fortune.','Paper lantern':'Guidance, celebration and remembering ancestors.','Folding fan':'Good fortune that opens wider over time.','Torii gate':'Passing from the everyday into the sacred.',Pagoda:'Spiritual growth and enlightenment.',Katana:'Honor, discipline and strength.','Hannya mask':'Jealousy and heartbreak; also protection against evil.','Dragon head':'Wisdom, power and good fortune.','Lucky cat':'Good luck and welcoming success.',Daruma:'Perseverance: fall down seven times, get up eight.',Bonsai:'Patience, harmony and care.','Mount Fuji':'Strength, beauty and endurance.','Origami crane':'Hope, healing and long life.',Bamboo:'Flexibility and resilience; bends but doesn\'t break.','Kumo cloud':'Good fortune and the heavens.','Lucky coin':'Wealth and prosperity.',Shuriken:'Precision, focus and stealth.',
 'Kitsune mask':'Cleverness, magic and protection; the fox spirit.','Chibi ninja':'Stealth, loyalty and a love of anime.','Anime eyes':'A love of anime and expressive emotion.','Cat-ear chibi':'Playfulness and a love of anime.',
-'Peace sign':'Peace and nonviolence.',Dove:'Peace, hope and the spirit.','Tree of life':'Family, growth and connection between all life.',Semicolon:'Mental health awareness: your story isn\'t over.',Unalome:'The winding path to enlightenment.',Triquetra:'Eternity, unity and threes like mind, body and spirit.','Infinity heart':'Endless love.','Linked hearts':'Two people joined; love or friendship.','Sun and moon':'Balance, partnership and opposites that complete each other.','Music notes':'A love of music.',
+'Bat-winged heart':'Love with a dark side; devotion that lives in the night.',Coffin:'Mortality, endings and what comes after.',Raven:'Mystery, prophecy and messages from beyond.','Gothic cross':'Faith, protection and gothic style.',Candelabra:'Light in the darkness; ritual and remembrance.',Moth:'Drawn to the light; transformation and the soul.','Corner web':'Patience, fate and the threads that connect things.','Cathedral window':'Beauty, reverence and gothic architecture.',Tombstone:'Memento mori: remember that life is short.','Triple moon':'The maiden, mother and crone; cycles of life.',Pentacle:'Protection and the five elements (Wicca).','Sacred heart':'Devotion, love and suffering.','Skeleton hand':'Mortality, and holding on to what matters.','Poison bottle':'Danger, toxic love or a dark sense of humor.','Black cat':'Mystery and magic; good luck in some cultures.','Vampire lips':'Seduction, the night and eternal youth.','Blood drop':'Life, sacrifice and bonds of blood.',Scythe:'The reaper; the end that comes for all.','Winged hourglass':'Time flies, so make it count.',Planchette:'Spirits, curiosity and the unknown.','Crystal ball':'Fortune, intuition and seeing the future.','Dead tree':'Loss, endurance and the beauty of decay.','Jack-o\'-lantern':'Halloween; warding off wandering spirits.','Witch hat':'Magic, power and independence.','Chained heart':'A love that is locked away, or held tight.','Peace sign':'Peace and nonviolence.',Dove:'Peace, hope and the spirit.','Tree of life':'Family, growth and connection between all life.',Semicolon:'Mental health awareness: your story isn\'t over.',Unalome:'The winding path to enlightenment.',Triquetra:'Eternity, unity and threes like mind, body and spirit.','Infinity heart':'Endless love.','Linked hearts':'Two people joined; love or friendship.','Sun and moon':'Balance, partnership and opposites that complete each other.','Music notes':'A love of music.',
 'Ai 愛 (love, Japanese)':'Means "love" in Japanese.','Heiwa 平和 (peace, Japanese)':'Means "peace" in Japanese.','Kibō 希望 (hope, Japanese)':'Means "hope" in Japanese.','Kazoku 家族 (family, Japanese)':'Means "family" in Japanese.','Shiawase 幸せ (happiness, Japanese)':'Means "happiness" in Japanese.','Ài 爱 (love, Chinese)':'Means "love" in Chinese (simplified characters).','Hépíng 和平 (peace, Chinese)':'Means "peace" in Chinese.','Xīwàng 希望 (hope, Chinese)':'Means "hope" in Chinese.','Jiātíng 家庭 (family, Chinese)':'Means "family" in Chinese.','Xìngfú 幸福 (happiness, Chinese)':'Means "happiness" in Chinese.',Taegeuk:'Harmony of opposite forces, from the Korean flag.',Mugunghwa:'Korea\'s national flower; endurance and eternity.','Sarang 사랑 (love)':'Means "love" in Korean.','Pyeonghwa 평화 (peace)':'Means "peace" in Korean.','Huimang 희망 (hope)':'Means "hope" in Korean.','Gajok 가족 (family)':'Means "family" in Korean.','Haengbok 행복 (happiness)':'Means "happiness" in Korean.','Hahoe mask':'Joy and laughter, from Korean mask dance.','Lucky pouch':'Good fortune (bokjumeoni), given at the new year.',Magpie:'Good news is coming; a lucky bird in Korea.','Moon jar':'Simple beauty, humility and fullness, like the full moon.','Maedeup knot':'Good wishes and lasting bonds.'};
 MOT.forEach(m=>m.mean=MEAN[m.name]||'');
 
@@ -740,7 +803,7 @@ const bf=colored?pal.w:'none';frf=`<path d="${main}" fill="${bf}"/><path d="${tl
 fr=`<path d="${tl}"/><path d="${tr}"/><path d="${main}"/>`;
 frf+=`<text x="100" y="172" text-anchor="middle" font-family="Alfa Slab One,Georgia,serif" font-size="19" letter-spacing="1.5" fill="${c}">${D.w}</text>`}
 fr=`<g fill="none" stroke="${c}" stroke-width="${w}">${fr}</g>`}
-return `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"${opt.size?` width="${opt.size}" height="${opt.size}"`:''} role="img" aria-label="${D.name}">${opt.defs?DEFS:''}${opt.bg?'<rect width="200" height="200" fill="#fff"/>':''}<g stroke-linecap="round" stroke-linejoin="round">${frf}<g transform="translate(100,${ty}) scale(${sc}) translate(-100,-100)">${clip}${g}${tx}${fills}${sh}<g fill="none">${ln}</g></g>${fr}</g></svg>`}
+return `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"${opt.size?` width="${opt.size}" height="${opt.size}"`:''} role="img" aria-label="${D.name}">${opt.defs?DEFS:''}${opt.bg?'<rect width="200" height="200" fill="#fff"/>':''}<g stroke-linecap="round" stroke-linejoin="round">${frf}<g transform="translate(100,${ty}) scale(${sc}) translate(-100,-100)">${clip}${g}${Mo.f.length?'':tx}${fills}${sh}${Mo.f.length?tx:''}<g fill="none">${ln}</g></g>${fr}</g></svg>`}
 
 /* ---------- storage ---------- */
 const ld=(k,d)=>{try{const v=localStorage.getItem('inkp.'+k);return v?JSON.parse(v):d}catch(e){return d}};
@@ -755,7 +818,7 @@ const VIEWS=['library','practice','drills','work','place','stencil','log','basic
 function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'library';
 VIEWS.forEach(x=>$('v-'+x).classList.toggle('on',x===v));
 document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+v));
-if(v==='log')renderLog();if(v==='practice')loadPractice();if(v==='work')renderWork();if(v==='place')renderPlace();window.scrollTo(0,0)}
+if(v==='log')renderLog();if(v==='practice'){loadPractice();setTimeout(brushLabel,0)}if(v==='work')renderWork();if(v==='place')renderPlace();window.scrollTo(0,0)}
 addEventListener('hashchange',route);
 
 /* ---------- library ---------- */
@@ -802,6 +865,21 @@ $('mprac').addEventListener('click',()=>{pState.id=cd.id;pState.img=null;pState.
 addEventListener('keydown',e=>{if(!$('ov').classList.contains('on'))return;if(e.key==='Escape')closeD();if(e.key==='ArrowRight')$('mnext').click();if(e.key==='ArrowLeft'&&cs>0)$('mprev').click()});
 
 try{renderGrid();if(!VIEWS.slice(1).includes(location.hash.slice(1)))route()}catch(err){window.__inkErr('Library: '+err.message+(err.stack?'\n'+String(err.stack).split('\n').slice(0,4).join('\n'):''))}
+/* ---------- aftermarket styluses: pressure detection + palm rest ---------- */
+let usePress=ld('press',true),pressSeen=ld('pressSeen',false),flatCount=0;$('ppress').checked=usePress;
+$('ppress').addEventListener('change',e=>{usePress=e.target.checked;sv('press',usePress)});
+function notePressure(evs){if(pressSeen)return;const ps=evs.map(e=>e.pressure).filter(p=>p>0);if(ps.length<6)return;
+const mn=Math.min(...ps),mx=Math.max(...ps);if(mx-mn>.04){pressSeen=true;sv('pressSeen',true);$('ppressmsg').textContent='Pressure detected on your stylus.'}
+else if(++flatCount>=3&&usePress){usePress=false;sv('press',false);$('ppress').checked=false;$('ppressmsg').textContent='Your stylus doesn\'t report pressure, so lines stay an even width. Tick to try again.'}}
+const GRD={p:{el:$('pg'),box:$('pguard'),k:'guardP'},d:{el:$('dg'),box:$('dguard'),k:'guardD'}};
+for(const g of Object.values(GRD)){const st=ld(g.k,{on:false,h:30});g.on=st.on;g.h=st.h;g.el.style.height=g.h+'%';g.el.classList.toggle('on',g.on);g.box.checked=g.on;
+g.box.addEventListener('change',e=>{g.on=e.target.checked;g.el.classList.toggle('on',g.on);sv(g.k,{on:g.on,h:g.h})});
+const handle=g.el.querySelector('i');let rs=null;
+handle.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();rs={id:e.pointerId};try{handle.setPointerCapture(e.pointerId)}catch(_){}});
+handle.addEventListener('pointermove',e=>{if(!rs||rs.id!==e.pointerId)return;const R=g.el.parentElement.getBoundingClientRect();g.h=Math.max(12,Math.min(60,(R.bottom-e.clientY)/R.height*100));g.el.style.height=g.h+'%'});
+const end=e=>{if(rs&&rs.id===e.pointerId){rs=null;sv(g.k,{on:g.on,h:g.h})}};handle.addEventListener('pointerup',end);handle.addEventListener('pointercancel',end);}
+const inGuard=(g,e)=>{if(!g.on)return false;const r=g.el.getBoundingClientRect();return e.clientY>=r.top&&e.clientX>=r.left&&e.clientX<=r.right};
+
 /* ---------- practice ---------- */
 const pState={id:ld('cur','d000'),img:null,imgSteps:null,step:null,strokes:[],col:'#141414',brush:'liner',start:null,hidden:false};
 const cv=$('cv'),cx=cv.getContext('2d'),pad=$('pad'),stage=$('stage');
@@ -819,7 +897,7 @@ $('pop').addEventListener('input',e=>{$('tpl').style.opacity=e.target.value/100}
 $('pcol').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pState.col=b.dataset.c;[...$('pcol').children].forEach(x=>x.classList.toggle('on',x===b))});
 $('pbr').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pState.brush=b.dataset.b;[...$('pbr').children].forEach(x=>x.classList.toggle('on',x===b))});
 const rng=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
-function seg(s,i,ctx=cx){const a=s.pts[i-1],b=s.pts[i],er=s.c==='erase',pr=s.pen?(.35+b[2]):1,w=s.w*pr;
+function seg(s,i,ctx=cx){const a=s.pts[i-1],b=s.pts[i],er=s.c==='erase',pr=(s.pen&&s.pp)?(.35+b[2]):1,w=s.w*pr;
 ctx.globalCompositeOperation=er?'destination-out':'source-over';
 if(s.b==='stipple'&&!er){ctx.globalAlpha=1;ctx.fillStyle=s.c;const r=rng(s.seed+i*7919),n=Math.max(1,Math.round(Math.hypot(b[0]-a[0],b[1]-a[1])/5*(.4+pr)));
 for(let k=0;k<n;k++){const t=r(),an=r()*6.283,rd=Math.sqrt(r())*w*1.8;ctx.beginPath();ctx.arc(a[0]+(b[0]-a[0])*t+Math.cos(an)*rd,a[1]+(b[1]-a[1])*t+Math.sin(an)*rd,1.3+r()*1.5,0,6.283);ctx.fill()}return}
@@ -828,7 +906,7 @@ ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();ctx.glo
 function redraw(){cx.clearRect(0,0,1000,1000);for(const s of pState.strokes){if(s.pts.length===1)s.pts.push([s.pts[0][0]+.1,s.pts[0][1],s.pts[0][2]]);for(let i=1;i<s.pts.length;i++)seg(s,i)}}
 /* view: translate, rotate, zoom */
 const view={x:0,y:0,s:1,r:0};
-function applyView(){stage.style.transform=`translate(${view.x}px,${view.y}px) rotate(${view.r}rad) scale(${view.s})`;$('pzoom').textContent=Math.round(view.s*100)+'%'}
+function applyView(){if(typeof brushLabel==='function')try{brushLabel()}catch(_){}stage.style.transform=`translate(${view.x}px,${view.y}px) rotate(${view.r}rad) scale(${view.s})`;$('pzoom').textContent=Math.round(view.s*100)+'%'}
 const padC=()=>{const R=pad.getBoundingClientRect();return{cx:R.left+R.width/2,cy:R.top+R.height/2,w:R.width}};
 const toLocal=(X,Y,v=view)=>{const P=padC(),dx=X-P.cx-v.x,dy=Y-P.cy-v.y,c=Math.cos(v.r),s=Math.sin(v.r);return[(dx*c+dy*s)/v.s,(-dx*s+dy*c)/v.s,P]};
 const pos=e=>{const[ux,uy,P]=toLocal(e.clientX,e.clientY);return[(ux/P.w+.5)*1000,(uy/P.w+.5)*1000,e.pressure||.5]};
@@ -837,6 +915,20 @@ $('pvreset').addEventListener('click',()=>{Object.assign(view,{x:0,y:0,s:1,r:0})
 const rot=d=>{const P=padC(),l=toLocal(P.cx,P.cy);anchor(P.cx,P.cy,l,view.s,view.r+d)};
 $('prl').addEventListener('click',()=>rot(-PI/12));$('prr').addEventListener('click',()=>rot(PI/12));
 pad.addEventListener('wheel',e=>{e.preventDefault();const l=toLocal(e.clientX,e.clientY);anchor(e.clientX,e.clientY,l,Math.min(6,Math.max(.5,view.s*Math.exp(-e.deltaY*.0015))),view.r)},{passive:false});
+/* ---------- slider labels ---------- */
+const MM=[0.1,0.2,0.3,0.5,0.75,1,1.5,2,3,5],UPM=1000/150; /* canvas = a 6 in (150 mm) wide design */
+function ticks(input,vals,fmt){const mn=+input.min,mx=+input.max,d=document.createElement('div');d.className='ticks';
+d.innerHTML=vals.map(v=>{const p=(v-mn)/(mx-mn);return`<span style="left:calc(${p*100}% + ${(0.5-p)*22}px)">${fmt(v)}</span>`}).join('');input.insertAdjacentElement('afterend',d)}
+ticks($('pw'),[0,1,2,3,4,5,6,7,8,9],i=>MM[i]);
+ticks($('pop'),[0,25,50,75,100],v=>v+'%');
+ticks($('plsize'),[.5,2,4,6,8,10,12,14],v=>v+'″');
+ticks($('plrot'),[-180,-90,0,90,180],v=>v+'°');
+const penW=()=>MM[+$('pw').value]*UPM;
+function brushLabel(){const mm=MM[+$('pw').value];$('pwv').textContent=mm+' mm';const px=penW()*(pad.getBoundingClientRect().width/1000)*view.s;$('pwline').style.height=Math.max(1,px)+'px'}
+$('pw').addEventListener('input',brushLabel);
+$('pop').addEventListener('input',e=>{$('popv').textContent=e.target.value+'%'});
+function toast(id,msg){const t=$(id);t.textContent=msg;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),700)}
+
 /* drawing + gestures */
 let drawing=null,gest=null;const touches=new Map();
 let penOnly=ld('pen',false);$('ppen').checked=penOnly;
@@ -845,22 +937,31 @@ $('ppen').addEventListener('change',e=>setPen(e.target.checked,e.target.checked?
 const gInfo=()=>{const[a,b]=[...touches.values()];return{mx:(a.x+b.x)/2,my:(a.y+b.y)/2,d:Math.hypot(b.x-a.x,b.y-a.y)||1,an:Math.atan2(b.y-a.y,b.x-a.x)}};
 cv.addEventListener('pointerdown',e=>{
 if(e.pointerType==='pen'&&!penOnly)setPen(true,'Apple Pencil detected. Your palm and fingers are now ignored.');
+if(e.pointerType==='touch'&&inGuard(GRD.p,e))return;
 if(e.pointerType==='touch'){touches.set(e.pointerId,{x:e.clientX,y:e.clientY});
-if(touches.size>=2){if(drawing&&drawing.touch){pState.strokes.pop();redraw();drawing=null}const g=gInfo();gest={...g,s:view.s,r:view.r,l:toLocal(g.mx,g.my)};return}
+if(touches.size>=2){if(drawing&&drawing.touch){pState.strokes.pop();redraw();drawing=null}const g=gInfo();const tp=gest&&gest.tap?gest.tap:{t:Date.now(),n:0,move:0,s0:view.s};tp.n=Math.max(tp.n,touches.size);gest={...g,s:view.s,r:view.r,l:toLocal(g.mx,g.my),tap:tp,start:new Map([...touches].map(([k,v])=>[k,{...v}]))};return}
+if(!gest)tapStart={t:Date.now(),id:e.pointerId,x:e.clientX,y:e.clientY};
 if(penOnly)return}
 if(drawing)return;
 e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(_){}
-drawing={pid:e.pointerId,touch:e.pointerType==='touch',c:pState.col,b:pState.brush,seed:Math.floor(Math.random()*1e9),w:+$('pw').value*2,pen:e.pointerType==='pen',pts:[pos(e)]};pState.strokes.push(drawing);if(!pState.start)pState.start=Date.now()});
+drawing={pp:usePress,raw:[e],pid:e.pointerId,touch:e.pointerType==='touch',c:pState.col,b:pState.brush,seed:Math.floor(Math.random()*1e9),w:penW(),pen:e.pointerType==='pen',pts:[pos(e)]};pState.strokes.push(drawing);redoStack.length=0;if(!pState.start)pState.start=Date.now()});
 cv.addEventListener('pointermove',e=>{
 if(e.pointerType==='touch'&&touches.has(e.pointerId)){touches.set(e.pointerId,{x:e.clientX,y:e.clientY});
+if(gest&&gest.start&&gest.start.has(e.pointerId)){const s0=gest.start.get(e.pointerId);gest.tap.move=Math.max(gest.tap.move,Math.hypot(e.clientX-s0.x,e.clientY-s0.y))}
 if(gest&&touches.size>=2){const g=gInfo();anchor(g.mx,g.my,gest.l,Math.min(6,Math.max(.5,gest.s*g.d/gest.d)),gest.r+(g.an-gest.an));return}}
 if(!drawing||e.pointerId!==drawing.pid)return;
-const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];for(const ev of (evs.length?evs:[e])){drawing.pts.push(pos(ev));seg(drawing,drawing.pts.length-1)}});
-const endS=e=>{if(e.pointerType==='touch'){touches.delete(e.pointerId);if(touches.size<2)gest=null}
-if(!drawing||e.pointerId!==drawing.pid)return;if(drawing.pts.length===1)redraw();drawing=null};
+const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];for(const ev of (evs.length?evs:[e])){drawing.pts.push(pos(ev));seg(drawing,drawing.pts.length-1)}if(drawing.pen&&drawing.raw.length<40)drawing.raw.push(e)});
+let tapStart=null;
+const endS=e=>{if(e.pointerType==='touch'){touches.delete(e.pointerId);
+if(gest&&gest.tap&&touches.size===0){const tp=gest.tap;if(Date.now()-tp.t<400&&tp.move<18){Object.assign(view,{s:tp.s0});applyView();if(tp.n>=3){toast('ptoast',redo()?'Redo':'Nothing to redo')}else{toast('ptoast',undo()?'Undo':'Nothing to undo')}}gest=null}
+else if(touches.size<2&&gest&&!gest.tap)gest=null;else if(touches.size===0)gest=null}
+if(!drawing||e.pointerId!==drawing.pid)return;if(drawing.pen)notePressure(drawing.raw);if(drawing.pts.length===1)redraw();drawing=null};
 cv.addEventListener('pointerup',endS);cv.addEventListener('pointercancel',endS);
 cv.addEventListener('touchstart',e=>{if(penOnly||e.touches.length>1)e.preventDefault()},{passive:false});
-$('pundo').addEventListener('click',()=>{pState.strokes.pop();redraw()});
+const redoStack=[];
+const undo=()=>{const s=pState.strokes.pop();if(s){redoStack.push(s);redraw();return true}return false};
+const redo=()=>{const s=redoStack.pop();if(s){pState.strokes.push(s);redraw();return true}return false};
+$('pundo').addEventListener('click',undo);$('predo').addEventListener('click',redo);
 $('pclr').addEventListener('click',()=>{pState.strokes=[];redraw()});
 $('phide').addEventListener('click',e=>{pState.hidden=!pState.hidden;$('tpl').style.visibility=pState.hidden?'hidden':'';e.target.textContent=pState.hidden?'Show template':'Hide template'});
 $('ppick').addEventListener('click',()=>{location.hash='library'});
@@ -1007,13 +1108,19 @@ $('dbest').innerHTML=DGROUPS.map(([g,o])=>`<li style="grid-column:1/-1;color:var
 $('dcount').textContent=`${dCount} drill${dCount===1?'':'s'} this session`}
 const pickRandom=()=>{const ks=Object.keys(DN).filter(k=>k!==dType);return ks[Math.floor(Math.random()*ks.length)]};
 const dpos=e=>{const r=dc.getBoundingClientRect();return[(e.clientX-r.left)/r.width*1000,(e.clientY-r.top)/r.height*1000]};
-dc.addEventListener('pointerdown',e=>{if(e.pointerType==='pen'&&!penOnly)setPen(true,'Apple Pencil detected. Your palm and fingers are now ignored.');if(penOnly&&e.pointerType==='touch')return;if(dDraw)return;
-e.preventDefault();try{dc.setPointerCapture(e.pointerId)}catch(_){}const p=dpos(e);dDraw={pid:e.pointerId,pts:[p]};dStrokes.push(dDraw.pts);if(!dStart)dStart=Date.now();
+const dT=new Map();let dTap=null,dRedo=[];
+function dRedraw(){dcx.clearRect(0,0,1000,1000);dcx.strokeStyle=dcx.fillStyle='#141414';dcx.lineWidth=7;dcx.lineCap='round';for(const s of dStrokes){if(s.length===1){dcx.beginPath();dcx.arc(s[0][0],s[0][1],DOTS.includes(dType)?6:3.5,0,T2);dcx.fill();continue}dcx.beginPath();s.forEach((q,i)=>i?dcx.lineTo(q[0],q[1]):dcx.moveTo(q[0],q[1]));dcx.stroke()}}
+dc.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'){dT.set(e.pointerId,{x:e.clientX,y:e.clientY});if(dT.size>=2){if(dDraw&&dDraw.touch){dStrokes.pop();dRedraw();dDraw=null}dTap=dTap||{t:Date.now(),n:0,move:0,start:new Map()};dTap.n=Math.max(dTap.n,dT.size);dT.forEach((v,k)=>{if(!dTap.start.has(k))dTap.start.set(k,{...v})});return}}
+if(e.pointerType==='pen'&&!penOnly)setPen(true,'Apple Pencil detected. Your palm and fingers are now ignored.');if(penOnly&&e.pointerType==='touch')return;if(e.pointerType==='touch'&&inGuard(GRD.d,e))return;if(dDraw)return;
+e.preventDefault();try{dc.setPointerCapture(e.pointerId)}catch(_){}const p=dpos(e);dDraw={pid:e.pointerId,touch:e.pointerType==='touch',pts:[p]};dRedo=[];dStrokes.push(dDraw.pts);if(!dStart)dStart=Date.now();
 dcx.fillStyle='#141414';dcx.beginPath();dcx.arc(p[0],p[1],DOTS.includes(dType)?6:3.5,0,T2);dcx.fill()});
-dc.addEventListener('pointermove',e=>{if(!dDraw||e.pointerId!==dDraw.pid)return;const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];
+dc.addEventListener('pointermove',e=>{if(dTap&&dTap.start.has(e.pointerId)){const s=dTap.start.get(e.pointerId);dTap.move=Math.max(dTap.move,Math.hypot(e.clientX-s.x,e.clientY-s.y))}if(!dDraw||e.pointerId!==dDraw.pid)return;const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];
 for(const ev of (evs.length?evs:[e])){const p=dpos(ev),a=dDraw.pts[dDraw.pts.length-1];dDraw.pts.push(p);dcx.strokeStyle='#141414';dcx.lineWidth=7;dcx.lineCap='round';dcx.beginPath();dcx.moveTo(a[0],a[1]);dcx.lineTo(p[0],p[1]);dcx.stroke()}});
 let dTimer=null;
-const dEnd=e=>{if(!dDraw||e.pointerId!==dDraw.pid)return;dDraw=null;clearTimeout(dTimer);
+const dEnd=e=>{if(e.pointerType==='touch'){dT.delete(e.pointerId);if(dTap&&dT.size===0){const tp=dTap;dTap=null;if(Date.now()-tp.t<400&&tp.move<18){clearTimeout(dTimer);
+if(tp.n>=3){const s=dRedo.pop();if(s){dStrokes.push(s);dRedraw();toast('dtoast','Redo')}else toast('dtoast','Nothing to redo')}
+else{const s=dStrokes.pop();if(s){dRedo.push(s);dRedraw();toast('dtoast','Undo');setScore(score()&&dStrokes.length?score():null)}else toast('dtoast','Nothing to undo')}}return}}
+if(!dDraw||e.pointerId!==dDraw.pid)return;dDraw=null;clearTimeout(dTimer);
 /* score once she pauses, so multi-line drills can take several strokes */
 const wait=(paths.length>1||DOTS.includes(dType))?900:250;
 dTimer=setTimeout(()=>{const s=score();if(!s)return;const need=DOTS.includes(dType)?paths.length:paths.length;if(paths.length>1&&dStrokes.length<Math.min(need,paths.length)&&s.cov<.85)return;dCount++;setScore(s)},wait)};
