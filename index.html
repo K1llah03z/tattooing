@@ -178,7 +178,7 @@ nav a.on{background:var(--paper);color:#141414}
 <style>
 .dr{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;padding:24px 0 48px}
 .dpad{position:relative;background:var(--paper);border-radius:14px;aspect-ratio:1;overflow:hidden;width:min(100%,calc(100vh - 120px));margin:0 auto;align-self:start}
-#dtype button{flex:1 1 30%}
+.dbadge{position:absolute;top:12px;left:12px;background:var(--red);color:#fff;font-weight:700;font-size:14px;padding:4px 12px;border-radius:999px}
 .dpad canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
 .score{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;align-items:center}
 .score .big{grid-column:1/-1;font:52px/1 "Alfa Slab One",serif;color:var(--yel)}
@@ -189,15 +189,18 @@ nav a.on{background:var(--paper);color:#141414}
 @media(max-width:860px){.dr{grid-template-columns:1fr}}
 </style>
 <section class="view" id="v-drills"><div class="wrap dr">
-<div class="dpad" id="dpad"><canvas id="dt" width="1000" height="1000" aria-hidden="true"></canvas><canvas id="dc" width="1000" height="1000" aria-label="Drill canvas"></canvas></div>
+<div class="dpad" id="dpad"><canvas id="dt" width="1000" height="1000" aria-hidden="true"></canvas><canvas id="dc" width="1000" height="1000" aria-label="Drill canvas"></canvas><div class="dbadge" id="dbadge" hidden></div></div>
 <div class="panel">
-<div><h2>Line drills</h2><p class="note" style="margin:4px 0 0">Trace the gray guide in one smooth stroke, starting at the green dot. Clean lines beat fast ones.</p></div>
-<div class="seg" id="dtype"><button data-t="line" class="on">Line</button><button data-t="circle">Circle</button><button data-t="ellipse">Oval</button><button data-t="scurve">S-curve</button><button data-t="wave">Wave</button><button data-t="spiral">Spiral</button></div>
+<div><h2>Line drills</h2><p class="note" style="margin:4px 0 0" id="dhow">Trace the gray guide in smooth strokes, starting at the green dot. Clean lines beat fast ones.</p></div>
+<label>Drill<select class="field" id="dtype"></select></label>
+<div class="seg" id="dlvl"><button data-l="easy">Easy</button><button data-l="normal" class="on">Normal</button><button data-l="hard">Hard</button></div>
 <div class="seg"><button id="dnew">New target</button><button id="dclr">Try again</button></div>
+<div class="seg"><button id="drnd">Random drill</button><button id="dwu">Warm-up (5)</button></div>
 <label class="palm"><input type="checkbox" id="dpen"><span>Pencil only (palm rejection)</span></label>
-<div class="score" id="dscore"><div class="big">–</div><span>Accuracy</span><div class="meter"><i id="dm1" style="width:0"></i></div><span>Coverage</span><div class="meter"><i id="dm2" style="width:0"></i></div><span>Smoothness</span><div class="meter"><i id="dm3" style="width:0"></i></div></div>
-<p class="note" id="dtip" style="margin:0"></p>
-<div><div style="color:var(--mute);font-size:14px;font-weight:600;margin-bottom:6px">Best scores</div><ul class="best" id="dbest"></ul></div>
+<div class="score" id="dscore"><div class="big">–</div><span>Accuracy</span><div class="meter"><i id="dm1" style="width:0"></i></div><span>Coverage</span><div class="meter"><i id="dm2" style="width:0"></i></div><span id="dm3l">Smoothness</span><div class="meter"><i id="dm3" style="width:0"></i></div></div>
+<p class="note" id="dtip" style="margin:0" aria-live="polite"></p>
+<div class="note" id="dcur"></div>
+<details><summary style="cursor:pointer;font-weight:600;min-height:32px">All best scores</summary><ul class="best" id="dbest" style="margin-top:8px"></ul></details>
 <div class="note" id="dcount">0 drills this session</div>
 <button class="btn pri" id="dlog">Log drill session</button>
 </div></div></section>
@@ -892,47 +895,108 @@ $('lent').innerHTML=LOG.length?[...LOG].sort((a,b)=>b.date.localeCompare(a.date)
 
 /* ---------- drills ---------- */
 const dt=$('dt'),dc=$('dc'),dtx=dt.getContext('2d'),dcx=dc.getContext('2d');
-const DN={line:'Line',circle:'Circle',ellipse:'Oval',scurve:'S-curve',wave:'Wave',spiral:'Spiral'};
-let dType='line',target=[],dStrokes=[],dDraw=null,dCount=0,dStart=null,dBest=ld('drillbest',{});
-const R=(a,b)=>a+Math.random()*(b-a);
-function makeTarget(){const p=[],N=400;
-if(dType==='line'){const a=R(0,PI),L=R(500,700),cxp=R(420,580),cyp=R(420,580);for(let i=0;i<=N;i++){const t=i/N-.5;p.push([cxp+Math.cos(a)*L*t,cyp+Math.sin(a)*L*t])}}
-if(dType==='circle'){const r=R(200,320),o=R(0,6.28);for(let i=0;i<=N;i++){const a=o+i/N*2*PI;p.push([500+Math.cos(a)*r,500+Math.sin(a)*r])}}
-if(dType==='ellipse'){const rx=R(280,360),ry=R(120,200),rt=R(0,PI);for(let i=0;i<=N;i++){const a=i/N*2*PI,x=Math.cos(a)*rx,y=Math.sin(a)*ry;p.push([500+x*Math.cos(rt)-y*Math.sin(rt),500+x*Math.sin(rt)+y*Math.cos(rt)])}}
-if(dType==='scurve'){const fl=Math.random()<.5;const P0=[180,fl?800:200],P1=[R(700,900),fl?R(700,900):R(100,300)],P2=[R(100,300),fl?R(100,300):R(700,900)],P3=[820,fl?200:800];for(let i=0;i<=N;i++){const t=i/N,u=1-t;p.push([u*u*u*P0[0]+3*u*u*t*P1[0]+3*u*t*t*P2[0]+t*t*t*P3[0],u*u*u*P0[1]+3*u*u*t*P1[1]+3*u*t*t*P2[1]+t*t*t*P3[1]])}}
-if(dType==='wave'){const A=R(60,120),f=R(1.5,3),y0=R(400,600);for(let i=0;i<=N;i++){const x=150+700*i/N;p.push([x,y0+A*Math.sin((i/N)*f*2*PI)])}}
-if(dType==='spiral'){const turns=R(2.5,3.5),o=R(0,6.28);for(let i=0;i<=N;i++){const t=i/N,a=o+t*turns*2*PI,r=20+t*300;p.push([500+Math.cos(a)*r,500+Math.sin(a)*r])}}
-target=p;dStrokes=[];dcx.clearRect(0,0,1000,1000);drawTarget();setScore(null)}
-function drawTarget(){dtx.clearRect(0,0,1000,1000);dtx.lineCap=dtx.lineJoin='round';dtx.beginPath();target.forEach((q,i)=>i?dtx.lineTo(q[0],q[1]):dtx.moveTo(q[0],q[1]));
-dtx.strokeStyle='rgba(20,20,20,.12)';dtx.lineWidth=46;dtx.stroke();dtx.setLineDash([10,12]);dtx.strokeStyle='rgba(20,20,20,.4)';dtx.lineWidth=2;dtx.stroke();dtx.setLineDash([]);
-dtx.fillStyle='#2a9d8f';dtx.beginPath();dtx.arc(target[0][0],target[0][1],12,0,6.283);dtx.fill()}
-function resample(pts,step){const o=[];if(!pts.length)return o;o.push(pts[0]);let acc=0;for(let i=1;i<pts.length;i++){const a=o[o.length-1],b=pts[i],d=Math.hypot(b[0]-a[0],b[1]-a[1]);if(d>=step){o.push(b)}}return o}
-function score(){const U=dStrokes.flatMap(s=>resample(s,6));if(U.length<4)return null;const tol=30;
+const DGROUPS=[['Lines',{line:'Straight line',longline:'Long line',zigzag:'Zigzag',hatch:'Hatching',crosshatch:'Cross-hatching',arcs:'Parallel curves'}],
+['Curves',{circle:'Circle',ellipse:'Oval',scurve:'S-curve',wave:'Wave',spiral:'Spiral',loops:'Loops',figure8:'Figure 8',rings:'Rings'}],
+['Shapes',{square:'Square',triangle:'Triangle',diamond:'Diamond',star:'Star',heart:'Heart',teardrop:'Teardrop',crescent:'Crescent',flower:'Flower',banner:'Banner'}],
+['Dotwork',{dotgrid:'Dot grid',dotring:'Dot circle',dotfade:'Dot fade'}]];
+const DN=Object.assign({},...DGROUPS.map(g=>g[1]));
+const DOTS=['dotgrid','dotring','dotfade'];
+const LV={easy:{tol:42,band:64},normal:{tol:30,band:46},hard:{tol:18,band:28}};
+$('dtype').innerHTML=DGROUPS.map(([g,o])=>`<optgroup label="${g}">${Object.entries(o).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</optgroup>`).join('');
+let dType='line',dLvl='normal',paths=[],dStrokes=[],dDraw=null,dCount=0,dStart=null,dBest=ld('drillbest',{}),wu=null;
+const Rn=(a,b)=>a+Math.random()*(b-a),T2=2*PI;
+const curve=(N,f)=>{const p=[];for(let i=0;i<=N;i++)p.push(f(i/N));return p};
+const polyl=(pts,closed)=>{const P=closed?[...pts,pts[0]]:pts,o=[];for(let i=1;i<P.length;i++){const a=P[i-1],b=P[i],n=Math.max(2,Math.round(Math.hypot(b[0]-a[0],b[1]-a[1])/4));for(let k=0;k<n;k++)o.push([a[0]+(b[0]-a[0])*k/n,a[1]+(b[1]-a[1])*k/n])}o.push(P[P.length-1]);return o};
+const rotP=(p,a,c=[500,500])=>p.map(([x,y])=>[c[0]+(x-c[0])*Math.cos(a)-(y-c[1])*Math.sin(a),c[1]+(x-c[0])*Math.sin(a)+(y-c[1])*Math.cos(a)]);
+const lineAt=(cx,cy,a,L)=>curve(150,t=>[cx+Math.cos(a)*L*(t-.5),cy+Math.sin(a)*L*(t-.5)]);
+const GEN={
+line:()=>[lineAt(Rn(420,580),Rn(420,580),Rn(0,PI),Rn(500,700))],
+longline:()=>[lineAt(500,500,(Math.random()<.5?0:PI/2)+Rn(-.25,.25),860)],
+zigzag:()=>{const n=Math.round(Rn(5,8)),A=Rn(80,140),pts=[];for(let i=0;i<=n;i++)pts.push([150+700*i/n,500+(i%2?-A:A)]);return[rotP(polyl(pts),Rn(-.3,.3))]},
+hatch:()=>{const a=Rn(0,PI),n=6,s=64,o=[];for(let i=0;i<n;i++){const d=(i-(n-1)/2)*s;o.push(lineAt(500-Math.sin(a)*d,500+Math.cos(a)*d,a,460))}return o},
+crosshatch:()=>{const a=Rn(0,PI/2),o=[];for(const b of[a,a+PI/2])for(let i=0;i<5;i++){const d=(i-2)*70;o.push(lineAt(500-Math.sin(b)*d,500+Math.cos(b)*d,b,400))}return o},
+arcs:()=>{const o0=Rn(0,T2),o=[];for(const r of[140,210,280,350])o.push(curve(200,t=>{const a=o0+t*2.1;return[500+Math.cos(a)*r,500+Math.sin(a)*r]}));return o},
+circle:()=>{const r=Rn(200,320),o=Rn(0,T2);return[curve(400,t=>[500+Math.cos(o+t*T2)*r,500+Math.sin(o+t*T2)*r])]},
+ellipse:()=>{const rx=Rn(280,360),ry=Rn(120,200);return[rotP(curve(400,t=>[500+Math.cos(t*T2)*rx,500+Math.sin(t*T2)*ry]),Rn(0,PI))]},
+scurve:()=>{const f=Math.random()<.5,P0=[180,f?800:200],P1=[Rn(700,900),f?Rn(700,900):Rn(100,300)],P2=[Rn(100,300),f?Rn(100,300):Rn(700,900)],P3=[820,f?200:800];return[curve(400,t=>{const u=1-t;return[u*u*u*P0[0]+3*u*u*t*P1[0]+3*u*t*t*P2[0]+t*t*t*P3[0],u*u*u*P0[1]+3*u*u*t*P1[1]+3*u*t*t*P2[1]+t*t*t*P3[1]]})]},
+wave:()=>{const A=Rn(60,120),f=Rn(1.5,3),y0=Rn(400,600);return[curve(400,t=>[150+700*t,y0+A*Math.sin(t*f*T2)])]},
+spiral:()=>{const n=Rn(2.5,3.5),o=Rn(0,T2);return[curve(500,t=>{const a=o+t*n*T2,r=20+t*300;return[500+Math.cos(a)*r,500+Math.sin(a)*r]})]},
+loops:()=>{const n=5,r=Rn(55,75);return[curve(600,t=>{const a=t*n*T2-PI/2;return[170+660*t+r*Math.cos(a),500+r*Math.sin(a)+r]})]},
+figure8:()=>{const a=380;return[rotP(curve(500,t=>{const th=t*T2,d=1+Math.sin(th)**2;return[500+a*Math.cos(th)/d,500+a*Math.sin(th)*Math.cos(th)/d]}),Rn(-.4,.4))]},
+rings:()=>[110,200,290].map(r=>curve(300,t=>[500+Math.cos(t*T2)*r,500+Math.sin(t*T2)*r])),
+square:()=>{const s=Rn(230,280);return[rotP(polyl([[500-s,500-s],[500+s,500-s],[500+s,500+s],[500-s,500+s]],true),Rn(0,PI/2))]},
+triangle:()=>{const r=320,o=Rn(0,T2);return[polyl([0,1,2].map(i=>[500+Math.cos(o+i*T2/3)*r,520+Math.sin(o+i*T2/3)*r]),true)]},
+diamond:()=>[rotP(polyl([[500,120],[720,500],[500,880],[280,500]],true),Rn(-.3,.3))],
+star:()=>{const o=-PI/2+Rn(-.3,.3),p=[];for(let i=0;i<10;i++){const r=i%2?135:330;p.push([500+Math.cos(o+i*PI/5)*r,520+Math.sin(o+i*PI/5)*r])}return[polyl(p,true)]},
+heart:()=>[curve(500,t=>{const a=t*T2;return[500+21*16*Math.sin(a)**3,470-21*(13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a))]})],
+teardrop:()=>[rotP(curve(400,t=>{const a=t*T2;return[500+280*Math.sin(a)*Math.sin(a/2)**1.6,520-340*Math.cos(a)]}),Rn(-.6,.6))],
+crescent:()=>{const o=curve(250,t=>{const a=-1.75+t*3.5;return[450+300*Math.cos(a),500+300*Math.sin(a)]}),e=o[o.length-1],s=o[0],cx=(e[0]+s[0])/2,ry=(e[1]-s[1])/2;
+return[rotP([...o,...curve(200,t=>{const a=PI/2-t*PI;return[cx+200*Math.cos(a),500+ry*Math.sin(a)]})],Rn(0,T2))]},
+flower:()=>{const o=Rn(0,T2);return[curve(900,t=>{const th=t*PI,r=320*Math.cos(5*th);return[500+r*Math.cos(th+o),500+r*Math.sin(th+o)]})]},
+banner:()=>[polyl([[260,420],[740,420],[740,445],[880,445],[830,512],[880,580],[740,580],[740,555],[260,555],[260,580],[120,580],[170,512],[120,445],[260,445]],true)],
+dotgrid:()=>{const o=[];for(let i=0;i<5;i++)for(let j=0;j<5;j++)o.push([[260+i*120,260+j*120]]);return o},
+dotring:()=>{const r=Rn(240,320);return Array.from({length:20},(_,i)=>[[500+Math.cos(i*T2/20)*r,500+Math.sin(i*T2/20)*r]])},
+dotfade:()=>{const o=[];for(let c=0;c<7;c++){const n=7-c;for(let k=0;k<n;k++)o.push([[200+c*100,180+(k+.5)*(640/n)]])}return o}};
+function makeTarget(){paths=GEN[dType]();dStrokes=[];dcx.clearRect(0,0,1000,1000);drawTarget();setScore(null);
+$('dtype').value=dType;$('dhow').textContent=DOTS.includes(dType)?'Tap one clean dot on each gray mark. Keep the pen straight up and down, like stippling.':paths.length>1?'Trace every gray guide. Lift between lines, but pull each one in a single stroke.':'Trace the gray guide in smooth strokes, starting at the green dot. Clean lines beat fast ones.';
+$('dm3l').textContent=DOTS.includes(dType)?'Clean hits':'Smoothness';renderBest()}
+function drawTarget(){dtx.clearRect(0,0,1000,1000);const L=LV[dLvl];dtx.lineCap=dtx.lineJoin='round';
+for(const p of paths){if(p.length===1){dtx.fillStyle='rgba(20,20,20,.14)';dtx.beginPath();dtx.arc(p[0][0],p[0][1],L.tol*.8,0,T2);dtx.fill();dtx.fillStyle='rgba(20,20,20,.5)';dtx.beginPath();dtx.arc(p[0][0],p[0][1],3,0,T2);dtx.fill();continue}
+dtx.beginPath();p.forEach((q,i)=>i?dtx.lineTo(q[0],q[1]):dtx.moveTo(q[0],q[1]));dtx.strokeStyle='rgba(20,20,20,.12)';dtx.lineWidth=L.band;dtx.stroke();
+dtx.setLineDash([10,12]);dtx.strokeStyle='rgba(20,20,20,.4)';dtx.lineWidth=2;dtx.stroke();dtx.setLineDash([])}
+const f=paths.find(p=>p.length>1);if(f){dtx.fillStyle='#2a9d8f';dtx.beginPath();dtx.arc(f[0][0],f[0][1],12,0,T2);dtx.fill()}}
+function resample(pts,step){const o=[];if(!pts.length)return o;o.push(pts[0]);for(let i=1;i<pts.length;i++){const a=o[o.length-1],b=pts[i];if(Math.hypot(b[0]-a[0],b[1]-a[1])>=step)o.push(b)}return o}
 const near=(p,L)=>{let m=1e9;for(const q of L){const d=(p[0]-q[0])**2+(p[1]-q[1])**2;if(d<m)m=d}return Math.sqrt(m)};
-const err=U.reduce((a,p)=>a+near(p,target),0)/U.length,acc=Math.max(0,1-err/tol);
-const T=target.filter((_,i)=>i%2===0),cov=T.filter(q=>near(q,U)<tol).length/T.length;
-let turns=[];for(const s of dStrokes){const r=resample(s,10);for(let i=2;i<r.length;i++){const a1=Math.atan2(r[i-1][1]-r[i-2][1],r[i-1][0]-r[i-2][0]),a2=Math.atan2(r[i][1]-r[i-1][1],r[i][0]-r[i-1][0]);let d=a2-a1;while(d>PI)d-=2*PI;while(d<-PI)d+=2*PI;turns.push(d)}}
-let jit=0;for(let i=1;i<turns.length;i++)jit+=Math.abs(turns[i]-turns[i-1]);jit=turns.length>1?jit/(turns.length-1):0;const sm=Math.max(0,1-jit/.45);
+function score(){const tol=LV[dLvl].tol;
+if(DOTS.includes(dType)){const taps=dStrokes.map(s=>s[0]),D=paths.map(p=>p[0]);if(!taps.length)return null;
+const err=taps.reduce((a,p)=>a+near(p,D),0)/taps.length,acc=Math.max(0,1-err/tol),cov=D.filter(q=>near(q,taps)<tol).length/D.length,hits=taps.filter(p=>near(p,D)<tol).length/taps.length,
+drags=dStrokes.filter(s=>{const r=resample(s,4);return r.length>3}).length/taps.length,sm=Math.max(0,hits-drags*.5);
+return{acc,cov,sm,total:Math.round(100*(.4*acc+.4*cov+.2*sm))}}
+const U=dStrokes.flatMap(s=>resample(s,6));if(U.length<4)return null;const T=paths.flatMap(p=>p.filter((_,i)=>i%2===0));
+const err=U.reduce((a,p)=>a+near(p,T),0)/U.length,acc=Math.max(0,1-err/tol),cov=T.filter(q=>near(q,U)<tol).length/T.length;
+const j=[];for(const s of dStrokes){const r=resample(s,10);let prev=null;for(let i=2;i<r.length;i++){const a1=Math.atan2(r[i-1][1]-r[i-2][1],r[i-1][0]-r[i-2][0]),a2=Math.atan2(r[i][1]-r[i-1][1],r[i][0]-r[i-1][0]);let d=a2-a1;while(d>PI)d-=T2;while(d<-PI)d+=T2;if(prev!=null)j.push(Math.abs(d-prev));prev=d}}
+j.sort((a,b)=>a-b);const k=j.slice(0,Math.max(1,Math.floor(j.length*.9))),jit=k.length?k.reduce((a,b)=>a+b,0)/k.length:0,sm=Math.max(0,1-jit/(dLvl==='hard'?.3:.42));
 return{acc,cov,sm,total:Math.round(100*(.45*acc+.35*cov+.2*sm))}}
-function setScore(s){const b=$('dscore').querySelector('.big');if(!s){b.textContent='–';['dm1','dm2','dm3'].forEach(i=>$(i).style.width='0');$('dtip').textContent='';return}
+const bKey=()=>dType+(dLvl==='normal'?'':'|'+dLvl);
+function setScore(s){const b=$('dscore').querySelector('.big');if(!s){b.textContent='–';['dm1','dm2','dm3'].forEach(i=>$(i).style.width='0');$('dtip').textContent=wu?`Warm-up ${6-wu.left} of 5: ${DN[dType]}`:'';return}
 b.textContent=s.total;$('dm1').style.width=s.acc*100+'%';$('dm2').style.width=s.cov*100+'%';$('dm3').style.width=s.sm*100+'%';
-const low=Math.min(s.acc,s.cov,s.sm);$('dtip').textContent=s.total>=90?'Excellent, shop-ready linework.':low===s.cov?'Follow the whole guide from end to end without lifting.':low===s.acc?'Stay closer to the center line. Slow down a little.':'Smoother: move from your elbow and shoulder, not just your wrist.';
-if(!dBest[dType]||s.total>dBest[dType]){dBest[dType]=s.total;sv('drillbest',dBest)}renderBest()}
-function renderBest(){$('dbest').innerHTML=Object.keys(DN).map(k=>`<li>${DN[k]}</li><li><b>${dBest[k]??'–'}</b></li>`).join('');$('dcount').textContent=`${dCount} drill${dCount===1?'':'s'} this session`}
+const low=Math.min(s.acc,s.cov,s.sm),dots=DOTS.includes(dType);
+let tip=s.total>=90?'Excellent, shop-ready.':low===s.cov?(dots?'Hit every mark before moving on.':'Follow every guide from end to end.'):low===s.acc?(dots?'Land right on the center of each mark.':'Stay closer to the center line. Slow down a little.'):(dots?'One clean tap per mark: no dragging, no extra dots.':'Smoother: move from your elbow and shoulder, not just your wrist.');
+if(s.total>=90&&dLvl!=='hard')tip+=' Try it on '+(dLvl==='easy'?'Normal':'Hard')+'.';
+const k=bKey();if(!dBest[k]||s.total>dBest[k]){dBest[k]=s.total;sv('drillbest',dBest);tip='New best! '+tip}
+if(wu){wu.scores.push(s.total);wu.left--;
+if(wu.left>0){tip+=` Next drill coming up…`;setTimeout(()=>{if(!wu)return;dType=pickRandom();makeTarget()},1600)}
+else{const avg=Math.round(wu.scores.reduce((a,b)=>a+b,0)/wu.scores.length);const wk='warmup'+(dLvl==='normal'?'':'|'+dLvl),nb=!dBest[wk]||avg>dBest[wk];if(nb){dBest[wk]=avg;sv('drillbest',dBest)}
+tip=`Warm-up done: average ${avg}${nb?' (new best!)':''}. Scores: ${wu.scores.join(', ')}.`;wu=null;$('dbadge').hidden=true}}
+$('dtip').textContent=tip;renderBest()}
+function renderBest(){const sfx=dLvl==='normal'?'':'|'+dLvl,lv=dLvl[0].toUpperCase()+dLvl.slice(1);
+$('dcur').textContent=`Best ${DN[dType]} on ${lv}: ${dBest[dType+sfx]??'none yet'} · Best warm-up: ${dBest['warmup'+sfx]??'none yet'}`;
+$('dbest').innerHTML=DGROUPS.map(([g,o])=>`<li style="grid-column:1/-1;color:var(--yel);font-weight:700;margin-top:6px">${g}</li>`+Object.entries(o).map(([k,v])=>`<li>${v}</li><li><b>${dBest[k+sfx]??'–'}</b></li>`).join('')).join('');
+$('dcount').textContent=`${dCount} drill${dCount===1?'':'s'} this session`}
+const pickRandom=()=>{const ks=Object.keys(DN).filter(k=>k!==dType);return ks[Math.floor(Math.random()*ks.length)]};
 const dpos=e=>{const r=dc.getBoundingClientRect();return[(e.clientX-r.left)/r.width*1000,(e.clientY-r.top)/r.height*1000]};
 dc.addEventListener('pointerdown',e=>{if(e.pointerType==='pen'&&!penOnly)setPen(true,'Apple Pencil detected. Your palm and fingers are now ignored.');if(penOnly&&e.pointerType==='touch')return;if(dDraw)return;
-e.preventDefault();try{dc.setPointerCapture(e.pointerId)}catch(_){}dDraw={pid:e.pointerId,pts:[dpos(e)]};dStrokes.push(dDraw.pts);if(!dStart)dStart=Date.now()});
+e.preventDefault();try{dc.setPointerCapture(e.pointerId)}catch(_){}const p=dpos(e);dDraw={pid:e.pointerId,pts:[p]};dStrokes.push(dDraw.pts);if(!dStart)dStart=Date.now();
+dcx.fillStyle='#141414';dcx.beginPath();dcx.arc(p[0],p[1],DOTS.includes(dType)?6:3.5,0,T2);dcx.fill()});
 dc.addEventListener('pointermove',e=>{if(!dDraw||e.pointerId!==dDraw.pid)return;const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];
 for(const ev of (evs.length?evs:[e])){const p=dpos(ev),a=dDraw.pts[dDraw.pts.length-1];dDraw.pts.push(p);dcx.strokeStyle='#141414';dcx.lineWidth=7;dcx.lineCap='round';dcx.beginPath();dcx.moveTo(a[0],a[1]);dcx.lineTo(p[0],p[1]);dcx.stroke()}});
-const dEnd=e=>{if(!dDraw||e.pointerId!==dDraw.pid)return;dDraw=null;const s=score();if(s){dCount++;setScore(s)}};
+let dTimer=null;
+const dEnd=e=>{if(!dDraw||e.pointerId!==dDraw.pid)return;dDraw=null;clearTimeout(dTimer);
+/* score once she pauses, so multi-line drills can take several strokes */
+const wait=(paths.length>1||DOTS.includes(dType))?900:250;
+dTimer=setTimeout(()=>{const s=score();if(!s)return;const need=DOTS.includes(dType)?paths.length:paths.length;if(paths.length>1&&dStrokes.length<Math.min(need,paths.length)&&s.cov<.85)return;dCount++;setScore(s)},wait)};
 dc.addEventListener('pointerup',dEnd);dc.addEventListener('pointercancel',dEnd);
 dc.addEventListener('touchstart',e=>{if(penOnly)e.preventDefault()},{passive:false});
-$('dtype').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;dType=b.dataset.t;[...$('dtype').children].forEach(x=>x.classList.toggle('on',x===b));makeTarget()});
+$('dtype').addEventListener('change',e=>{dType=e.target.value;wu=null;$('dbadge').hidden=true;makeTarget()});
+$('dlvl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;dLvl=b.dataset.l;[...$('dlvl').children].forEach(x=>x.classList.toggle('on',x===b));makeTarget()});
 $('dnew').addEventListener('click',makeTarget);
 $('dclr').addEventListener('click',()=>{dStrokes=[];dcx.clearRect(0,0,1000,1000);setScore(null)});
+$('drnd').addEventListener('click',()=>{wu=null;$('dbadge').hidden=true;dType=pickRandom();makeTarget()});
+$('dwu').addEventListener('click',()=>{wu={left:5,scores:[]};$('dbadge').hidden=false;$('dbadge').textContent='Warm-up';dType=pickRandom();makeTarget()});
 $('dpen').addEventListener('change',e=>setPen(e.target.checked,e.target.checked?'Only Apple Pencil draws. Your palm and fingers are ignored.':'Fingers and Pencil both draw.'));
-$('dlog').addEventListener('click',()=>{$('lm').value=dStart?Math.max(1,Math.round((Date.now()-dStart)/60000)):15;$('lt').value='Linework drills';$('lx').value='';$('ln').value=`${dCount} drills. Best: ${Object.keys(DN).filter(k=>dBest[k]).map(k=>DN[k]+' '+dBest[k]).join(', ')}`;dStart=null;location.hash='log'});
-$('dpen').checked=penOnly;makeTarget();renderBest();
+$('dlog').addEventListener('click',()=>{$('lm').value=dStart?Math.max(1,Math.round((Date.now()-dStart)/60000)):15;$('lt').value='Linework drills';$('lx').value='';
+const bs=Object.keys(DN).filter(k=>dBest[k]).map(k=>DN[k]+' '+dBest[k]);$('ln').value=`${dCount} drills.${bs.length?' Best (Normal): '+bs.join(', '):''}`;dStart=null;location.hash='log'});
+$('dpen').checked=penOnly;makeTarget();
 
 /* ---------- my work (IndexedDB) ---------- */
 let WORK=[],dbh=null;
