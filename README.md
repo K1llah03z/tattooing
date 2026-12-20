@@ -23,3 +23,13 @@ Everything is saved in the browser on that device (localStorage and IndexedDB). 
 ## Changing the app icon
 
 `icon.svg`, `icon-192.png`, `icon-512.png` and `apple-touch-icon.png` all use icon 26 (crossed needles and heart on black). To switch, copy `icons/icon-NN.svg` over `icon.svg` and re-export the PNGs at 192, 512 and 180 px, or ask Claude to swap them.
+
+## Versions and updates
+
+The version looks like `2026.12.2001`: year, month, day, then the update number for that day (01, 02, …).
+It shows next to the app name and under Basics → About this app.
+
+Every update includes a new `version.json`. The open app checks it every few minutes and whenever it is brought back to the screen.
+When a newer version is on GitHub, a bar offers **Update now**: the app reloads in place and keeps the current drawing.
+If the app is sent to the background with an update waiting, it updates itself quietly.
+Always upload `version.json` together with `index.html`.

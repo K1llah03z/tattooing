@@ -47,13 +47,14 @@ header{border-bottom:1px solid var(--line);background:#0d0b0b;position:sticky;to
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
 .logo svg{width:40px;height:40px}
 .logo b{font:22px "Alfa Slab One",serif;font-weight:400}
+.ver{font-size:12px;color:var(--mute);font-weight:600;margin-left:-8px;align-self:center}
 nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
 nav a{min-height:44px;display:flex;align-items:center;padding:0 14px;border-radius:10px;color:var(--mute);text-decoration:none;font-weight:600}
 nav a:hover{color:var(--ink)}
 nav a.on{background:var(--paper);color:#141414}
 </style>
 <header><div class="wrap hd">
-<a class="logo" href="#library"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#141414"/><g transform="translate(256,240) rotate(-40) scale(1.5) translate(-100,-100)" stroke-linejoin="round" stroke-linecap="round"><path d="M100,20L106,120L94,120Z" fill="#f4eee3" stroke="#f4eee3" stroke-width="4" fill-rule="evenodd" /><path d="M90,120L110,120L112,175L88,175Z" fill="#e0352b" stroke="#f4eee3" stroke-width="6" fill-rule="evenodd" /><path d="M88,140L112,140M88,155L112,155" fill="none" stroke="#f4eee3" stroke-width="4" fill-rule="evenodd" /></g><g transform="translate(256,240) rotate(40) scale(1.5) translate(-100,-100)" stroke-linejoin="round" stroke-linecap="round"><path d="M100,20L106,120L94,120Z" fill="#f4eee3" stroke="#f4eee3" stroke-width="4" fill-rule="evenodd" /><path d="M90,120L110,120L112,175L88,175Z" fill="#e0352b" stroke="#f4eee3" stroke-width="6" fill-rule="evenodd" /><path d="M88,140L112,140M88,155L112,155" fill="none" stroke="#f4eee3" stroke-width="4" fill-rule="evenodd" /></g><g transform="translate(256,235) scale(1.4) translate(-100,-100)" stroke-linejoin="round" stroke-linecap="round"><path d="M100,165C40,120 40,60 75,55C90,53 100,65 100,75C100,65 110,53 125,55C160,60 160,120 100,165Z" fill="#c8312b" stroke="#f4eee3" stroke-width="7" fill-rule="evenodd" /><path d="M70,75C67,85 69,95 75,100" fill="none" stroke="#f4eee3" stroke-width="5" fill-rule="evenodd" /></g><path d="M146.0,338L96.0,342L116.0,362L96.0,382L140.0,386Z" fill="#c8312b" stroke="#141414" stroke-width="7" fill-rule="evenodd" /><path d="M366.0,338L416.0,342L396.0,362L416.0,382L372.0,386Z" fill="#c8312b" stroke="#141414" stroke-width="7" fill-rule="evenodd" /><path d="M146.0,330L366.0,330L374.0,390L138.0,390Z" fill="#f4eee3" stroke="#141414" stroke-width="7" fill-rule="evenodd" /><text x="256" y="376" text-anchor="middle" font-family="Alfa Slab One, Rockwell, Georgia, serif" font-weight="900" font-size="40" letter-spacing="4" fill="#141414">INK</text></svg><b>Ink Practice</b></a>
+<a class="logo" href="#library"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#141414"/><g transform="translate(256,240) rotate(-40) scale(1.5) translate(-100,-100)" stroke-linejoin="round" stroke-linecap="round"><path d="M100,20L106,120L94,120Z" fill="#f4eee3" stroke="#f4eee3" stroke-width="4" fill-rule="evenodd" /><path d="M90,120L110,120L112,175L88,175Z" fill="#e0352b" stroke="#f4eee3" stroke-width="6" fill-rule="evenodd" /><path d="M88,140L112,140M88,155L112,155" fill="none" stroke="#f4eee3" stroke-width="4" fill-rule="evenodd" /></g><g transform="translate(256,240) rotate(40) scale(1.5) translate(-100,-100)" stroke-linejoin="round" stroke-linecap="round"><path d="M100,20L106,120L94,120Z" fill="#f4eee3" stroke="#f4eee3" stroke-width="4" fill-rule="evenodd" /><path d="M90,120L110,120L112,175L88,175Z" fill="#e0352b" stroke="#f4eee3" stroke-width="6" fill-rule="evenodd" /><path d="M88,140L112,140M88,155L112,155" fill="none" stroke="#f4eee3" stroke-width="4" fill-rule="evenodd" /></g><g transform="translate(256,235) scale(1.4) translate(-100,-100)" stroke-linejoin="round" stroke-linecap="round"><path d="M100,165C40,120 40,60 75,55C90,53 100,65 100,75C100,65 110,53 125,55C160,60 160,120 100,165Z" fill="#c8312b" stroke="#f4eee3" stroke-width="7" fill-rule="evenodd" /><path d="M70,75C67,85 69,95 75,100" fill="none" stroke="#f4eee3" stroke-width="5" fill-rule="evenodd" /></g><path d="M146.0,338L96.0,342L116.0,362L96.0,382L140.0,386Z" fill="#c8312b" stroke="#141414" stroke-width="7" fill-rule="evenodd" /><path d="M366.0,338L416.0,342L396.0,362L416.0,382L372.0,386Z" fill="#c8312b" stroke="#141414" stroke-width="7" fill-rule="evenodd" /><path d="M146.0,330L366.0,330L374.0,390L138.0,390Z" fill="#f4eee3" stroke="#141414" stroke-width="7" fill-rule="evenodd" /><text x="256" y="376" text-anchor="middle" font-family="Alfa Slab One, Rockwell, Georgia, serif" font-weight="900" font-size="40" letter-spacing="4" fill="#141414">INK</text></svg><b>Ink Practice</b></a><span class="ver" id="ver"></span>
 <nav id="nav">
 <a href="#library">Library</a><a href="#practice">Practice</a><a href="#drills">Drills</a><a href="#work">My work</a><a href="#place">Try on</a><a href="#stencil">Stencil</a><a href="#log">Log</a><a href="#basics">Basics</a>
 </nav>
@@ -295,6 +296,8 @@ nav a.on{background:var(--paper);color:#141414}
 .bprev i{display:block;width:100%;background:#141414;border-radius:20px;min-height:1px}
 .toast{position:absolute;top:14px;left:50%;transform:translateX(-50%);background:rgba(20,17,16,.88);color:#f3ede4;font:700 15px system-ui;padding:8px 16px;border-radius:999px;z-index:5;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.on{opacity:1}
+.upd{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:80;background:#1d1a19;border:1px solid var(--yel);color:var(--ink);border-radius:14px;padding:10px 12px 10px 16px;display:none;gap:10px;align-items:center;flex-wrap:wrap;max-width:94vw;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+.upd.on{display:flex}.upd b{color:var(--yel)}
 .fsbar{display:none}
 body.fs{background:#f4eee3;overflow:hidden}
 body.fs header,body.fs .view.on .panel,body.fs #errbar,body.fs #pfs{display:none}
@@ -308,6 +311,7 @@ body.fs .fsbar.min button:not(#fsx):not(#fsmin):not(#fsgrip),body.fs .fsbar.min 
 .fsbar button.on{background:#f3ede4;color:#141414}
 .fsbar .sep{width:1px;background:#3a332f;margin:4px 2px}
 </style>
+<div class="upd" id="upd" role="status"><span id="updtxt"></span><button class="btn pri" id="updgo">Update now</button><button class="btn" id="updlater">Later</button></div>
 <div class="fsbar" id="fsbar" role="toolbar" aria-label="Full screen tools"></div>
 <style>
 .st{display:grid;grid-template-columns:300px minmax(0,1fr);gap:20px;padding:24px 0 48px}
@@ -393,6 +397,7 @@ body.fs .fsbar.min button:not(#fsx):not(#fsmin):not(#fsgrip),body.fs .fsbar.min 
 <div class="bc"><h3>Needle groupings</h3><ul><li><b>Round liner (RL):</b> outlines and detail lines</li><li><b>Round shader (RS):</b> small fills and thick lines</li><li><b>Magnum (M1/M2):</b> packing color and black, shading</li><li><b>Curved magnum (RM/CM):</b> soft blends and smooth gradients</li></ul><p style="margin-top:8px;color:var(--mute)">Exact needle choice, depth and machine setup are learned hands-on during an apprenticeship.</p></div>
 <div class="bc"><h3>Safety and licensing</h3><ul><li>Rules vary by state and city. Many require a license and bloodborne pathogens training, so check your local health department.</li><li>Practice on paper and synthetic practice skin, not on people, until a mentor signs off.</li><li>Single-use needles and cartridges, barrier film, gloves, and no cross-contamination.</li></ul></div>
 <div class="bc"><h3>Getting an apprenticeship</h3><ul><li>Build a portfolio of finished, original drawings in clean color. Show several styles, and keep the traced practice separate.</li><li>Include flash sheets: designs that are ready to tattoo, with bold readable lines.</li><li>Visit shops in person, get tattooed by artists you admire, and be ready to clean and work the front desk.</li><li>Bring your practice log to show you've put the hours in.</li></ul></div>
+<div class="bc"><h3>About this app</h3><p>Version <b id="ver2"></b></p><p class="note" style="margin:0">The app checks for updates on its own. When a new version is ready, a bar appears at the bottom: tap Update now. Your drawing is kept.</p></div>
 <div class="bc"><h3>A practice week</h3><div class="week"><div><b>Mon</b>Lines</div><div><b>Tue</b>Shading</div><div><b>Wed</b>Traditional</div><div><b>Thu</b>Lettering</div><div><b>Fri</b>Blackwork</div><div><b>Sat</b>Flash sheet</div><div><b>Sun</b>Review</div></div></div>
 </div>
 </div></section>
@@ -1271,6 +1276,22 @@ if(a==='tpl')$('phide').click();
 if(a==='save'){$('psave').click();t.textContent='Saved ✓';setTimeout(fsRender,1200);return}
 if(a==='dagain')$('dclr').click();if(a==='dnew')$('dnew').click();if(a==='drnd')$('drnd').click();
 fsRender()});
+
+/* ---------- version + live updates ---------- */
+const APP_VERSION='2026.12.2001'; /* year.month.day + update number for that day */
+$('ver').textContent='v'+APP_VERSION;$('ver2').textContent=APP_VERSION;
+let updPending=null;
+async function checkUpdate(){if(!/^https?:$/.test(location.protocol))return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();
+if(j&&j.version&&j.version>APP_VERSION){updPending=j;$('updtxt').innerHTML=`New version <b>${esc(j.version)}</b> is ready.${j.notes?' '+esc(j.notes):''}`;$('upd').classList.add('on')}}catch(e){}}
+function applyUpd(){if(!updPending)return;try{sessionStorage.setItem('inkp.resume',JSON.stringify({id:pState.id,step:pState.step,strokes:pState.img?[]:pState.strokes,hash:location.hash,from:APP_VERSION}))}catch(e){}
+location.replace(location.pathname+'?v='+encodeURIComponent(updPending.version)+location.hash)}
+$('updgo').addEventListener('click',applyUpd);$('updlater').addEventListener('click',()=>$('upd').classList.remove('on'));
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkUpdate();else if(updPending)applyUpd()});
+setTimeout(checkUpdate,3000);setInterval(checkUpdate,10*60*1000);
+/* after an update: put her drawing back and say so */
+try{const rs=JSON.parse(sessionStorage.getItem('inkp.resume')||'null');if(rs){sessionStorage.removeItem('inkp.resume');if(rs.id)pState.id=rs.id;if(rs.step!=null)pState.step=rs.step;pState.strokes=rs.strokes||[];
+setTimeout(()=>{redraw();toast('ptoast','Updated to '+APP_VERSION)},300);if(location.hash==='#library'||!location.hash){const n=document.createElement('div');n.className='upd on';n.textContent='Updated to version '+APP_VERSION;document.body.appendChild(n);setTimeout(()=>n.remove(),2500)}}}catch(e){}
+if(location.search)try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}
 
 $('mplace').addEventListener('click',()=>{place.id=cd.id;place.x=null;closeD();location.hash='place'});
 renderGrid();route();loadWork().then(()=>{if(location.hash==='#work')renderWork()});
