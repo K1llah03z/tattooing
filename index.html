@@ -365,6 +365,8 @@ window.addEventListener('error',function(e){window.__inkErr('Error: '+e.message+
 window.addEventListener('unhandledrejection',function(e){var r=e.reason;window.__inkErr('Promise error: '+(r&&r.message?r.message:r))});
 </script>
 <script>
+'use strict';
+/* Strict mode: Safari 16 needs it so functions inside this block can see the block's variables. */
 {
 /* ---------- path helpers ---------- */
 const C=(x,y,r)=>`M${x-r},${y}a${r},${r} 0 1,0 ${2*r},0a${r},${r} 0 1,0 ${-2*r},0Z`;
@@ -776,7 +778,7 @@ $('mdone').addEventListener('click',()=>{done.has(cd.id)?done.delete(cd.id):done
 $('mprac').addEventListener('click',()=>{pState.id=cd.id;pState.img=null;pState.step=null;closeD();location.hash='practice'});
 addEventListener('keydown',e=>{if(!$('ov').classList.contains('on'))return;if(e.key==='Escape')closeD();if(e.key==='ArrowRight')$('mnext').click();if(e.key==='ArrowLeft'&&cs>0)$('mprev').click()});
 
-try{renderGrid();route()}catch(err){window.__inkErr('Library: '+err.message+(err.stack?'\n'+String(err.stack).split('\n').slice(0,4).join('\n'):''))}
+try{renderGrid();if(!VIEWS.slice(1).includes(location.hash.slice(1)))route()}catch(err){window.__inkErr('Library: '+err.message+(err.stack?'\n'+String(err.stack).split('\n').slice(0,4).join('\n'):''))}
 /* ---------- practice ---------- */
 const pState={id:ld('cur','d000'),img:null,imgSteps:null,step:null,strokes:[],col:'#141414',brush:'liner',start:null,hidden:false};
 const cv=$('cv'),cx=cv.getContext('2d'),pad=$('pad'),stage=$('stage');
