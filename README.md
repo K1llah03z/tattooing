@@ -33,3 +33,5 @@ Every update includes a new `version.json`. The open app checks it every few min
 When a newer version is on GitHub, a bar offers **Update now**: the app reloads in place and keeps the current drawing.
 If the app is sent to the background with an update waiting, it updates itself quietly.
 Always upload `version.json` together with `index.html`.
+
+What changed in each version is listed in `CHANGELOG.md`, and inside the app: tap the version number at the top.
